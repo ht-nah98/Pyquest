@@ -21,6 +21,11 @@ const DEFAULT_INPUTS: Record<string, Record<string, object>> = {
   pq_draw_text: { TEXT: text('0'), X: num(200), Y: num(60) },
   pq_draw_text_size: { TEXT: text('0'), X: num(200), Y: num(60), SIZE: num(48) },
   pq_draw_circle: { X: num(300), Y: num(300), R: num(100), COLOR: text('orange') },
+  pq_forward: { N: num(100) },
+  pq_backward: { N: num(50) },
+  pq_left: { DEG: num(90) },
+  pq_right: { DEG: num(90) },
+  pq_pencolor: { COLOR: text('red') },
   pq_draw_ellipse: { X: num(300), Y: num(300), W: num(160), H: num(100), COLOR: text('pink') },
   pq_draw_arc: {
     X: num(300),
@@ -93,6 +98,19 @@ export type Toolbox =
 /** Category of each block, in the order the categories appear. Colours match defs.ts families. */
 const CATEGORIES: { name: string; colour: string; types: string[] }[] = [
   { name: 'Thư viện', colour: '20', types: ['pq_import'] },
+  {
+    name: '🐢 Rùa',
+    colour: '120',
+    types: [
+      'pq_forward',
+      'pq_backward',
+      'pq_left',
+      'pq_right',
+      'pq_penup',
+      'pq_pendown',
+      'pq_pencolor',
+    ],
+  },
   {
     name: 'Vẽ',
     colour: '210',

@@ -5,7 +5,9 @@ import { MUSIC, SOUNDS } from '../sounds';
 
 export const PYQUEST_SOURCE = String.raw`
 """PyQuest drawing library. Coordinates: origin top-left, y grows downward."""
+import math as _math
 import random as _random
+import sys as _sys
 
 WIDTH = 400
 HEIGHT = 600
@@ -16,6 +18,7 @@ __all__ = [
     "WIDTH", "HEIGHT", "clear", "draw_rect", "draw_image", "draw_text", "key_pressed", "random_int", "print",
     "play_sound", "play_music", "stop_music", "draw_circle", "draw_line", "draw_triangle", "draw_polygon",
     "draw_ellipse", "draw_arc", "mouse_x", "mouse_y", "clicked",
+    "forward", "backward", "left", "right", "penup", "pendown", "pencolor",
 ]
 
 # Made by the page itself (8-bit synth): the names are the whole list, there are no sound files.
@@ -35,7 +38,8 @@ class _EventLimit(Exception):
 
 
 _state = {"events": [], "max": 5000, "keys": set(), "tapped": False, "mouse": (0, 0), "clicked": False, "rng": _random.Random(1),
-          "assets": set(), "stack": [], "calls": [], "calls_truncated": False}
+          "assets": set(), "stack": [], "calls": [], "calls_truncated": False,
+          "turtle": {"x": 200, "y": 300, "heading": 0, "pen": True, "color": "black", "width": 3}}
 
 
 def _reset(seed, max_events, width=400, height=600):
@@ -52,6 +56,7 @@ def _reset(seed, max_events, width=400, height=600):
     _state["stack"] = []
     _state["calls"] = []
     _state["calls_truncated"] = False
+    _state["turtle"] = {"x": width / 2, "y": height / 2, "heading": 0, "pen": True, "color": "black", "width": 3}
 
 
 def _emit(event):
@@ -145,6 +150,103 @@ def draw_line(x1, y1, x2, y2, color="black", width=3):
         raise PyQuestError("Độ dày width phải lớn hơn 0")
     _emit({"t": "line", "x1": _num(x1, "x1"), "y1": _num(y1, "y1"), "x2": _num(x2, "x2"), "y2": _num(y2, "y2"),
            "color": str(color), "width": width})
+
+
+# The turtle (ADR 0015): names from Python's own turtle module, so they carry over to plain Python later.
+_MAX_VARS = 20
+
+
+def _tidy(value):
+    """A coordinate as the page shows it: 400, not 399.99999999999994."""
+    value = round(value, 6)
+    return int(value) if value == int(value) else value
+
+
+def _plain(value):
+    if isinstance(value, (bool, int, float)):
+        return value
+    if isinstance(value, str):
+        return value if len(value) <= 30 else value[:29] + "…"
+    return None
+
+
+def _snapshot():
+    """The child's variables where the turtle command was called: a function's own names win over the file's."""
+    frame = _sys._getframe(1)
+    while frame is not None and frame.f_code.co_filename == _LIBRARY_FILE:
+        frame = frame.f_back
+    if frame is None:
+        return {}
+    names = dict(frame.f_globals)
+    if frame.f_code.co_flags & 0x1:  # a function: its locals too
+        names.update(frame.f_locals)
+    out = {}
+    for name, value in names.items():
+        if name.startswith("_") or name in ("WIDTH", "HEIGHT"):
+            continue
+        value = _plain(value)
+        if value is not None:
+            out[name] = value
+            if len(out) >= _MAX_VARS:
+                break
+    return out
+
+
+def _turtle_moved():
+    t = _state["turtle"]
+    _emit({"t": "turtle", "x": _tidy(t["x"]), "y": _tidy(t["y"]), "heading": _tidy(t["heading"]),
+           "pen": t["pen"], "vars": _snapshot()})
+
+
+def forward(n):
+    """The turtle walks n pixels the way it faces, drawing a line when its pen is down."""
+    n = _num(n, "n")
+    t = _state["turtle"]
+    a = _math.radians(t["heading"])
+    x2 = t["x"] + n * _math.cos(a)
+    y2 = t["y"] - n * _math.sin(a)
+    if t["pen"]:
+        _emit({"t": "line", "x1": _tidy(t["x"]), "y1": _tidy(t["y"]), "x2": _tidy(x2), "y2": _tidy(y2),
+               "color": t["color"], "width": t["width"]})
+    t["x"], t["y"] = x2, y2
+    _turtle_moved()
+
+
+def backward(n):
+    """The turtle walks n pixels backwards, still facing the same way."""
+    forward(-_num(n, "n"))
+
+
+def left(degrees):
+    """The turtle turns left (counter-clockwise) on the spot."""
+    t = _state["turtle"]
+    t["heading"] = (t["heading"] + _num(degrees, "degrees")) % 360
+    _turtle_moved()
+
+
+def right(degrees):
+    """The turtle turns right (clockwise) on the spot."""
+    left(-_num(degrees, "degrees"))
+
+
+def penup():
+    """The turtle lifts its pen: it moves without drawing."""
+    _state["turtle"]["pen"] = False
+    _turtle_moved()
+
+
+def pendown():
+    """The turtle puts its pen down: it draws again."""
+    _state["turtle"]["pen"] = True
+    _turtle_moved()
+
+
+def pencolor(color):
+    """The colour of the turtle's next lines."""
+    _state["turtle"]["color"] = str(color)
+
+
+_LIBRARY_FILE = forward.__code__.co_filename
 
 
 def _corner(point):

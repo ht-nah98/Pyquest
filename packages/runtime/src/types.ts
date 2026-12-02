@@ -55,6 +55,18 @@ export type DrawEvent =
     } & By)
   /** draw_triangle / draw_polygon: a filled shape through these corners, in order. */
   | ({ t: 'polygon'; points: [number, number][]; color: string; border?: string } & By)
+  /**
+   * Where the turtle is after a command (ADR 0015): heading in degrees, 0 = right, counter-clockwise on screen.
+   * vars: the child's plain variables at that moment, for 👣 values step by step.
+   */
+  | ({
+      t: 'turtle';
+      x: number;
+      y: number;
+      heading: number;
+      pen: boolean;
+      vars?: Record<string, number | string | boolean>;
+    } & By)
   | ({ t: 'say'; text: string } & By)
   /** play_sound: a short 8-bit sound, once. */
   | ({ t: 'sound'; name: string } & By)

@@ -3,6 +3,8 @@ import { Blockly, type Block } from './blockly';
 
 /** Block colours by family, so a child links a colour with a kind of command. */
 const DRAW = 210;
+/** 🐢 Rùa (ADR 0015): green like the turtle on the stage. */
+const TURTLE = 120;
 const VALUE = 160;
 const VARIABLE = 330;
 const RAW = 60;
@@ -219,6 +221,72 @@ const JSON_DEFS = [
     nextStatement: null,
     colour: DRAW,
     tooltip: 'draw_circle(x, y, bán kính, màu): tô một hình tròn, (x, y) là tâm.',
+  },
+  {
+    type: 'pq_forward',
+    message0: '🐢 rùa đi tới %1 bước',
+    args0: [{ type: 'input_value', name: 'N' }],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'forward(bước): rùa đi thẳng về phía nó đang nhìn. Bút hạ thì kẻ một đường.',
+  },
+  {
+    type: 'pq_backward',
+    message0: '🐢 rùa lùi %1 bước',
+    args0: [{ type: 'input_value', name: 'N' }],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'backward(bước): rùa lùi lại, mặt vẫn nhìn hướng cũ.',
+  },
+  {
+    type: 'pq_left',
+    message0: '🐢 quay trái %1 độ',
+    args0: [{ type: 'input_value', name: 'DEG' }],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'left(độ): rùa quay trái tại chỗ. 90 độ là một góc vuông.',
+  },
+  {
+    type: 'pq_right',
+    message0: '🐢 quay phải %1 độ',
+    args0: [{ type: 'input_value', name: 'DEG' }],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'right(độ): rùa quay phải tại chỗ.',
+  },
+  {
+    type: 'pq_penup',
+    message0: '🐢 nhấc bút',
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'penup(): rùa đi mà không vẽ.',
+  },
+  {
+    type: 'pq_pendown',
+    message0: '🐢 hạ bút',
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'pendown(): rùa đi tới đâu vẽ tới đó.',
+  },
+  {
+    type: 'pq_pencolor',
+    message0: '🐢 màu bút %1',
+    args0: [{ type: 'input_value', name: 'COLOR' }],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: TURTLE,
+    tooltip: 'pencolor(màu): những đường vẽ sau có màu này.',
   },
   {
     type: 'pq_draw_ellipse',

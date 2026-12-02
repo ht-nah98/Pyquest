@@ -154,10 +154,43 @@ export function drawEvent(ctx: CanvasRenderingContext2D, e: DrawEvent, size: Sta
       ctx.restore();
       return;
     }
+    case 'turtle': // the marker is not part of the picture: Stage draws only the last one (drawTurtle)
     case 'say':
     case 'frame':
     case 'sound': // heard, not drawn: Stage hands these to stage/sound.ts
     case 'music':
       return;
   }
+}
+
+/** The turtle's arrow: TURTLE_SIZE long from its back to its tip. */
+const TURTLE_SIZE = 18;
+const TURTLE_COLOR = '#3fae5a';
+
+/** The turtle (ADR 0015): a green arrow at its place, its tip pointing the way it faces. */
+export function drawTurtle(
+  ctx: CanvasRenderingContext2D,
+  e: Extract<DrawEvent, { t: 'turtle' }>,
+): void {
+  const a = (e.heading * Math.PI) / 180;
+  // Screen y grows downward, so a turn to the left goes up: minus sin.
+  const at = (deg: number, len: number): [number, number] => [
+    e.x + len * Math.cos(a + (deg * Math.PI) / 180),
+    e.y - len * Math.sin(a + (deg * Math.PI) / 180),
+  ];
+  const tip = at(0, TURTLE_SIZE);
+  const leftWing = at(140, TURTLE_SIZE * 0.6);
+  const rightWing = at(-140, TURTLE_SIZE * 0.6);
+  ctx.beginPath();
+  ctx.moveTo(tip[0], tip[1]);
+  ctx.lineTo(leftWing[0], leftWing[1]);
+  ctx.lineTo(e.x, e.y);
+  ctx.lineTo(rightWing[0], rightWing[1]);
+  ctx.closePath();
+  ctx.fillStyle = TURTLE_COLOR;
+  ctx.fill();
+  ctx.strokeStyle = '#1b2233';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.stroke();
 }
