@@ -5,18 +5,18 @@ bất cứ việc gì.
 
 ## 1. Dự án là gì
 
-**PyQuest** là nền tảng học **Python thật** cho học sinh **cấp 2**. Các bé đã học kéo thả (Scratch), giờ học viết code
+**PyQuest** là nền tảng học **Python thật** cho học sinh **lớp 4**. Các bé đã học kéo thả (CodeQuest thế giới 1–6), giờ học viết code
 từ con số 0 tới một sản phẩm hoàn chỉnh. Nền tảng **không dạy cắm đầu vào code**: dạy **cách làm ra một sản phẩm**.
 Bé thấy lộ trình và quy trình trước (ý tưởng → thiết kế → chuẩn bị → code → thử → sửa), rồi mới làm từng phần. Trước khi
 code phần nào, bé phải hiểu phần đó hoạt động ra sao.
 
-- Người dùng: **3 học sinh cấp 2** và **1 huấn luyện viên (HLV)**, chủ repo. HLV đứng lớp, ngồi cạnh các bé.
+- Người dùng: **3 học sinh lớp 4** (đã xong CodeQuest thế giới 1–6, chưa học biến, hàm, góc) và **1 huấn luyện viên (HLV)**, chủ repo. HLV đứng lớp, ngồi cạnh các bé.
 - **Nhiều khóa / nhiều game.** Khóa đầu: **"Bay Qua Khe"**, game luồn khe kiểu Flappy Bird (tên và nhân vật là của
   mình). Sau đó: các game Python khác, vẽ hình, phân tích dữ liệu.
 - **Một nội dung, hai chế độ:** **Trình chiếu** (HLV giảng trên lớp) và **Tự học** (bé tự học ở nhà).
 - **Khối ⇄ code song song**, đồng bộ hai chiều. Bấm Chạy thì kết quả **thành hình**, không có log.
 - Thiết bị: **laptop ≥1280×720** (chuột + bàn phím). **iPad nằm ngang ≥1080×730** để kéo khối, chơi thử, xem slide.
-- Giao diện **tiếng Việt**, giọng học sinh cấp 2. Python và tên hàm thư viện **tiếng Anh**.
+- Giao diện **tiếng Việt**, giọng học sinh lớp 4. Python và tên hàm thư viện **tiếng Anh**.
 - **Trên mạng:** https://ht-nah98.github.io/Pyquest/ (GitHub Pages, tự deploy khi CI xanh). Tài khoản và tiến độ ở
   Supabase project `pyquest` (ADR 0006); bé đăng nhập bằng tên + PIN 6 số do HLV tạo ở `/coach`. Code ở GitHub
   `ht-nah98/Pyquest` (**public**: không commit khóa bí mật, mật khẩu, tên thật của bé). Vẫn chạy được trên LAN
@@ -183,3 +183,8 @@ Chạy prettier trên `git diff --name-only`, không chạy trên cả thư mụ
 ### 9.14. Đọc điều khoản trước khi đụng trang của người khác (CodeQuest §9.28)
 Không chạy tự động (`curl` lặp, Playwright, CDP) trên trang bên thứ ba khi HLV chưa quyết. **Không bao giờ xin hay dán
 mật khẩu** của bé vào chat.
+
+### 9.15. Hỏi người học là ai trước khi soạn khóa (02/12/2026)
+"Bay Qua Khe" được soạn cho học sinh cấp 2, nhưng các bé thật ra học lớp 4 và chưa học biến, hàm, góc. HLV thấy bé
+làm không nổi. **Luật:** trước khi soạn khóa mới, hỏi HLV các bé lớp mấy và đã học tới đâu (CodeQuest tới thế giới
+nào). Mỗi bài chỉ dạy một ý mới. Khóa nền cho lớp 4 là "Rùa Họa Sĩ" (ADR 0015).
