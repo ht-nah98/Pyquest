@@ -148,6 +148,52 @@
       "solution": {
         "main.py": "from pyquest import *\n\nheights = [100, 200, 150, 250]\nx = 60\nfor h in heights:\n    draw_rect(x, 500 - h, 80, h, \"teal\")\n    x = x + 120\n"
       }
+    },
+    {
+      "id": "v09-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_list",
+        "pq_for_each",
+        "pq_assign",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. total là tổng các số trong danh sách. total bằng mấy? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v09-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v09-e3-guess",
+          "label": "guess bằng 15",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 15
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["3 + 5 + 7 = 15."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\nnums = [3, 5, 7]\ntotal = 0\nx = 100\nfor n in nums:\n    draw_rect(x, 400 - n * 20, 60, n * 20, \"teal\")\n    total = total + n\n    x = x + 150\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 15\nnums = [3, 5, 7]\ntotal = 0\nx = 100\nfor n in nums:\n    draw_rect(x, 400 - n * 20, 60, n * 20, \"teal\")\n    total = total + n\n    x = x + 150\n"
+      }
     }
   ],
   "unlocksRoadmap": ["danh-sach"],

@@ -160,6 +160,51 @@
       "solution": {
         "main.py": "from pyquest import *\n\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\nfor i in range(5):\n    draw_apple(60 + i * 120, 300)\n"
       }
+    },
+    {
+      "id": "v06-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. Cuống của quả táo này nằm ở x bằng mấy? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v06-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v06-e3-guess",
+          "label": "guess bằng 197",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 197
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["Cuống ở x - 3 = 200 - 3 = 197."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\ndraw_apple(200, 300)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 197\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\ndraw_apple(200, 300)\n"
+      }
     }
   ],
   "unlocksRoadmap": ["ham"],

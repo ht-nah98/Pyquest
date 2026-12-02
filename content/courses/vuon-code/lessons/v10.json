@@ -165,6 +165,52 @@
       "solution": {
         "main.py": "from pyquest import *\n\ndef draw_box(x, y, size):\n    draw_rect(x, y, size, size, \"purple\")\n\n\ndraw_box(50, 300, 40)\ndraw_box(150, 300, 80)\ndraw_box(300, 300, 120)\n"
       }
+    },
+    {
+      "id": "v10-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith",
+        "pq_text",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. Cuống của quả táo này nằm ở y bằng mấy? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v10-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v10-e3-guess",
+          "label": "guess bằng 255",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 255
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["300 - 30 - 15 = 255."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\ndef draw_apple(x, y, color, size):\n    draw_circle(x, y, size, color)\n    draw_rect(x - 3, y - size - 15, 6, 15, \"brown\")\n\n\ndraw_apple(100, 300, \"red\", 30)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 255\ndef draw_apple(x, y, color, size):\n    draw_circle(x, y, size, color)\n    draw_rect(x - 3, y - size - 15, 6, 15, \"brown\")\n\n\ndraw_apple(100, 300, \"red\", 30)\n"
+      }
     }
   ],
   "unlocksRoadmap": [],

@@ -157,6 +157,52 @@
       "solution": {
         "main.py": "from pyquest import *\n\ncount = 0\nwhile count < 8:\n    draw_circle(40 + count * 70, 300, 25, \"red\")\n    count = count + 1\n"
       }
+    },
+    {
+      "id": "v08-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_while",
+        "pq_compare",
+        "pq_assign",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. x bằng mấy khi vòng lặp dừng? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v08-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v08-e3-guess",
+          "label": "guess bằng 160",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 160
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["x = 10, 20, 40, 80 rồi 160. 160 < 100 sai nên dừng."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\nx = 10\nwhile x < 100:\n    draw_circle(x * 3, 300, 10, \"red\")\n    x = x * 2\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 160\nx = 10\nwhile x < 100:\n    draw_circle(x * 3, 300, 10, \"red\")\n    x = x * 2\n"
+      }
     }
   ],
   "unlocksRoadmap": [],

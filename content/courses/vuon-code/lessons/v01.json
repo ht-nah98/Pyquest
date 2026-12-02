@@ -143,6 +143,51 @@
       "solution": {
         "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_rect(50 + i * 100, 300, 60, 60, \"blue\")\n"
       }
+    },
+    {
+      "id": "v01-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. x của quả táo cuối cùng là bao nhiêu? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v01-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v01-e3-guess",
+          "label": "guess bằng 210",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 210
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["Quả cuối có i = 3: 30 + 3 × 60 = 210."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\nfor i in range(4):\n    x = 30 + i * 60\n    draw_circle(x, 300, 25, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 210\nfor i in range(4):\n    x = 30 + i * 60\n    draw_circle(x, 300, 25, \"red\")\n"
+      }
     }
   ],
   "unlocksRoadmap": ["lap"],

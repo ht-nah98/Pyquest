@@ -164,6 +164,52 @@
       "solution": {
         "main.py": "from pyquest import *\n\napples = 0\nfor i in range(4):\n    draw_rect(20 + i * 150, 250, 100, 100, \"brown\")\n    apples = apples + 3\nprint(apples)\n"
       }
+    },
+    {
+      "id": "v07-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign",
+        "pq_print"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. total bằng mấy khi vòng lặp xong? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v07-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v07-e3-guess",
+          "label": "guess bằng 24",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 24
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["6 lần, mỗi lần cộng 4: 6 × 4 = 24."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\ntotal = 0\nfor i in range(6):\n    draw_circle(50 + i * 100, 300, 25, \"red\")\n    total = total + 4\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 24\ntotal = 0\nfor i in range(6):\n    draw_circle(50 + i * 100, 300, 25, \"red\")\n    total = total + 4\n"
+      }
     }
   ],
   "unlocksRoadmap": ["dem"],

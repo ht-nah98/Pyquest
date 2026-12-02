@@ -141,6 +141,51 @@
       "solution": {
         "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_rect(50 + i * 100, 450 - i * 80, 60, 60, \"orange\")\n"
       }
+    },
+    {
+      "id": "v02-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. Bán kính r của quả táo thứ tư là bao nhiêu? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v02-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v02-e3-guess",
+          "label": "guess bằng 40",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 40
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["Quả thứ tư có i = 3: 10 + 3 × 10 = 40."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\nfor i in range(4):\n    r = 10 + i * 10\n    draw_circle(60 + i * 140, 300, r, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 40\nfor i in range(4):\n    r = 10 + i * 10\n    draw_circle(60 + i * 140, 300, r, \"red\")\n"
+      }
     }
   ],
   "unlocksRoadmap": [],

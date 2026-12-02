@@ -36,6 +36,9 @@ Tất cả bài dưới đây dùng khối sẵn có: `pq_assign`, `pq_aug`, `pq
 
 ## Đợt 2 · Câu đố "đọc code, đoán kết quả" (rải vào các bài có sẵn)
 
+- ✅ 02/12: bài tập 3 "🔮 Đoán số" ở bài 1–11. Bé sửa `guess = 0` thành số em đoán; chấm `varEquals guess`. Đoán sai thì ô
+  giá trị dưới sân cho thấy số thật. **Chờ HLV đọc lại.**
+
 - Thêm 1 bài tập dạng câu đố vào mỗi bài 1–11. Bé đọc code ngắn, đoán giá trị của biến, rồi chạy để kiểm.
 - Chấm bằng `varEquals` hoặc `printed`. Đây là phần câu đố logic và toán HLV đã chọn (A + C), làm theo cách đơn
   giản, không có robot lưới.

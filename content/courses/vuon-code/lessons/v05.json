@@ -150,6 +150,53 @@
       "solution": {
         "main.py": "from pyquest import *\n\nfor i in range(8):\n    if i % 2 == 0:\n        draw_rect(20 + i * 70, 300, 50, 50, \"gold\")\n    else:\n        draw_rect(20 + i * 70, 300, 50, 50, \"orange\")\n"
       }
+    },
+    {
+      "id": "v05-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_if_else",
+        "pq_compare",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. green là số quả táo xanh. green bằng mấy? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v05-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v05-e3-guess",
+          "label": "guess bằng 3",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 3
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["i = 5, 6, 7 không nhỏ hơn 5: 3 quả xanh."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\ngreen = 0\nfor i in range(8):\n    if i < 5:\n        draw_circle(40 + i * 70, 300, 25, \"red\")\n    else:\n        draw_circle(40 + i * 70, 300, 25, \"green\")\n        green = green + 1\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 3\ngreen = 0\nfor i in range(8):\n    if i < 5:\n        draw_circle(40 + i * 70, 300, 25, \"red\")\n    else:\n        draw_circle(40 + i * 70, 300, 25, \"green\")\n        green = green + 1\n"
+      }
     }
   ],
   "unlocksRoadmap": ["dieu-kien"],

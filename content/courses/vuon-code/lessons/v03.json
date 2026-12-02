@@ -157,6 +157,51 @@
       "solution": {
         "main.py": "from pyquest import *\n\nsize = 80\nfor i in range(3):\n    draw_rect(50 + i * 180, 250, size, size, \"purple\")\n"
       }
+    },
+    {
+      "id": "v03-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. count bằng mấy, tức là vẽ mấy quả? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v03-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v03-e3-guess",
+          "label": "guess bằng 5",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 5
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["count = 3, rồi cộng thêm 2: 5."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\ncount = 3\ncount = count + 2\nfor i in range(count):\n    draw_circle(60 + i * 100, 300, 25, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 5\ncount = 3\ncount = count + 2\nfor i in range(count):\n    draw_circle(60 + i * 100, 300, 25, \"red\")\n"
+      }
     }
   ],
   "unlocksRoadmap": ["bien"],

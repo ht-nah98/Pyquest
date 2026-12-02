@@ -150,6 +150,51 @@
       "solution": {
         "main.py": "from pyquest import *\n\nfor j in range(3):\n    for i in range(4):\n        draw_circle(120 + i * 120, 150 + j * 150, 30, \"red\")\n"
       }
+    },
+    {
+      "id": "v04-e3",
+      "title": "🔮 Đoán số",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "task": "Đọc code, CHƯA bấm chạy. total là số ô vuông được vẽ. total bằng mấy? Sửa dòng guess = 0 thành số em đoán, rồi bấm ▶ Chạy để kiểm.",
+      "goals": [
+        {
+          "id": "v04-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v04-e3-guess",
+          "label": "guess bằng 15",
+          "kind": "varEquals",
+          "name": "guess",
+          "value": 15
+        }
+      ],
+      "walkthrough": [
+        "Đọc từng dòng, tính ra giấy nếu cần.",
+        "Sửa guess = 0 thành số em đoán.",
+        "Bấm ▶ Chạy. Sai thì xem ô giá trị dưới sân để biết vì sao."
+      ],
+      "hints": ["3 hàng × 5 ô = 15."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nguess = 0\ntotal = 0\nfor j in range(3):\n    for i in range(5):\n        draw_rect(60 + i * 100, 100 + j * 100, 60, 60, \"teal\")\n        total = total + 1\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nguess = 15\ntotal = 0\nfor j in range(3):\n    for i in range(5):\n        draw_rect(60 + i * 100, 100 + j * 100, 60, 60, \"teal\")\n        total = total + 1\n"
+      }
     }
   ],
   "unlocksRoadmap": ["luoi"],

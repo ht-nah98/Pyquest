@@ -93,3 +93,27 @@ test('Bài 11: area(6, 4) gives 24, the number of squares in the grid', async ({
   await expectNoPageScroll(page);
   await page.screenshot({ path: 'test-results/shots/vuon-area-1280.png' });
 });
+
+test('🔮 Đoán số (Bài 7): a wrong guess fails and shows the real value; the right one passes', async ({
+  page,
+}) => {
+  await asCoach(page);
+  await page.goto('/l/v07/code?ex=v07-e3');
+  await pythonReady(page);
+  const code = `from pyquest import *
+
+guess = GUESS
+total = 0
+for i in range(6):
+    draw_circle(50 + i * 100, 300, 25, "red")
+    total = total + 4
+`;
+  await typeCode(page, code.replace('GUESS', '20'));
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('goal-v07-e3-guess')).toHaveAttribute('data-ok', 'false');
+  await expect(page.getByTestId('var-watch')).toContainText('total = 24');
+  await typeCode(page, code.replace('GUESS', '24'));
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('goal-v07-e3-guess')).toHaveAttribute('data-ok', 'true');
+  await page.screenshot({ path: 'test-results/shots/vuon-guess-1280.png' });
+});
