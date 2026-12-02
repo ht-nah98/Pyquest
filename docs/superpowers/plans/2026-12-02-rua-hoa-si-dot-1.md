@@ -76,7 +76,7 @@
 
 **Files:**
 - `apps/web/src/stage/render.ts`: `drawEvent` ignores `turtle`.
-- `apps/web/src/stage/render.ts`: new `drawTurtle(ctx, e)`, a green arrow-head 18 px long pointing along
+- `apps/web/src/stage/render.ts`: new `drawTurtle(ctx, e)`, a green arrow-head 28 px long pointing along
   `heading`, outlined in ink.
 - `apps/web/src/stage/Stage.tsx`:
   - `repaintAll` draws the last shown `turtle` event on top.

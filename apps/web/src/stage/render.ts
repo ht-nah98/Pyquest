@@ -164,7 +164,7 @@ export function drawEvent(ctx: CanvasRenderingContext2D, e: DrawEvent, size: Sta
 }
 
 /** The turtle's arrow: TURTLE_SIZE long from its back to its tip. */
-const TURTLE_SIZE = 18;
+const TURTLE_SIZE = 28;
 const TURTLE_COLOR = '#3fae5a';
 
 /** The turtle (ADR 0015): a green arrow at its place, its tip pointing the way it faces. */

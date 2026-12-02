@@ -160,11 +160,11 @@ describe('the turtle (ADR 0015)', () => {
     const calls = shape(turtle, (c, e) => {
       if (e.t === 'turtle') drawTurtle(c, e);
     });
-    expect(calls[0]).toBe('moveTo 318 300');
+    expect(calls[0]).toBe('moveTo 328 300');
     expect(calls).toContain('fill #3fae5a');
     const up = shape({ ...turtle, heading: 90 }, (c, e) => {
       if (e.t === 'turtle') drawTurtle(c, e);
     });
-    expect(up[0]).toBe('moveTo 300 282');
+    expect(up[0]).toBe('moveTo 300 272');
   });
 });
