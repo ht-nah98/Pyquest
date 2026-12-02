@@ -18,6 +18,7 @@ export function headOf(json: unknown): unknown {
     title: l['title'],
     hidden: l['hidden'],
     draft: l['draft'],
+    review: l['review'],
   };
   if (l['hidden'] === true) return { ...base, unlocksRoadmap: [], exercises: [] };
   const exercises = Array.isArray(l['exercises'])

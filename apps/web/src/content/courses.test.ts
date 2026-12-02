@@ -259,6 +259,21 @@ describe('the real courses', () => {
     expect(catalog.sampleGame('ham-ngoc')).toContain('def update');
   });
 
+  test('Bay Qua Khe after Vườn Code (ADR 0016): lessons 1–7, 10, 12 are review; 0, 8, 9, 11, 13+ are not', () => {
+    const own = catalog.course('bay-qua-khe')?.lessons ?? [];
+    expect(own.filter((l) => l.review === true).map((l) => l.id)).toEqual([
+      'l01',
+      'l02',
+      'l03',
+      'l04',
+      'l05',
+      'l06',
+      'l07',
+      'l10',
+      'l12',
+    ]);
+  });
+
   test('every Bay Qua Khe lesson lists what it listed before: its own course up to its order', () => {
     const own = catalog.course('bay-qua-khe')?.lessons ?? [];
     expect(own).toHaveLength(26);

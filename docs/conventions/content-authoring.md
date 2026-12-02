@@ -74,6 +74,9 @@ thì `customImage` luôn đúng, đừng dùng.
    khóa bằng địa chỉ (ADR 0011). `"after": "<id khóa>"`: học sau khóa đó, 📘 Thư viện tính mọi lệnh của khóa đó là đã học.
    `"howToPlay"` (≤ 160): câu "Cách chơi" của game trong khóa.
 
+   **Bài ôn** `"review": true` (ADR 0016): bài luôn mở với bé và không chặn bài sau. Dùng cho bài dạy lại điều một khóa
+   trước đã dạy (Bay Qua Khe bài 1–7, 10, 12 sau Vườn Code). Bản đồ khóa ghi "Ôn · học hay bỏ qua đều được".
+
 ## 5. `npm run content:check` kiểm gì
 1. Mọi JSON qua schema. 2. `lessonIds` khớp các tệp, `order` đúng vị trí. 3. Lời giải qua hết mục tiêu (seed 1).
 4. Code khởi đầu **không** qua hết mục tiêu. 5. Khối trong toolbox có tồn tại. 6. Ảnh slide và `sprite` của mọi mục tiêu

@@ -101,6 +101,8 @@ const OpenLessonSchema = z
     hidden: z.literal(false).optional(),
     /** Written but not yet approved by the coach: only the coach sees it (AGENTS.md §9.5). */
     draft: z.boolean().optional(),
+    /** A review lesson (ADR 0016): always open, and the next lesson does not wait for it. */
+    review: z.boolean().optional(),
     /** One line under the title on the course map. */
     summary: z.string().min(1).max(120).optional(),
     steps: z.array(StepSchema).min(1),
@@ -177,6 +179,7 @@ export const LessonHeadSchema = z.object({
   title: z.string().min(1).max(60),
   hidden: z.boolean().optional(),
   draft: z.boolean().optional(),
+  review: z.boolean().optional(),
   summary: z.string().min(1).max(120).optional(),
   unlocksRoadmap: z.array(z.string()),
   exercises: z.array(z.object({ id: z.string().min(1), title: z.string().min(1).max(60) })),

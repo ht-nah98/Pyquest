@@ -1,14 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { asCoach, codeText, framesOf, newStudent, pythonReady, typeCode } from './helpers';
 
-test('a child goes through lesson 0 in self-study mode and lesson 1 opens', async ({ page }) => {
+test('a child goes through lesson 0 in self-study mode and the next required lesson (Bài 8) opens', async ({
+  page,
+}) => {
   await newStudent(page);
   await page.getByTestId('course-bay-qua-khe').click();
   await expect(page.locator('[data-testid^=lesson-l]')).toHaveCount(26);
   await expect(page.getByTestId('lesson-l00')).toHaveAttribute('data-status', 'open');
   // The coach approved every lesson (04/11): later lessons are locked, not hidden.
-  await expect(page.getByTestId('lesson-l01')).toHaveAttribute('data-status', 'locked');
-  await expect(page.getByTestId('lesson-l05')).toHaveAttribute('data-status', 'locked');
+  // Lessons 1–7, 10, 12 are review lessons (ADR 0016): always open. The next required one, Bài 8, is locked.
+  await expect(page.getByTestId('lesson-l01')).toHaveAttribute('data-status', 'open');
+  await expect(page.getByTestId('lesson-l08')).toHaveAttribute('data-status', 'locked');
 
   await page.getByTestId('lesson-l00').click();
   await expect(page.getByTestId('slide-l00-hello')).toBeVisible();
@@ -54,7 +57,7 @@ test('a child goes through lesson 0 in self-study mode and lesson 1 opens', asyn
   await page.getByTestId('slide-next').click();
   await page.getByTestId('slide-finish').click();
   await expect(page.getByTestId('lesson-l00')).toHaveAttribute('data-status', 'done');
-  await expect(page.getByTestId('lesson-l01')).toHaveAttribute('data-status', 'open');
+  await expect(page.getByTestId('lesson-l08')).toHaveAttribute('data-status', 'open');
 });
 
 test('the coach presents lesson 0 and the notes window follows the slides', async ({

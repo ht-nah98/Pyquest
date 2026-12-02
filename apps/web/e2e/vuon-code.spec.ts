@@ -117,3 +117,16 @@ for i in range(6):
   await expect(page.getByTestId('goal-v07-e3-guess')).toHaveAttribute('data-ok', 'true');
   await page.screenshot({ path: 'test-results/shots/vuon-guess-1280.png' });
 });
+
+test('Bay Qua Khe after Vườn Code: review lessons are open and tagged; Bài 8 waits for Bài 0 only', async ({
+  page,
+}) => {
+  await newStudent(page);
+  await page.goto('/c/bay-qua-khe');
+  await expect(page.getByTestId('lesson-l05')).toHaveAttribute('data-status', 'open');
+  await expect(page.getByTestId('review-l05')).toContainText('Ôn');
+  await expect(page.getByTestId('lesson-l08')).toHaveAttribute('data-status', 'locked');
+  await expect(page.getByTestId('review-l08')).toHaveCount(0);
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: 'test-results/shots/bay-review-1280.png' });
+});

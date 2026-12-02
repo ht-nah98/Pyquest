@@ -58,6 +58,30 @@ test('a draft lesson is hidden from children but open for the coach', () => {
   expect(lessonStatus(list, 'l01', s, 'coach')).toBe('open');
 });
 
+describe('review lessons (ADR 0016): always open, never in the way', () => {
+  const review = (id: string, order: number): LessonHead => ({ ...open(id, order), review: true });
+  // Bay Qua Khe after Vườn Code: l00, then l01–l02 are review, l03 must wait for l00 only.
+  const list = [open('l00', 0), review('l01', 1), review('l02', 2), open('l03', 3)];
+
+  test('a review lesson is open before anything is done', () => {
+    const s = new Map<string, LessonState>();
+    expect(lessonStatus(list, 'l01', s, 'student')).toBe('open');
+    expect(lessonStatus(list, 'l02', s, 'student')).toBe('open');
+  });
+
+  test('the next required lesson waits for the last required one, skipping review lessons', () => {
+    const s = new Map<string, LessonState>();
+    expect(lessonStatus(list, 'l03', s, 'student')).toBe('locked');
+    s.set('l00', done());
+    expect(lessonStatus(list, 'l03', s, 'student')).toBe('open');
+  });
+
+  test('a review lesson the child finished is done', () => {
+    const s = new Map([['l01', done()]]);
+    expect(lessonStatus(list, 'l01', s, 'student')).toBe('done');
+  });
+});
+
 test('litRoadmap lights the parts of finished lessons only', () => {
   const states = new Map([
     ['l01', done()],

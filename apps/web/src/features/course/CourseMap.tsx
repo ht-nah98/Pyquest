@@ -91,6 +91,14 @@ export function CourseMap() {
                         {l.summary !== undefined && (
                           <span className="text-sm text-ink-soft">{l.summary}</span>
                         )}
+                        {l.review === true && (
+                          <span
+                            className="mt-1 self-start rounded-full bg-paper-2 px-2 text-xs font-bold text-ink-soft"
+                            data-testid={`review-${l.id}`}
+                          >
+                            Ôn · học hay bỏ qua đều được
+                          </span>
+                        )}
                         {draft && <DraftTag className="mt-1" />}
                         {st === 'hidden' && !draft && (
                           <span className="text-sm text-ink-soft">Đang soạn</span>

@@ -45,6 +45,9 @@ Tất cả bài dưới đây dùng khối sẵn có: `pq_assign`, `pq_aug`, `pq
 
 ## Đợt 3 · Nối sang "Bay Qua Khe" (cần HLV quyết)
 
+- ✅ 02/12: HLV duyệt. Bài 1–7, 10, 12 của Bay Qua Khe là **bài ôn** (`review: true`, ADR 0016): luôn mở, không chặn.
+  Lộ trình bắt buộc: Bài 0 → 8 → 9 → 11 → 13 → … → 25.
+
 - Bài 1–12 của Bay Qua Khe dạy lại phần nền mà Vườn Code đã dạy (biến, for, if, def, list, while).
 - Em sẽ đối chiếu từng bài và đề xuất bé học xong Vườn Code thì vào thẳng phần game, từ Bài 13. Phần nền giữ lại
   làm bài ôn.
