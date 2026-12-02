@@ -10,3 +10,13 @@ test('iPad: Bài 4 lưới fits and runs', async ({ page }) => {
   await expectNoPageScroll(page);
   await page.screenshot({ path: 'test-results/shots/vuon-ipad.png' });
 });
+
+test('iPad: Bài 8 while fits and runs', async ({ page }) => {
+  await asCoach(page);
+  await page.goto('/l/v08/code?ex=v08-e1');
+  await pythonReady(page);
+  await page.getByTestId('run').tap();
+  await expect(page.getByTestId('match-score')).toBeVisible();
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: 'test-results/shots/vuon-while-ipad.png' });
+});

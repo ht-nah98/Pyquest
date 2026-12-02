@@ -1,6 +1,6 @@
 # Vườn Code: kế hoạch triển khai tiếp
 
-**Ngày:** 02/12/2026 · **Trạng thái:** chờ HLV duyệt
+**Ngày:** 02/12/2026 · **HLV duyệt:** 02/12/2026, bắt đầu từ Đợt 1 bài 7–9
 **Spec:** `../superpowers/specs/2026-12-02-vuon-code-design.md`
 
 Giữ nguyên khuôn đã được HLV duyệt cho mọi bài:
@@ -20,13 +20,15 @@ Mỗi bài cần khoảng 1 buổi. Nếu buổi học ngắn, tách thành 2 bu
 
 ## Đợt 1 · Phần D–E: phép tính, lặp đến khi, danh sách, hàm có giá trị (6 bài)
 
+- ✅ 02/12: bài 7–9 (bản nháp). **Chờ HLV đọc lại.** Còn bài 10–12.
+
 Tất cả bài dưới đây dùng khối sẵn có: `pq_assign`, `pq_aug`, `pq_print`, `pq_while`, `pq_list`, `pq_for_each`,
 `pq_def` có `return`. Cách chấm cũng là những mục tiêu sẵn có: `matches`, `varEquals`, `printed`.
 
 | Bài | Ý mới | Hình | Sửa | Tự làm | Toán lớp 4 |
 |---|---|---|---|---|---|
-| 7 · Đếm và cộng dồn | `total = total + 1`, `print` | táo và số đếm in ra | đếm 10 quả | cộng tiền 5 giỏ táo | cộng, nhân |
-| 8 · Lặp đến khi | `while` | hái táo tới khi đủ giỏ | dừng ở 8 quả | ô vuông tới mép sân | so sánh |
+| 7 · Đếm và cộng dồn | `total = total + 1`, `print` | táo và số đếm in ra | đếm 10 quả | táo trong 4 giỏ, mỗi giỏ 3 quả | cộng, nhân |
+| 8 · Lặp đến khi | `while` | táo tới khi x < 300 sai | táo tới mép sân | hái tới khi đủ 8 quả | so sánh |
 | 9 · Danh sách | `colors = ["red", ...]`, `for c in colors` | hàng táo nhiều màu | thêm một màu | tháp ô theo danh sách chiều cao | đọc số liệu |
 | 10 · Hàm có nhiều tham số | `def draw_apple(x, y, color)` | táo đủ màu | thêm tham số cỡ | `def draw_box(x, y, size)` | |
 | 11 · Hàm tính ra số | `return` | chu vi ô vuông in ra | diện tích | tính tiền táo | chu vi, diện tích |

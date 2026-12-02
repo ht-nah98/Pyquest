@@ -1,0 +1,164 @@
+{
+  "id": "v08",
+  "courseId": "vuon-code",
+  "order": 8,
+  "title": "Lặp đến khi: while",
+  "summary": "while hỏi một câu trước mỗi vòng. Còn đúng thì làm tiếp, sai thì dừng.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v08-idea",
+          "title": "Làm tới khi đủ",
+          "text": "for biết trước số vòng. while thì không: nó hỏi 'x < 300 còn đúng không?' trước mỗi vòng. Đúng thì vẽ tiếp, sai thì dừng.",
+          "coachNotes": "Giống 'Sông Chờ Đợi' (lặp đến khi) ở CodeQuest thế giới 5."
+        },
+        {
+          "id": "v08-guess",
+          "quiz": {
+            "question": "Đoán xem code này vẽ mấy quả táo?\n\nx = 30\nwhile x < 300:\n    draw_circle(x, 300, 25, \"red\")\n    x = x + 60\n",
+            "choices": ["3 quả", "5 quả", "Vẽ mãi không dừng"],
+            "answer": 1,
+            "explain": "x = 30, 90, 150, 210, 270 đều nhỏ hơn 300: 5 quả."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v08-read",
+          "title": "Nhớ tăng x",
+          "text": "Dòng x = x + 60 rất quan trọng. Quên nó thì x mãi là 30, câu hỏi mãi đúng, máy vẽ mãi không dừng.",
+          "coachNotes": "Cho bé thử xóa dòng x = x + 60: máy báo chạy quá lâu."
+        },
+        {
+          "id": "v08-detail",
+          "quiz": {
+            "question": "Khi vòng lặp dừng, x bằng mấy?",
+            "choices": ["270", "300", "330"],
+            "answer": 2,
+            "explain": "Sau quả x = 270, x thành 330. 330 < 300 sai nên dừng."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v08-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: cho táo đi tới mép sân. Bài tập 2: hái táo tới khi đủ 8 quả."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v08-try",
+          "title": "Thử thêm",
+          "text": "Đổi x = x + 60 thành x = x + 30. Có bao nhiêu quả? Táo có chồng lên nhau không?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v08-e1",
+      "title": "Táo tới mép sân",
+      "task": "Sửa câu hỏi của while để táo xếp tới mép phải sân (sân rộng 600).",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_while",
+        "pq_compare",
+        "pq_assign",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v08-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v08-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Tìm số 300 trong câu hỏi.", "Đổi thành 600."],
+      "hints": ["while x < 600:"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nx = 30\nwhile x < 300:\n    draw_circle(x, 300, 25, \"red\")\n    x = x + 60\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nx = 30\nwhile x < 600:\n    draw_circle(x, 300, 25, \"red\")\n    x = x + 60\n"
+      }
+    },
+    {
+      "id": "v08-e2",
+      "title": "Hái đủ 8 quả",
+      "task": "count = 0. Khi count < 8 thì vẽ táo ở x = 40 + count * 70, y = 300, rồi count = count + 1.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_while",
+        "pq_compare",
+        "pq_assign",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v08-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v08-e2-count",
+          "label": "count bằng 8",
+          "kind": "varEquals",
+          "name": "count",
+          "value": 8
+        },
+        {
+          "id": "v08-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối 'lặp khi', câu hỏi count < 8.",
+        "Đưa khối vẽ vào trong, x = 40 + count × 70.",
+        "Thêm count = count + 1 trong vòng lặp."
+      ],
+      "hints": ["Đừng quên count = count + 1."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ncount = 0\ndraw_circle(40, 300, 25, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ncount = 0\nwhile count < 8:\n    draw_circle(40 + count * 70, 300, 25, \"red\")\n    count = count + 1\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}

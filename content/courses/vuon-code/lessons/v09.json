@@ -1,0 +1,155 @@
+{
+  "id": "v09",
+  "courseId": "vuon-code",
+  "order": 9,
+  "title": "Danh sách",
+  "summary": "colors = [\"red\", \"green\", \"gold\"]: một hộp chứa nhiều thứ xếp hàng. for c in colors lấy lần lượt từng thứ.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v09-idea",
+          "title": "Hộp nhiều ngăn",
+          "text": "Một biến chứa một thứ. Danh sách chứa nhiều thứ, đặt trong [ ], cách nhau bằng dấu phẩy. for c in colors: mỗi vòng c là một thứ trong danh sách."
+        },
+        {
+          "id": "v09-guess",
+          "quiz": {
+            "question": "Đoán xem code này vẽ gì?\n\ncolors = [\"red\", \"green\", \"gold\"]\nx = 100\nfor c in colors:\n    draw_circle(x, 300, 30, c)\n    x = x + 150\n",
+            "choices": ["3 quả táo cùng màu đỏ", "3 quả: đỏ, xanh, vàng", "1 quả màu colors"],
+            "answer": 1,
+            "explain": "Mỗi vòng c lấy một màu trong danh sách."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v09-read",
+          "title": "Thêm một thứ là thêm một vòng",
+          "text": "Danh sách có bao nhiêu thứ, vòng lặp chạy bấy nhiêu lần. Thêm \"orange\" vào cuối là có thêm một quả cam."
+        },
+        {
+          "id": "v09-detail",
+          "quiz": {
+            "question": "Ở vòng lặp thứ hai, c là gì?",
+            "choices": ["\"red\"", "\"green\"", "\"gold\""],
+            "answer": 1,
+            "explain": "Vòng 1 lấy thứ đầu, vòng 2 lấy thứ hai: \"green\"."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v09-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: thêm một màu. Bài tập 2: tự vẽ biểu đồ cột từ danh sách chiều cao."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v09-try",
+          "title": "Thử thêm",
+          "text": "Đảo thứ tự các màu trong danh sách: táo đổi chỗ màu không? Để \"red\" hai lần thì sao?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v09-e1",
+      "title": "Thêm quả cam",
+      "task": "Thêm \"orange\" vào cuối danh sách colors để có 4 quả.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_list",
+        "pq_for_each",
+        "pq_assign",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v09-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v09-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Bấm vào khối danh sách, thêm một ô.", "Gõ orange vào ô mới."],
+      "hints": ["colors = [\"red\", \"green\", \"gold\", \"orange\"]"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ncolors = [\"red\", \"green\", \"gold\"]\nx = 100\nfor c in colors:\n    draw_circle(x, 300, 30, c)\n    x = x + 150\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ncolors = [\"red\", \"green\", \"gold\", \"orange\"]\nx = 100\nfor c in colors:\n    draw_circle(x, 300, 30, c)\n    x = x + 150\n"
+      }
+    },
+    {
+      "id": "v09-e2",
+      "title": "Biểu đồ cột",
+      "task": "heights là chiều cao 4 cột. Vẽ mỗi cột màu \"teal\" rộng 80, cao h, đáy ở y = 500 (nên y = 500 - h), x bắt đầu 60 và mỗi cột cách 120.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_list",
+        "pq_for_each",
+        "pq_assign",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v09-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v09-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "x = 60 trước vòng lặp.",
+        "for h in heights:",
+        "Trong vòng lặp: vẽ cột ở (x, 500 - h), rộng 80, cao h; rồi x = x + 120."
+      ],
+      "hints": ["Cột cao hơn thì y nhỏ hơn: 500 - h."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nheights = [100, 200, 150, 250]\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nheights = [100, 200, 150, 250]\nx = 60\nfor h in heights:\n    draw_rect(x, 500 - h, 80, h, \"teal\")\n    x = x + 120\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["danh-sach"],
+  "docsUnlocked": []
+}

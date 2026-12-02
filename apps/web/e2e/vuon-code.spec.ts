@@ -45,3 +45,24 @@ test('the Đoán quiz shows the code on its own lines', async ({ page }) => {
   expect(box?.height ?? 0).toBeGreaterThan(100);
   await page.screenshot({ path: 'test-results/shots/vuon-quiz-1280.png' });
 });
+
+// Bài 9 · Danh sách: a bar chart from a list of heights.
+const BARS = `from pyquest import *
+
+heights = [100, 200, 150, 250]
+x = 60
+for h in heights:
+    draw_rect(x, 500 - h, 80, h, "teal")
+    x = x + 120
+`;
+
+test('Bài 9: a list of heights draws a bar chart', async ({ page }) => {
+  await asCoach(page);
+  await page.goto('/l/v09/code?ex=v09-e2');
+  await pythonReady(page);
+  await typeCode(page, BARS);
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('goal-v09-e2-same')).toHaveAttribute('data-ok', 'true');
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: 'test-results/shots/vuon-bars-1280.png' });
+});

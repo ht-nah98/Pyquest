@@ -3,7 +3,7 @@
   "title": "Vườn Code",
   "summary": "Mỗi bài một ý: lệnh, vòng lặp, biến, lưới, nếu… thì, hàm. Đoán, chạy, sửa rồi tự làm, ra ngay quả táo và ô vuông.",
   "draft": true,
-  "lessonIds": ["v00", "v01", "v02", "v03", "v04", "v05", "v06"],
+  "lessonIds": ["v00", "v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09"],
   "stage": {
     "width": 600,
     "height": 600
@@ -38,6 +38,16 @@
       "id": "ham",
       "label": "Hàm",
       "icon": "🧩"
+    },
+    {
+      "id": "dem",
+      "label": "Đếm và cộng",
+      "icon": "🔢"
+    },
+    {
+      "id": "danh-sach",
+      "label": "Danh sách",
+      "icon": "📋"
     }
   ],
   "parts": [
@@ -52,6 +62,10 @@
     {
       "title": "C. Nếu… thì và hàm",
       "lessonIds": ["v05", "v06"]
+    },
+    {
+      "title": "D. Đếm, lặp đến khi, danh sách",
+      "lessonIds": ["v07", "v08", "v09"]
     }
   ]
 }

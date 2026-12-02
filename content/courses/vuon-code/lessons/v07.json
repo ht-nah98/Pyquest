@@ -1,0 +1,171 @@
+{
+  "id": "v07",
+  "courseId": "vuon-code",
+  "order": 7,
+  "title": "Đếm và cộng dồn",
+  "summary": "total = total + 1: lấy số trong hộp, cộng thêm, cất lại. Máy đếm giúp em và print nói ra kết quả.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v07-idea",
+          "title": "Hộp đếm",
+          "text": "total = 0 là hộp đếm bắt đầu từ 0. Mỗi lần vẽ một quả, total = total + 1 làm hộp tăng thêm 1. print(total) nói số trong hộp ra.",
+          "coachNotes": "Giống đếm que tính: mỗi quả bỏ thêm một que vào hộp."
+        },
+        {
+          "id": "v07-guess",
+          "quiz": {
+            "question": "Đoán xem máy in ra số mấy?\n\ntotal = 0\nfor i in range(5):\n    draw_circle(...)\n    total = total + 1\nprint(total)\n",
+            "choices": ["0", "1", "5"],
+            "answer": 2,
+            "explain": "Vòng lặp chạy 5 lần, mỗi lần cộng 1: 5."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v07-read",
+          "title": "Từng vòng một",
+          "text": "Trước vòng lặp total = 0. Sau vòng 1 total = 1, sau vòng 2 total = 2… Dòng total = total + 1 đọc là: total mới bằng total cũ cộng 1."
+        },
+        {
+          "id": "v07-detail",
+          "quiz": {
+            "question": "Nếu đổi thành total = total + 3, sau 5 vòng total bằng mấy?",
+            "choices": ["8", "15", "5"],
+            "answer": 1,
+            "explain": "5 lần, mỗi lần cộng 3: 5 × 3 = 15."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v07-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: đếm 10 quả táo. Bài tập 2: tự tính số táo trong 4 giỏ."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v07-try",
+          "title": "Thử thêm",
+          "text": "Đổi total = total + 1 thành total = total + 2. In ra số mấy? Vì sao đó là phép nhân?",
+          "coachNotes": "Cộng 2 năm lần là 5 × 2. Phép nhân là cộng lặp lại."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v07-e1",
+      "title": "Đếm 10 quả",
+      "task": "Sửa để vẽ 10 quả táo ở x = 30 + i * 60, và total đếm được 10.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign",
+        "pq_print"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v07-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v07-e1-total",
+          "label": "total bằng 10",
+          "kind": "varEquals",
+          "name": "total",
+          "value": 10
+        },
+        {
+          "id": "v07-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Đổi range(5) thành range(10).", "Đổi x thành 30 + i × 60 để táo vừa sân."],
+      "hints": ["total phải bằng 10."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ntotal = 0\nfor i in range(5):\n    draw_circle(60 + i * 120, 300, 25, \"red\")\n    total = total + 1\nprint(total)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ntotal = 0\nfor i in range(10):\n    draw_circle(30 + i * 60, 300, 25, \"red\")\n    total = total + 1\nprint(total)\n"
+      }
+    },
+    {
+      "id": "v07-e2",
+      "title": "Táo trong 4 giỏ",
+      "task": "Vẽ 4 giỏ (ô nâu \"brown\" cạnh 100, y = 250, x = 20 + i * 150). Mỗi giỏ có 3 quả: apples = apples + 3. In ra apples.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign",
+        "pq_print"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v07-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v07-e2-apples",
+          "label": "apples bằng 12",
+          "kind": "varEquals",
+          "name": "apples",
+          "value": 12
+        },
+        {
+          "id": "v07-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Vòng lặp 4 lần, trong đó vẽ một giỏ.",
+        "Thêm apples = apples + 3 trong vòng lặp.",
+        "Sau vòng lặp (không thụt vào): print(apples)."
+      ],
+      "hints": ["4 giỏ × 3 quả = 12."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\napples = 0\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\napples = 0\nfor i in range(4):\n    draw_rect(20 + i * 150, 250, 100, 100, \"brown\")\n    apples = apples + 3\nprint(apples)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["dem"],
+  "docsUnlocked": []
+}
