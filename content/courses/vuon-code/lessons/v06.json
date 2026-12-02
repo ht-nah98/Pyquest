@@ -1,0 +1,167 @@
+{
+  "id": "v06",
+  "courseId": "vuon-code",
+  "order": 6,
+  "title": "Hàm: tự đặt lệnh",
+  "summary": "def draw_apple(x, y): gom nhiều dòng thành một lệnh mới có tên. Gọi bao nhiêu lần cũng được.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v06-idea",
+          "title": "Lệnh của riêng em",
+          "text": "Một quả táo có cuống cần 2 dòng: thân và cuống. def draw_apple(x, y): gom 2 dòng đó thành lệnh draw_apple. x, y là chỗ đặt quả.",
+          "coachNotes": "Giống 'Xưởng Phép Thuật' (khối tự tạo) ở CodeQuest thế giới 8."
+        },
+        {
+          "id": "v06-guess",
+          "quiz": {
+            "question": "Có def draw_apple(x, y) ở trên, rồi hai dòng:\ndraw_apple(150, 300)\ndraw_apple(300, 300)\nĐoán xem vẽ mấy quả táo?",
+            "choices": ["1 quả", "2 quả", "4 quả"],
+            "answer": 1,
+            "explain": "def chỉ dạy máy cách vẽ. Hai dòng draw_apple(...) ở dưới mới vẽ: 2 quả."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v06-read",
+          "title": "Dạy trước, gọi sau",
+          "text": "Phần def chưa vẽ gì cả, nó chỉ dạy máy. Mỗi lần gọi draw_apple(150, 300), máy chạy 2 dòng bên trong với x = 150, y = 300."
+        },
+        {
+          "id": "v06-detail",
+          "quiz": {
+            "question": "Gọi draw_apple(450, 300). Cuống táo ở x bằng mấy?",
+            "choices": ["450", "447", "300"],
+            "answer": 1,
+            "explain": "Cuống ở x - 3 = 450 - 3 = 447."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v06-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: gọi thêm một quả. Bài tập 2: gọi hàm trong vòng lặp để có 5 quả."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v06-try",
+          "title": "Thử thêm",
+          "text": "Thêm một lá xanh vào trong def. Tất cả các quả đều có lá: sửa một chỗ, mọi quả đổi theo."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v06-e1",
+      "title": "Quả thứ ba",
+      "task": "Gọi draw_apple thêm một lần ở (450, 300).",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v06-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v06-e1-call",
+          "label": "Gọi draw_apple 3 lần",
+          "kind": "called",
+          "name": "draw_apple",
+          "min": 3
+        },
+        {
+          "id": "v06-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Kéo thêm một khối gọi draw_apple.", "x = 450, y = 300."],
+      "hints": ["draw_apple(450, 300)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\ndraw_apple(150, 300)\ndraw_apple(300, 300)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\ndraw_apple(150, 300)\ndraw_apple(300, 300)\ndraw_apple(450, 300)\n"
+      }
+    },
+    {
+      "id": "v06-e2",
+      "title": "5 quả bằng vòng lặp",
+      "task": "Dùng vòng lặp gọi draw_apple 5 lần: x = 60 + i * 120, y = 300.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_def"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v06-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v06-e2-call",
+          "label": "Gọi draw_apple 5 lần",
+          "kind": "called",
+          "name": "draw_apple",
+          "min": 5,
+          "distinct": true
+        },
+        {
+          "id": "v06-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối 'lặp … lần', gõ 5.",
+        "Đưa lời gọi draw_apple vào trong, x = 60 + i × 120."
+      ],
+      "hints": ["for i in range(5):"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\ndraw_apple(60, 300)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\nfor i in range(5):\n    draw_apple(60 + i * 120, 300)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["ham"],
+  "docsUnlocked": []
+}

@@ -67,7 +67,7 @@ test('the coach opens Bài 0 of Hầm Ngọc: plays the sample game, walks the s
         .locator('[data-testid^=course-]')
         .evaluateAll((els) => els.map((e) => e.getAttribute('data-testid'))),
     )
-    .toEqual(['course-rua-hoa-si', 'course-bay-qua-khe', 'course-ham-ngoc']);
+    .toEqual(['course-vuon-code', 'course-bay-qua-khe', 'course-ham-ngoc']);
   await expect(page.getByTestId('course-ham-ngoc')).toContainText('Bản nháp');
   await expect(page.getByTestId('course-bay-qua-khe')).not.toContainText('Bản nháp');
   await page.screenshot({ path: `${SHOTS}/ham-ngoc-courses.png` });

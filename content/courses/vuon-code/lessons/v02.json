@@ -1,0 +1,148 @@
+{
+  "id": "v02",
+  "courseId": "vuon-code",
+  "order": 2,
+  "title": "Dùng i để thay đổi",
+  "summary": "i đổi sau mỗi vòng, nên đặt i vào x, y hay cỡ thì mỗi hình một khác.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v02-idea",
+          "title": "i nằm ở đâu, hình đổi ở đó",
+          "text": "Đặt i vào x: táo xếp hàng ngang. Đặt i vào y: táo xếp cột dọc. Đặt i vào bán kính: táo to dần."
+        },
+        {
+          "id": "v02-guess",
+          "quiz": {
+            "question": "Code này xếp táo thế nào?\n\nfor i in range(5):\n    draw_circle(300, 60 + i * 120, 25, \"red\")\n",
+            "choices": ["Hàng ngang", "Cột dọc", "Chồng lên một chỗ"],
+            "answer": 1,
+            "explain": "i nằm ở y, mà y lớn dần là đi xuống: cột dọc."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v02-read",
+          "title": "y tăng là đi xuống",
+          "text": "y = 60 + i * 120: 60, 180, 300, 420, 540. Trên sân, y càng lớn càng ở dưới."
+        },
+        {
+          "id": "v02-detail",
+          "quiz": {
+            "question": "Bán kính là 10 + i * 10. Quả thứ nhất (i = 0) có bán kính bao nhiêu?",
+            "choices": ["0", "10", "20"],
+            "answer": 1,
+            "explain": "10 + 0 × 10 = 10."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v02-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: cho táo to dần. Bài tập 2: tự xếp cầu thang ô vuông."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v02-try",
+          "title": "Thử thêm",
+          "text": "Đặt i vào cả x lẫn y: draw_circle(60 + i * 120, 60 + i * 120, 25, \"red\"). Táo xếp thành đường gì?",
+          "coachNotes": "Đường chéo."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v02-e1",
+      "title": "Táo to dần",
+      "task": "5 quả táo hàng ngang đang bằng nhau. Sửa bán kính thành 10 + i * 10 để quả sau to hơn quả trước.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v02-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v02-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Tìm số 25 (bán kính).", "Thay bằng khối '+': 10 + (i × 10)."],
+      "hints": ["10 + i * 10"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_circle(60 + i * 120, 300, 25, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_circle(60 + i * 120, 300, 10 + i * 10, \"red\")\n"
+      }
+    },
+    {
+      "id": "v02-e2",
+      "title": "Cầu thang ô vuông",
+      "task": "Vẽ 5 ô vuông cam (\"orange\") cạnh 60: x = 50 + i * 100, y = 450 - i * 80. Ô sau cao hơn ô trước.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v02-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v02-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Hàng ô có sẵn, cùng y = 450.", "Đổi y thành 450 - i × 80."],
+      "hints": ["y nhỏ đi là đi lên."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_rect(50 + i * 100, 450, 60, 60, \"orange\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_rect(50 + i * 100, 450 - i * 80, 60, 60, \"orange\")\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}

@@ -205,69 +205,6 @@
       "example": "if clicked():\n    score = score + 1",
       "lesson": "h13",
       "gameOnly": true
-    },
-    {
-      "name": "forward",
-      "signature": "forward(bước)",
-      "vi": "Rùa đi thẳng về phía nó đang nhìn, đủ số bước (điểm ảnh). Bút đang hạ thì rùa kẻ một đường.",
-      "why": "Rùa nhớ chỗ đứng và hướng của nó, nên em chỉ cần nói đi bao xa, không phải tính tọa độ hai đầu.",
-      "inside": "Tính điểm mới bằng cos, sin của hướng. Bút hạ thì _emit gửi một đường thẳng, rồi gửi chỗ đứng mới của rùa.",
-      "example": "forward(100)",
-      "lesson": "r00"
-    },
-    {
-      "name": "backward",
-      "signature": "backward(bước)",
-      "vi": "Rùa lùi lại đủ số bước, mặt vẫn nhìn hướng cũ.",
-      "why": "Đôi khi cần quay về chỗ cũ mà không phải quay đầu hai lần.",
-      "inside": "Gọi forward với số bước âm.",
-      "example": "backward(50)",
-      "lesson": "r02"
-    },
-    {
-      "name": "left",
-      "signature": "left(độ)",
-      "vi": "Rùa quay sang trái tại chỗ. 90 độ là một góc vuông, 360 độ là một vòng.",
-      "why": "Muốn đổi hướng đi thì phải quay. Đo bằng độ để biết quay nhiều hay ít.",
-      "inside": "Cộng số độ vào hướng của rùa, rồi gửi chỗ đứng và hướng mới.",
-      "example": "left(90)",
-      "lesson": "r01"
-    },
-    {
-      "name": "right",
-      "signature": "right(độ)",
-      "vi": "Rùa quay sang phải tại chỗ.",
-      "why": "Quay phải 90 độ cũng là quay trái 270 độ, nhưng nói \"phải\" thì dễ nghĩ hơn.",
-      "inside": "Gọi left với số độ âm.",
-      "example": "right(90)",
-      "lesson": "r02"
-    },
-    {
-      "name": "penup",
-      "signature": "penup()",
-      "vi": "Rùa nhấc bút lên: đi mà không vẽ.",
-      "why": "Để vẽ hai hình rời nhau, rùa phải đi tới chỗ mới mà không để lại vết.",
-      "inside": "Ghi bút đang nhấc. forward thấy vậy thì không gửi đường thẳng.",
-      "example": "penup()",
-      "lesson": "r03"
-    },
-    {
-      "name": "pendown",
-      "signature": "pendown()",
-      "vi": "Rùa hạ bút xuống: đi tới đâu vẽ tới đó.",
-      "why": "Nhấc bút xong thì phải hạ lại mới vẽ tiếp được.",
-      "inside": "Ghi bút đang hạ.",
-      "example": "pendown()",
-      "lesson": "r03"
-    },
-    {
-      "name": "pencolor",
-      "signature": "pencolor(màu)",
-      "vi": "Đổi màu bút cho những đường rùa vẽ sau đó.",
-      "why": "Một bức tranh nhiều màu: đổi màu bút giữa chừng.",
-      "inside": "Ghi màu mới. Các đường vẽ sau lấy màu này.",
-      "example": "pencolor(\"red\")",
-      "lesson": "r03"
     }
   ]
 }

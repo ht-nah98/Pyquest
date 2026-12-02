@@ -1,0 +1,131 @@
+{
+  "id": "v00",
+  "courseId": "vuon-code",
+  "order": 0,
+  "title": "Lệnh chạy lần lượt",
+  "summary": "Mỗi dòng code là một việc. Máy làm từ dòng trên xuống dòng dưới.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v00-idea",
+          "title": "Một dòng, một quả táo",
+          "text": "draw_circle(100, 300, 25, \"red\") vẽ một quả táo đỏ: tâm ở x = 100, y = 300, bán kính 25. Máy đọc code từ trên xuống, mỗi dòng làm một việc.",
+          "coachNotes": "Chỉ vào từng số: x, y, bán kính, màu. Bé đã quen tuần tự ở CodeQuest thế giới 1."
+        },
+        {
+          "id": "v00-guess",
+          "quiz": {
+            "question": "Đoán xem code này vẽ mấy quả táo?\n\ndraw_circle(100, 300, 25, \"red\")\ndraw_circle(200, 300, 25, \"red\")\n",
+            "choices": ["1 quả", "2 quả", "3 quả"],
+            "answer": 1,
+            "explain": "Có 2 dòng draw_circle nên có 2 quả táo."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v00-read",
+          "title": "Từng dòng làm gì",
+          "text": "Dòng 1 vẽ quả ở x = 100. Dòng 2 vẽ quả ở x = 200, bên phải quả đầu. Muốn thêm quả thì thêm một dòng."
+        },
+        {
+          "id": "v00-detail",
+          "quiz": {
+            "question": "Muốn quả thứ ba nằm bên phải hai quả kia, x nên là bao nhiêu?",
+            "choices": ["50", "150", "300"],
+            "answer": 2,
+            "explain": "x càng lớn càng sang phải: 100, 200 rồi 300."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v00-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: chạy code mẫu, rồi thêm quả táo thứ ba. Bài tập 2: tự vẽ ba ô vuông."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v00-try",
+          "title": "Thử thêm",
+          "text": "Muốn vẽ 10 quả táo thì phải viết bao nhiêu dòng? Bài sau có cách viết ngắn hơn nhiều.",
+          "coachNotes": "10 dòng. Mở đầu cho vòng lặp."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v00-e1",
+      "title": "Thêm quả thứ ba",
+      "task": "Code đang vẽ 2 quả táo. Thêm một dòng để có quả thứ ba ở x = 300.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_text", "pq_draw_circle", "pq_draw_rect"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v00-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v00-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Bấm ▶ Chạy xem 2 quả.", "Thêm khối vẽ hình tròn thứ ba, x = 300."],
+      "hints": ["draw_circle(300, 300, 25, \"red\")"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndraw_circle(100, 300, 25, \"red\")\ndraw_circle(200, 300, 25, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndraw_circle(100, 300, 25, \"red\")\ndraw_circle(200, 300, 25, \"red\")\ndraw_circle(300, 300, 25, \"red\")\n"
+      }
+    },
+    {
+      "id": "v00-e2",
+      "title": "Ba ô vuông xanh",
+      "task": "Vẽ 3 ô vuông xanh lá (\"green\") cạnh 50, ở y = 300, x = 100, 200, 300.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_text", "pq_draw_circle", "pq_draw_rect"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v00-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v00-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Ô đầu có sẵn.", "Thêm 2 khối vẽ hình chữ nhật, chỉ đổi x."],
+      "hints": ["Ba dòng giống nhau, chỉ khác x."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndraw_rect(100, 300, 50, 50, \"green\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndraw_rect(100, 300, 50, 50, \"green\")\ndraw_rect(200, 300, 50, 50, \"green\")\ndraw_rect(300, 300, 50, 50, \"green\")\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["tuan-tu"],
+  "docsUnlocked": []
+}

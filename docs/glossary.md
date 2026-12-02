@@ -18,8 +18,6 @@
 | Chạy kịch bản | `mode: 'script'` | code chạy một lần, lệnh vẽ được ghi rồi phát lại |
 | Chạy game | `mode: 'game'` | nền tảng gọi `update()` rồi `draw()` mỗi khung hình |
 | Nhật ký lệnh vẽ | `DrawEvent[]` | thứ thay cho log |
-| Rùa | `turtle` (sự kiện), `forward`/`left`… | con trỏ cầm bút: đi, quay, nhấc bút (ADR 0015) |
-| 👣 Bước này | `StepValues` | giá trị biến tại bước rùa đang vẽ |
 | Ô biến | `VarWatch` | giá trị biến hiện dưới sân chơi |
 | Khối code chữ | `pq_raw` | dòng Python chưa có khối, giữ nguyên |
 | Kho hình | `AssetLibrary` | `content/assets/library/` |

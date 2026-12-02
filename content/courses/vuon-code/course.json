@@ -1,0 +1,57 @@
+{
+  "id": "vuon-code",
+  "title": "Vườn Code",
+  "summary": "Mỗi bài một ý: lệnh, vòng lặp, biến, lưới, nếu… thì, hàm. Đoán, chạy, sửa rồi tự làm, ra ngay quả táo và ô vuông.",
+  "draft": true,
+  "lessonIds": ["v00", "v01", "v02", "v03", "v04", "v05", "v06"],
+  "stage": {
+    "width": 600,
+    "height": 600
+  },
+  "roadmap": [
+    {
+      "id": "tuan-tu",
+      "label": "Lệnh lần lượt",
+      "icon": "🍎"
+    },
+    {
+      "id": "lap",
+      "label": "Vòng lặp",
+      "icon": "🔁"
+    },
+    {
+      "id": "bien",
+      "label": "Biến",
+      "icon": "📦"
+    },
+    {
+      "id": "luoi",
+      "label": "Lưới",
+      "icon": "🟩"
+    },
+    {
+      "id": "dieu-kien",
+      "label": "Nếu… thì",
+      "icon": "🔀"
+    },
+    {
+      "id": "ham",
+      "label": "Hàm",
+      "icon": "🧩"
+    }
+  ],
+  "parts": [
+    {
+      "title": "A. Lệnh và vòng lặp",
+      "lessonIds": ["v00", "v01", "v02"]
+    },
+    {
+      "title": "B. Biến và lưới",
+      "lessonIds": ["v03", "v04"]
+    },
+    {
+      "title": "C. Nếu… thì và hàm",
+      "lessonIds": ["v05", "v06"]
+    }
+  ]
+}

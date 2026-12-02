@@ -9,27 +9,15 @@ export function pythonRepr(v: number | string | boolean): string {
   return typeof v === 'string' ? `"${v}"` : String(v);
 }
 
-/** Values at one turtle step (ADR 0015); vars null once the replay is over. count: steps shown in this run. */
-export type StepValues = {
-  vars: Readonly<Record<string, number | string | boolean>> | null;
-  count: number;
-};
-
-/**
- * Variable values from the last run: what replaces a log (spec §1). While the turtle walks, the values at the
- * step on screen instead (👣), so the child sees i grow loop after loop.
- */
-export function VarWatch({ result, step }: { result: RunResult | null; step?: StepValues }) {
-  const now = step?.vars ?? null;
-  const vars = Object.entries(now ?? result?.vars ?? {});
+/** Variable values from the last run: what replaces a log (spec §1). */
+export function VarWatch({ result }: { result: RunResult | null }) {
+  const vars = Object.entries(result?.vars ?? {});
   if (vars.length === 0) return null;
   return (
     <div
       className="max-h-[3.25rem] overflow-y-auto rounded-[8px] bg-paper-2 px-2 py-1 font-code text-sm"
       data-testid="var-watch"
-      data-steps={step?.count ?? 0}
     >
-      {now !== null && <span className="mr-2 font-sans font-bold">👣 Bước này:</span>}
       {vars.map(([k, v]) => (
         <span key={k} className="mr-3 inline-block">
           {k} = <b>{pythonRepr(v)}</b>

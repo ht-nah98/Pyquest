@@ -885,39 +885,3 @@ describe('text the blocks must not touch', () => {
     expect(roundTrip('if a: import math').trimEnd()).toBe('if a:\n    import math');
   });
 });
-
-describe('turtle blocks (ADR 0015)', () => {
-  test.each([
-    ['forward(100)', 'pq_forward'],
-    ['forward(size * 2)', 'pq_forward'],
-    ['backward(50)', 'pq_backward'],
-    ['left(90)', 'pq_left'],
-    ['right(360 / n)', 'pq_right'],
-    ['penup()', 'pq_penup'],
-    ['pendown()', 'pq_pendown'],
-    ['pencolor("red")', 'pq_pencolor'],
-  ])('%j is a real block (%s) and survives the round trip', (source, type) => {
-    const tree = py.parseBlocks(source);
-    if (!tree.ok) throw new Error(tree.messageVi);
-    expect(tree.statements[0]?.type).toBe(type);
-    expect(JSON.stringify(tree.statements)).not.toContain('pq_raw');
-    expect(roundTrip(source).trimEnd()).toBe(source);
-  });
-
-  test('a square in a loop round-trips', () => {
-    const source = 'for _ in range(4):\n    forward(100)\n    left(90)';
-    expect(roundTrip(source).trimEnd()).toBe(source);
-  });
-
-  test('the 🐢 Rùa toolbox blocks walk 100, turn left 90 and take a red pen', () => {
-    const tb = toolboxFor(['pq_forward', 'pq_left', 'pq_pencolor']);
-    if (tb.kind !== 'categoryToolbox') throw new Error('categories');
-    expect(tb.contents[0]?.name).toBe('🐢 Rùa');
-    const blocks = tb.contents[0]?.contents ?? [];
-    expect(
-      blocks.map((b) =>
-        toPython({ blocks: { languageVersion: 0, blocks: [{ ...b, x: 0, y: 0 }] } }),
-      ),
-    ).toEqual(['forward(100)\n', 'left(90)\n', 'pencolor("red")\n']);
-  });
-});

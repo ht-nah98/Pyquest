@@ -2,7 +2,7 @@
   "id": "bay-qua-khe",
   "title": "Bay Qua Khe",
   "summary": "Tự làm một game bay luồn qua khe bằng Python, từ ý tưởng tới sản phẩm chơi được.",
-  "after": "rua-hoa-si",
+  "after": "vuon-code",
   "lessonIds": [
     "l00",
     "l01",

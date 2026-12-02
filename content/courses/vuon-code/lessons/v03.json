@@ -1,0 +1,164 @@
+{
+  "id": "v03",
+  "courseId": "vuon-code",
+  "order": 3,
+  "title": "Biến: hộp có tên",
+  "summary": "count = 4 cất số 4 vào hộp tên count. Sửa một chỗ, cả bài đổi theo.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v03-idea",
+          "title": "Hộp có tên",
+          "text": "count = 4 nghĩa là: lấy một cái hộp, đặt tên count, cất số 4 vào. Chỗ nào viết count, máy lấy số trong hộp ra dùng.",
+          "coachNotes": "Giống 'chiếc hộp có tên' ở CodeQuest thế giới 7 (bé sẽ học)."
+        },
+        {
+          "id": "v03-guess",
+          "quiz": {
+            "question": "Code này vẽ mấy quả táo, màu gì?\n\ncount = 4\ncolor = \"red\"\nfor i in range(count):\n    draw_circle(60 + i * 70, 300, 25, color)\n",
+            "choices": ["4 quả đỏ", "1 quả đỏ", "4 quả màu \"color\""],
+            "answer": 0,
+            "explain": "count chứa 4, color chứa \"red\"."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v03-read",
+          "title": "Sửa một chỗ",
+          "text": "Đổi count = 4 thành count = 7 là có 7 quả, không phải sửa vòng lặp. Đổi color là đổi màu cả hàng."
+        },
+        {
+          "id": "v03-detail",
+          "quiz": {
+            "question": "Viết count = 6 rồi chạy. Vòng lặp chạy mấy lần?",
+            "choices": ["4 lần", "6 lần", "count lần, không biết"],
+            "answer": 1,
+            "explain": "range(count) lấy số đang ở trong hộp: 6."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v03-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: chỉ sửa hai hộp để có 8 quả vàng. Bài tập 2: tự tạo hộp size."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v03-try",
+          "title": "Thử thêm",
+          "text": "Thêm hộp gap = 70 và viết x = 60 + i * gap. Đổi gap thành 50: táo xích lại gần."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v03-e1",
+      "title": "8 quả táo vàng",
+      "task": "Chỉ sửa hai hộp: count thành 8 và color thành \"gold\".",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v03-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v03-e1-count",
+          "label": "count bằng 8",
+          "kind": "varEquals",
+          "name": "count",
+          "value": 8
+        },
+        {
+          "id": "v03-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Đổi số trong 'đặt count'.", "Đổi chữ trong 'đặt color'."],
+      "hints": ["count = 8", "color = \"gold\""],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ncount = 4\ncolor = \"red\"\nfor i in range(count):\n    draw_circle(60 + i * 70, 300, 25, color)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ncount = 8\ncolor = \"gold\"\nfor i in range(count):\n    draw_circle(60 + i * 70, 300, 25, color)\n"
+      }
+    },
+    {
+      "id": "v03-e2",
+      "title": "Ô vuông cạnh size",
+      "task": "Tạo hộp size = 80. Vẽ 3 ô tím (\"purple\") ở y = 250, x = 50 + i * 180, rộng và cao đều là size.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_assign"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v03-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v03-e2-size",
+          "label": "size bằng 80",
+          "kind": "varEquals",
+          "name": "size",
+          "value": 80
+        },
+        {
+          "id": "v03-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Kéo khối 'đặt … = …' lên đầu: size = 80.", "Thay hai số 40 bằng biến size."],
+      "hints": ["Rộng và cao đều là size."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(3):\n    draw_rect(50 + i * 180, 250, 40, 40, \"purple\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nsize = 80\nfor i in range(3):\n    draw_rect(50 + i * 180, 250, size, size, \"purple\")\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["bien"],
+  "docsUnlocked": []
+}

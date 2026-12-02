@@ -1,0 +1,150 @@
+{
+  "id": "v01",
+  "courseId": "vuon-code",
+  "order": 1,
+  "title": "Vòng lặp for",
+  "summary": "for i in range(n): làm lại n lần. Từ 1 quả táo thành 10 quả chỉ bằng 2 dòng.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v01-idea",
+          "title": "Làm lại nhiều lần",
+          "text": "for i in range(3): nghĩa là: làm dòng thụt vào bên dưới 3 lần. Mỗi lần i tăng thêm 1: 0, 1, 2.",
+          "coachNotes": "Giống khối 'lặp n lần' ở CodeQuest thế giới 2. Điểm mới: có i đếm số lần."
+        },
+        {
+          "id": "v01-guess",
+          "quiz": {
+            "question": "Đoán xem code này vẽ mấy quả táo?\n\nfor i in range(3):\n    draw_circle(30 + i * 60, 300, 25, \"red\")\n",
+            "choices": ["1 quả", "3 quả", "60 quả"],
+            "answer": 1,
+            "explain": "range(3) lặp 3 lần, mỗi lần một quả."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v01-read",
+          "title": "Vì sao táo không chồng lên nhau",
+          "text": "x = 30 + i * 60. Lần đầu i = 0 nên x = 30. Lần hai i = 1, x = 90. Lần ba i = 2, x = 150. Mỗi quả dịch sang phải 60.",
+          "coachNotes": "Kẻ bảng 2 cột i và x lên bảng, cho bé điền."
+        },
+        {
+          "id": "v01-detail",
+          "quiz": {
+            "question": "Ở lần lặp thứ ba, i bằng mấy?",
+            "choices": ["1", "2", "3"],
+            "answer": 1,
+            "explain": "i bắt đầu từ 0: lần 1 là 0, lần 2 là 1, lần 3 là 2."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v01-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: đổi một số để có 10 quả táo. Bài tập 2: tự xếp 5 ô vuông thành hàng."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v01-try",
+          "title": "Thử thêm",
+          "text": "Đổi 60 thành 30: táo xích lại gần hay xa nhau? Đổi range(10) thành range(12): quả cuối còn trong sân không?",
+          "coachNotes": "Sân rộng 600. 30 + 11 × 60 = 690 nên quả cuối ra ngoài."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v01-e1",
+      "title": "Từ 3 quả thành 10 quả",
+      "task": "Code đang vẽ 3 quả táo. Chỉ đổi một số để vẽ 10 quả.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v01-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v01-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Tìm số 3 trong khối lặp.", "Đổi thành 10 rồi chạy."],
+      "hints": ["for i in range(10):"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(3):\n    draw_circle(30 + i * 60, 300, 25, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(10):\n    draw_circle(30 + i * 60, 300, 25, \"red\")\n"
+      }
+    },
+    {
+      "id": "v01-e2",
+      "title": "Hàng 5 ô vuông",
+      "task": "Dùng vòng lặp vẽ 5 ô vuông xanh dương (\"blue\") cạnh 60 ở y = 300, x = 50 + i * 100.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v01-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v01-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Kéo khối 'lặp … lần', gõ 5.", "Đưa khối vẽ ô vào trong, x = 50 + i × 100."],
+      "hints": ["x = 50 + i * 100"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndraw_rect(50, 300, 60, 60, \"blue\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(5):\n    draw_rect(50 + i * 100, 300, 60, 60, \"blue\")\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["lap"],
+  "docsUnlocked": []
+}

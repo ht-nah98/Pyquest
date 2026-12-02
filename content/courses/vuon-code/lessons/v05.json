@@ -1,0 +1,157 @@
+{
+  "id": "v05",
+  "courseId": "vuon-code",
+  "order": 5,
+  "title": "Nếu… không thì…",
+  "summary": "if hỏi một câu đúng hay sai, rồi chọn làm việc này hay việc kia.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v05-idea",
+          "title": "Máy chọn đường",
+          "text": "if i < 3: hỏi 'i nhỏ hơn 3 phải không?'. Đúng thì làm dòng dưới if. Sai thì làm dòng dưới else.",
+          "coachNotes": "Giống 'Ngã Ba Quyết Định' ở CodeQuest thế giới 4."
+        },
+        {
+          "id": "v05-guess",
+          "quiz": {
+            "question": "Vòng lặp chạy 6 lần, i = 0 tới 5.\nif i < 3: táo đỏ\nelse: táo xanh\nĐoán xem có mấy quả táo xanh?",
+            "choices": ["3 quả", "6 quả", "0 quả"],
+            "answer": 0,
+            "explain": "i = 0, 1, 2 nhỏ hơn 3 nên đỏ; i = 3, 4, 5 thì xanh."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v05-read",
+          "title": "Chẵn và lẻ",
+          "text": "i % 2 là số dư khi chia i cho 2. Dư 0 là số chẵn, dư 1 là số lẻ. if i % 2 == 0: hỏi 'i có chẵn không?'.",
+          "coachNotes": "Ôn chẵn lẻ lớp 4: 0, 2, 4 chẵn; 1, 3, 5 lẻ."
+        },
+        {
+          "id": "v05-detail",
+          "quiz": {
+            "question": "i = 4. Câu i % 2 == 0 đúng hay sai?",
+            "choices": ["Đúng, 4 là số chẵn", "Sai, 4 là số lẻ"],
+            "answer": 0,
+            "explain": "4 chia 2 dư 0."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v05-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: chỉ 2 quả đầu đỏ. Bài tập 2: tự tô ô chẵn vàng, ô lẻ cam."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v05-try",
+          "title": "Thử thêm",
+          "text": "Đổi i < 3 thành i > 3. Quả nào đỏ? Đổi thành i == 0: chỉ một quả đỏ?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v05-e1",
+      "title": "Chỉ 2 quả đầu đỏ",
+      "task": "Sửa câu hỏi của if để chỉ 2 quả đầu màu đỏ, 4 quả sau màu xanh.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_if_else",
+        "pq_compare"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v05-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v05-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Tìm số 3 trong câu hỏi i < 3.", "Đổi thành 2."],
+      "hints": ["if i < 2:"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(6):\n    if i < 3:\n        draw_circle(60 + i * 90, 300, 30, \"red\")\n    else:\n        draw_circle(60 + i * 90, 300, 30, \"green\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(6):\n    if i < 2:\n        draw_circle(60 + i * 90, 300, 30, \"red\")\n    else:\n        draw_circle(60 + i * 90, 300, 30, \"green\")\n"
+      }
+    },
+    {
+      "id": "v05-e2",
+      "title": "Ô chẵn vàng, ô lẻ cam",
+      "task": "Vẽ 8 ô cạnh 50 ở y = 300, x = 20 + i * 70. Ô có i chẵn màu vàng (\"gold\"), i lẻ màu cam (\"orange\").",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith",
+        "pq_if_else",
+        "pq_compare"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v05-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v05-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Đưa khối 'nếu … thì … không thì' vào trong vòng lặp.",
+        "Câu hỏi: i % 2 == 0.",
+        "Hai nhánh vẽ cùng ô, khác màu."
+      ],
+      "hints": ["if i % 2 == 0:"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(8):\n    draw_rect(20 + i * 70, 300, 50, 50, \"gold\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(8):\n    if i % 2 == 0:\n        draw_rect(20 + i * 70, 300, 50, 50, \"gold\")\n    else:\n        draw_rect(20 + i * 70, 300, 50, 50, \"orange\")\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["dieu-kien"],
+  "docsUnlocked": []
+}

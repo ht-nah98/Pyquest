@@ -1,6 +1,7 @@
 # 0015. Lệnh rùa: forward, left, right, penup, pendown, pencolor
 
-02/12/2026 · Chấp nhận (HLV duyệt thiết kế "Rùa Họa Sĩ" 02/12)
+02/12/2026 · **Đã bỏ** (02/12/2026): HLV đánh giá khóa rùa quá cầu kỳ. Code đã gỡ, thay bằng khóa "Vườn Code"
+(`superpowers/specs/2026-12-02-vuon-code-design.md`).
 
 ## Bối cảnh
 

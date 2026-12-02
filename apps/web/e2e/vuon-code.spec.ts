@@ -1,0 +1,47 @@
+import { expect, test } from '@playwright/test';
+import { asCoach, expectNoPageScroll, newStudent, pythonReady, typeCode } from './helpers';
+
+// Vườn Code, Bài 1 · Vòng lặp for: from 3 apples to 10 by changing one number.
+const TEN = `from pyquest import *
+
+for i in range(10):
+    draw_circle(30 + i * 60, 300, 25, "red")
+`;
+
+test('the draft course is the coach’s only: a child does not see its card', async ({ page }) => {
+  await newStudent(page);
+  await expect(page.getByTestId('course-bay-qua-khe')).toBeVisible();
+  await expect(page.getByTestId('course-vuon-code')).toHaveCount(0);
+});
+
+test('Bài 1: 3 apples become 10 with one number, and it looks like the model', async ({ page }) => {
+  await asCoach(page);
+  await expect(page.getByTestId('course-vuon-code')).toBeVisible();
+  await page.goto('/l/v01/code?ex=v01-e1');
+  await pythonReady(page);
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('goal-v01-e1-same')).toHaveAttribute('data-ok', 'false');
+  await typeCode(page, TEN);
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('goal-v01-e1-same')).toHaveAttribute('data-ok', 'true');
+  await expect(page.getByTestId('match-score')).toContainText('Giống mẫu 100%');
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: 'test-results/shots/vuon-1280.png' });
+  await page.setViewportSize({ width: 1866, height: 966 });
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: 'test-results/shots/vuon-1866.png' });
+});
+
+test('the Đoán quiz shows the code on its own lines', async ({ page }) => {
+  await asCoach(page);
+  await page.goto('/l/v01');
+  await expect(page.locator('[data-mode=present]')).toBeVisible();
+  // Slide 2 of Bài 1 is the Đoán quiz.
+  await page.keyboard.press('ArrowRight');
+  const question = page.getByTestId('quiz').locator('p').first();
+  await expect(question).toContainText('for i in range(3):');
+  // Kept on their own lines: the question is several lines tall, not one long line.
+  const box = await question.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThan(100);
+  await page.screenshot({ path: 'test-results/shots/vuon-quiz-1280.png' });
+});

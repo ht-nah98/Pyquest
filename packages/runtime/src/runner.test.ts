@@ -1,6 +1,5 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { PyRunner } from './index';
-import type { DrawEvent, RunResult } from './index';
 
 let py: PyRunner;
 beforeAll(async () => {
@@ -696,70 +695,5 @@ def update():
   test('a very long key is cut short', async () => {
     const r = await run(`d = {}\nd["${'a'.repeat(100)}"]`);
     expect(r.error?.messageVi).toBe(`Dòng 3: hộp không có ngăn "${'a'.repeat(19)}…".`);
-  });
-});
-
-describe('the turtle (ADR 0015)', () => {
-  const STAGE = { width: 600, height: 600 };
-  const runOn = (code: string) =>
-    py.runScript({ 'main.py': IMPORT + code }, 'main.py', {
-      seed: 1,
-      maxEvents: 5000,
-      stage: STAGE,
-    });
-  const lines = (r: RunResult) =>
-    r.events.filter((e): e is Extract<DrawEvent, { t: 'line' }> => e.t === 'line');
-  const turtles = (r: RunResult) =>
-    r.events.filter((e): e is Extract<DrawEvent, { t: 'turtle' }> => e.t === 'turtle');
-
-  test('a square: starts in the middle facing right, left(90) turns it up the screen', async () => {
-    const r = await runOn('for _ in range(4):\n    forward(100)\n    left(90)\n');
-    expect(r.error).toBeUndefined();
-    expect(lines(r).map((e) => [e.x1, e.y1, e.x2, e.y2])).toEqual([
-      [300, 300, 400, 300],
-      [400, 300, 400, 200],
-      [400, 200, 300, 200],
-      [300, 200, 300, 300],
-    ]);
-    expect(lines(r)[0]).toMatchObject({ color: 'black', width: 3 });
-    const last = turtles(r).at(-1);
-    expect(last).toMatchObject({ x: 300, y: 300, heading: 0, pen: true });
-  });
-
-  test('penup moves without a line; pencolor and backward', async () => {
-    const r = await runOn('penup()\nforward(50)\npendown()\npencolor("red")\nbackward(10)\n');
-    expect(lines(r)).toEqual([
-      { t: 'line', x1: 350, y1: 300, x2: 340, y2: 300, color: 'red', width: 3 },
-    ]);
-    expect(turtles(r).at(-1)).toMatchObject({ x: 340, y: 300, pen: true });
-    expect(turtles(r)[1]).toMatchObject({ x: 350, pen: false });
-  });
-
-  test('right turns clockwise; angles add up', async () => {
-    const r = await runOn('right(90)\nforward(10)\nleft(450)\n');
-    expect(lines(r)[0]).toMatchObject({ x1: 300, y1: 300, x2: 300, y2: 310 });
-    expect(turtles(r).at(-1)?.heading).toBe(0);
-  });
-
-  test("every step carries the child's variables: the loop's i, a function's own names", async () => {
-    const loop = await runOn('size = 10\nfor i in range(3):\n    forward(size)\n');
-    expect(turtles(loop).map((t) => t.vars?.i)).toEqual([0, 1, 2]);
-    expect(turtles(loop)[0]?.vars?.size).toBe(10);
-    const fn = await runOn('def step(size):\n    forward(size)\n\nstep(20)\n');
-    expect(turtles(fn)[0]?.vars).toMatchObject({ size: 20 });
-    expect(Object.keys(turtles(fn)[0]?.vars ?? {})).not.toContain('step');
-  });
-
-  test('a word instead of a number is a Vietnamese error on the line', async () => {
-    const r = await runOn('forward("a")\n');
-    expect(r.error?.line).toBe(2);
-    expect(r.error?.messageVi).toContain('n');
-    expect(r.error?.messageVi).toContain('số');
-  });
-
-  test('every run starts fresh, and clear() does not move the turtle', async () => {
-    await runOn('forward(100)\n');
-    const r = await runOn('clear("white")\nforward(1)\n');
-    expect(lines(r)[0]).toMatchObject({ x1: 300, y1: 300, x2: 301 });
   });
 });

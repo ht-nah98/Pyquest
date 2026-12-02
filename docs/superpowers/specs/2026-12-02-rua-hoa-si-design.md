@@ -1,5 +1,8 @@
 # Khóa "Rùa Họa Sĩ": học biến, lặp, hàm bằng vẽ rùa và câu đố robot
 
+> **Đã bỏ (02/12/2026).** HLV dạy thử bản đợt 1 và đánh giá kém: quá cầu kỳ (rùa, đi từng bước, ô 👣). Thay bằng
+> `2026-12-02-vuon-code-design.md`.
+
 **Ngày:** 02/12/2026 · **HLV duyệt:** 02/12/2026 ("Duyệt, làm đợt 1")
 
 ## 1. Vì sao

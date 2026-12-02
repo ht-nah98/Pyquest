@@ -1,5 +1,5 @@
 import type { DrawEvent } from '@pyquest/runtime';
-import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { beforeAll, expect, test, vi } from 'vitest';
 
 vi.mock('../content/catalog', () => {
   const assets = [
@@ -14,7 +14,7 @@ vi.mock('../content/catalog', () => {
     },
   };
 });
-const { drawEvent, drawTurtle, preloadSprites } = await import('./render');
+const { drawEvent, preloadSprites } = await import('./render');
 
 /** A 2 × picture of two frames, loaded at once. */
 class FakeImage {
@@ -86,7 +86,7 @@ test('a pixel picture is drawn without smoothing, and only that one', () => {
 });
 
 /** Draws one shape and lists what the canvas was told: paths, fills and outlines with their colours. */
-function shape(e: DrawEvent, draw = drawEvent) {
+function shape(e: DrawEvent) {
   const calls: string[] = [];
   const n = (xs: number[]) => xs.map((v) => String(Math.round(v * 1000) / 1000)).join(' ');
   const ctx = {
@@ -104,7 +104,7 @@ function shape(e: DrawEvent, draw = drawEvent) {
     fill: () => calls.push(`fill ${ctx.fillStyle}`),
     stroke: () => calls.push(`stroke ${ctx.strokeStyle} ${String(ctx.lineWidth)} ${ctx.lineCap}`),
   };
-  draw(ctx as unknown as CanvasRenderingContext2D, e, { width: 600, height: 600 });
+  drawEvent(ctx as unknown as CanvasRenderingContext2D, e, { width: 600, height: 600 });
   return calls;
 }
 
@@ -147,24 +147,4 @@ test('border adds an outline 3 thick; color none leaves the inside empty', () =>
     'ellipse 0 0 1 1 0 0 6.283',
     'stroke gold 3 round',
   ]);
-});
-
-describe('the turtle (ADR 0015)', () => {
-  const turtle = { t: 'turtle', x: 300, y: 300, heading: 0, pen: true } as const;
-
-  test('a turtle event is not part of the picture: drawEvent paints nothing', () => {
-    expect(shape(turtle)).toEqual([]);
-  });
-
-  test('drawTurtle draws a green arrow whose tip points the way the turtle faces', () => {
-    const calls = shape(turtle, (c, e) => {
-      if (e.t === 'turtle') drawTurtle(c, e);
-    });
-    expect(calls[0]).toBe('moveTo 328 300');
-    expect(calls).toContain('fill #3fae5a');
-    const up = shape({ ...turtle, heading: 90 }, (c, e) => {
-      if (e.t === 'turtle') drawTurtle(c, e);
-    });
-    expect(up[0]).toBe('moveTo 300 272');
-  });
 });

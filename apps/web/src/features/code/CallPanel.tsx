@@ -36,7 +36,6 @@ export function eventAsCall(e: DrawEvent): string | null {
     case 'music':
       return e.name === null ? 'stop_music()' : `play_music("${e.name}")`;
     case 'frame':
-    case 'turtle': // forward()/left() are shown by the lines they drew
       return null;
   }
 }

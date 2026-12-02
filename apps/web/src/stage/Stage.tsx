@@ -2,22 +2,15 @@ import type { DrawEvent, StageSize } from '@pyquest/runtime';
 import { DEFAULT_STAGE } from '@pyquest/runtime';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { backingSize, pictureRect, toStagePoint, type PictureRect } from './geometry';
-import { drawEvent, drawTurtle, preloadSprites, resetStage } from './render';
-import { replayDelay, turtleDelay } from './replayDelay';
+import { drawEvent, preloadSprites, resetStage } from './render';
+import { replayDelay } from './replayDelay';
 import { currentMusic, hear, soundsPlayed, stopMusic } from './sound';
 
 export type StageHandle = {
   /** Draw a whole frame (game mode): reset, then every event. */
   showFrame(events: readonly DrawEvent[]): void;
-  /**
-   * Script mode: replay events one by one so the child sees the order things happen. onStep runs after each
-   * event is shown. A program with the turtle walks at its own pace: a wait after each turtle step only.
-   */
-  replay(
-    events: readonly DrawEvent[],
-    msPerEvent?: number,
-    onStep?: (e: DrawEvent) => void,
-  ): Promise<void>;
+  /** Script mode: replay events one by one so the child sees the order things happen. */
+  replay(events: readonly DrawEvent[], msPerEvent?: number): Promise<void>;
   clear(): void;
   /** A point on the page in stage units, or null outside the picture (game screens: mouse_x, mouse_y). */
   pointAt(clientX: number, clientY: number): { x: number; y: number } | null;
@@ -67,27 +60,12 @@ function repaintAll(
 ) {
   resetStage(c, size);
   for (const e of events) paintEvent(c, e, picked, size);
-  if (ghost !== null) {
-    // On top, faded, without its background: the child sees both pictures at once.
-    c.globalAlpha = GHOST;
-    for (const e of ghost) if (e.t !== 'clear') drawEvent(c, e, size);
-    c.globalAlpha = 1;
-  }
-  // One turtle, where it is now: the last place it was seen (ADR 0015).
-  const turtle = lastTurtle(events);
-  if (turtle !== undefined) drawTurtle(c, turtle);
+  if (ghost === null) return;
+  // On top, faded, without its background: the child sees both pictures at once.
+  c.globalAlpha = GHOST;
+  for (const e of ghost) if (e.t !== 'clear') drawEvent(c, e, size);
+  c.globalAlpha = 1;
 }
-
-function lastTurtle(events: readonly DrawEvent[]) {
-  for (let i = events.length - 1; i >= 0; i--) {
-    const e = events[i];
-    if (e?.t === 'turtle') return e;
-  }
-  return undefined;
-}
-
-/** Past this many events the turtle is not redrawn at every step (each redraw paints everything again). */
-const TURTLE_REPAINT_MAX = 2000;
 
 export type StageProps = {
   className?: string;
@@ -206,16 +184,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       if (says.length > 0) setBubbles(says.slice(-3));
       bump();
     },
-    async replay(events, msPerEvent, onStep) {
-      const steps = events.filter((e) => e.t === 'turtle').length;
-      const wait = (e: DrawEvent) =>
-        steps > 0
-          ? e.t === 'turtle'
-            ? (msPerEvent ?? turtleDelay(steps))
-            : 0
-          : e.t === 'frame'
-            ? 0
-            : (msPerEvent ?? replayDelay(events.length));
+    async replay(events, msPerEvent = replayDelay(events.length)) {
       const token = ++replayToken.current;
       await preloadSprites();
       const c = ctx();
@@ -234,16 +203,12 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         } else {
           paintEvent(c, e, picked.current, sizeRef.current);
           shown.current.push(e);
-          // The turtle moved: paint again so only its newest place shows.
-          if (e.t === 'turtle' && events.length <= TURTLE_REPAINT_MAX) repaint(c);
         }
         bump();
-        onStep?.(e);
-        const ms = wait(e);
-        if (ms > 0) await new Promise((r) => setTimeout(r, ms));
+        if (msPerEvent > 0 && e.t !== 'frame') await new Promise((r) => setTimeout(r, msPerEvent));
       }
-      // The 👀 picture stays on top once the child's picture is complete, and the turtle on top of all.
-      if (ghostRef.current !== null || steps > 0) repaint(c);
+      // The 👀 picture stays on top once the child's picture is complete.
+      if (ghostRef.current !== null) repaint(c);
     },
     highlight(ids) {
       picked.current = ids;

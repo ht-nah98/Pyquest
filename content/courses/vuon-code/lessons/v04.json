@@ -1,0 +1,157 @@
+{
+  "id": "v04",
+  "courseId": "vuon-code",
+  "order": 4,
+  "title": "Lặp lồng nhau: xếp lưới",
+  "summary": "Vòng lặp trong vòng lặp: hàng × cột. 2 hàng, mỗi hàng 3 ô là 2 × 3 = 6 ô.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v04-idea",
+          "title": "Hàng và cột",
+          "text": "Vòng ngoài (j) đếm hàng, vòng trong (i) đếm ô trong một hàng. Mỗi hàng chạy hết vòng trong rồi mới sang hàng sau.",
+          "coachNotes": "Liên hệ phép nhân lớp 4: số ô = số hàng × số cột."
+        },
+        {
+          "id": "v04-guess",
+          "quiz": {
+            "question": "Code này vẽ mấy ô vuông?\n\nfor j in range(2):\n    for i in range(3):\n        draw_rect(100 + i * 100, 100 + j * 100, 60, 60, \"teal\")\n",
+            "choices": ["5 ô", "6 ô", "3 ô"],
+            "answer": 1,
+            "explain": "2 hàng × 3 ô = 6 ô."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v04-read",
+          "title": "i cho x, j cho y",
+          "text": "i đổi x nên các ô trong một hàng xếp ngang. j đổi y nên các hàng xếp chồng xuống dưới."
+        },
+        {
+          "id": "v04-detail",
+          "quiz": {
+            "question": "Muốn có 4 hàng, mỗi hàng 5 ô, cần sửa gì?",
+            "choices": [
+              "range(2) → range(4) và range(3) → range(5)",
+              "Chỉ đổi 60 thành 100",
+              "Thêm 20 dòng vẽ"
+            ],
+            "answer": 0,
+            "explain": "Vòng ngoài là số hàng, vòng trong là số ô một hàng."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v04-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: sửa thành lưới 4 × 5. Bài tập 2: tự trồng vườn táo 3 hàng × 4 cây."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v04-try",
+          "title": "Thử thêm",
+          "text": "Đổi 100 + j * 100 thành 100 + j * 70: các hàng sát lại. Lưới 5 × 5 có bao nhiêu ô?",
+          "coachNotes": "25 ô."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v04-e1",
+      "title": "Lưới 4 × 5",
+      "task": "Sửa để có 4 hàng, mỗi hàng 5 ô: 20 ô.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v04-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v04-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Vòng ngoài: 2 → 4.", "Vòng trong: 3 → 5."],
+      "hints": ["4 × 5 = 20"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor j in range(2):\n    for i in range(3):\n        draw_rect(100 + i * 100, 100 + j * 100, 60, 60, \"teal\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor j in range(4):\n    for i in range(5):\n        draw_rect(100 + i * 100, 100 + j * 100, 60, 60, \"teal\")\n"
+      }
+    },
+    {
+      "id": "v04-e2",
+      "title": "Vườn táo 3 × 4",
+      "task": "Trồng 3 hàng táo, mỗi hàng 4 cây: draw_circle(120 + i * 120, 150 + j * 150, 30, \"red\").",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v04-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v04-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Một hàng 4 cây có sẵn.",
+        "Bọc nó trong vòng lặp j chạy 3 lần.",
+        "Đổi y thành 150 + j × 150."
+      ],
+      "hints": ["for j in range(3):"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(4):\n    draw_circle(120 + i * 120, 150, 30, \"red\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor j in range(3):\n    for i in range(4):\n        draw_circle(120 + i * 120, 150 + j * 150, 30, \"red\")\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["luoi"],
+  "docsUnlocked": []
+}

@@ -28,7 +28,7 @@ import { ExerciseBar } from './ExerciseBar';
 import { doneSteps, pickExercise, visibleExercises, workOf } from './exercises';
 import { CallPanel, familyOf } from './CallPanel';
 import { EditorPanes, type EditorPanesHandle } from './EditorPanes';
-import { ErrorBubble, type StepValues, VarWatch } from './RunPanel';
+import { ErrorBubble, VarWatch } from './RunPanel';
 import { RunButton } from './RunButton';
 import { TaskCard } from './TaskCard';
 import { AnswerPanel } from './AnswerPanel';
@@ -115,8 +115,6 @@ function CodeEditor({
   const [failedRuns, setFailedRuns] = useState(0);
   /** 'matches': how much the last run looks like the solution, 0–100. */
   const [score, setScore] = useState<number | null>(null);
-  /** 👣 The turtle's step on screen during the replay (ADR 0015). */
-  const [step, setStep] = useState<StepValues>({ vars: null, count: 0 });
   const [picked, setPicked] = useState<number | null>(null);
   /** Game mode shows the calls of the test run's last frame: ids from here on. */
   const [callFrom, setCallFrom] = useState(0);
@@ -277,7 +275,6 @@ function CodeEditor({
     setRuns((n) => n + 1);
     flush();
     setRunning(true);
-    setStep({ vars: null, count: 0 });
     setPicked(null);
     stage.current?.highlight(null);
     try {
@@ -320,13 +317,7 @@ function CodeEditor({
           ? undefined
           : await python.run({ ...filesRef.current, [main]: moved }, main, { stage: size });
       const solution = needsExpected(code.goals) ? await solutionRun() : undefined;
-      let count = 0;
-      await stage.current?.replay(r.events, undefined, (e) => {
-        if (e.t !== 'turtle' || e.vars === undefined || mine !== runToken.current) return;
-        count += 1;
-        setStep({ vars: e.vars, count });
-      });
-      setStep((s) => ({ vars: null, count: s.count }));
+      await stage.current?.replay(r.events);
       grade(r, {
         ...(shifted === undefined ? {} : { shifted }),
         ...(solution === undefined ? {} : { expected: solution }),
@@ -477,7 +468,7 @@ function CodeEditor({
           </div>
           <div className="flex min-w-0 flex-col gap-2">
             <ErrorBubble result={result} />
-            <VarWatch result={result} step={step} />
+            <VarWatch result={result} />
             {(allOk || exDone) &&
               (next === undefined ? (
                 <Link to={`/l/${lessonId}`} data-testid="code-done">

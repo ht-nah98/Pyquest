@@ -187,4 +187,6 @@ mật khẩu** của bé vào chat.
 ### 9.15. Hỏi người học là ai trước khi soạn khóa (02/12/2026)
 "Bay Qua Khe" được soạn cho học sinh cấp 2, nhưng các bé thật ra học lớp 4 và chưa học biến, hàm, góc. HLV thấy bé
 làm không nổi. **Luật:** trước khi soạn khóa mới, hỏi HLV các bé lớp mấy và đã học tới đâu (CodeQuest tới thế giới
-nào). Mỗi bài chỉ dạy một ý mới. Khóa nền cho lớp 4 là "Rùa Họa Sĩ" (ADR 0015).
+nào). Mỗi bài chỉ dạy một ý mới, bằng một hình đơn giản (Đoán → Chạy → Hiểu → Sửa → Tự làm). Khóa nền cho lớp 4 là
+"Vườn Code". Khóa "Rùa Họa Sĩ" (rùa đi từng bước, ô 👣) đã bị HLV đánh giá là quá cầu kỳ và đã gỡ (ADR 0015):
+**đừng thêm cơ chế mới khi màn code sẵn có đã đủ dạy ý đó.**

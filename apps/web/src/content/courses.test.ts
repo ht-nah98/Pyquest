@@ -249,10 +249,10 @@ describe('the real courses', () => {
     );
   });
 
-  test('Rùa Họa Sĩ (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600)', () => {
-    expect(catalog.courses().map((c) => c.id)).toEqual(['rua-hoa-si', 'bay-qua-khe', 'ham-ngoc']);
-    expect(catalog.course('rua-hoa-si')).toMatchObject({ draft: true });
-    expect(catalog.course('bay-qua-khe')).toMatchObject({ after: 'rua-hoa-si' });
+  test('Vườn Code (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600)', () => {
+    expect(catalog.courses().map((c) => c.id)).toEqual(['vuon-code', 'bay-qua-khe', 'ham-ngoc']);
+    expect(catalog.course('vuon-code')).toMatchObject({ draft: true });
+    expect(catalog.course('bay-qua-khe')).toMatchObject({ after: 'vuon-code' });
     expect(catalog.course('ham-ngoc')).toMatchObject({ draft: true, after: 'bay-qua-khe' });
     expect(catalog.lessonStage('h00')).toEqual({ width: 600, height: 600 });
     expect(catalog.lessonStage('l00')).toEqual({ width: 400, height: 600 });
