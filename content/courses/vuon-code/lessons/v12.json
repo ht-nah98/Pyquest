@@ -1,0 +1,125 @@
+{
+  "id": "v12",
+  "courseId": "vuon-code",
+  "order": 12,
+  "title": "Dự án: Vườn của em",
+  "summary": "Ôn tất cả: hàm, vòng lặp, biến. Em tự vẽ một vườn táo của riêng mình.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v12-idea",
+          "title": "Em đã biết gì",
+          "text": "Lệnh lần lượt, for, i, biến, lưới, if, hàm, while, danh sách. Hôm nay em dùng chúng để vẽ một khu vườn của riêng em.",
+          "coachNotes": "Không có đáp án đúng duy nhất. Khen ý tưởng hơn khen giống mẫu."
+        },
+        {
+          "id": "v12-guess",
+          "quiz": {
+            "question": "Muốn vẽ 5 quả táo giống nhau ở 5 chỗ, cách nào gọn nhất?",
+            "choices": ["Viết 10 dòng vẽ", "Vòng lặp gọi hàm draw_apple 5 lần", "Vẽ 1 quả thật to"],
+            "answer": 1,
+            "explain": "Hàm gom cách vẽ, vòng lặp gọi nhiều lần."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v12-plan",
+          "title": "Vẽ ra giấy trước",
+          "text": "Phác ra giấy: trời màu gì, mấy cây, mỗi cây mấy quả. Ghi bên cạnh: phần nào dùng vòng lặp, phần nào dùng hàm, biến nào.",
+          "coachNotes": "Đây là bước Thiết kế trong quy trình làm sản phẩm."
+        },
+        {
+          "id": "v12-detail",
+          "quiz": {
+            "question": "Mỗi hàng 4 cây, 3 hàng. Cần mấy cây?",
+            "choices": ["7", "12", "34"],
+            "answer": 1,
+            "explain": "3 × 4 = 12, như lưới ở Bài 4."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v12-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập: vẽ vườn của em, ít nhất 5 quả táo ở 5 chỗ khác nhau."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v12-try",
+          "title": "Khoe vườn",
+          "text": "Mở 🎨 Xưởng vẽ, chép code của em sang và vẽ thêm: mây, mặt trời, hàng rào. Tải tranh về và khoe với cả lớp."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v12-e1",
+      "title": "Vườn của em",
+      "task": "Dùng hàm draw_apple có sẵn và vòng lặp để vẽ ít nhất 5 quả táo ở 5 chỗ khác nhau. Thêm gì nữa là tùy em: trời, cỏ, thân cây.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith",
+        "pq_for",
+        "pq_assign",
+        "pq_clear",
+        "pq_if_else",
+        "pq_compare",
+        "pq_list",
+        "pq_for_each"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v12-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v12-e1-call",
+          "label": "Ít nhất 5 quả ở 5 chỗ",
+          "kind": "called",
+          "name": "draw_apple",
+          "min": 5,
+          "distinct": true
+        }
+      ],
+      "walkthrough": [
+        "Bắt đầu bằng trời và cỏ.",
+        "Gọi draw_apple trong vòng lặp.",
+        "Thêm chi tiết của riêng em."
+      ],
+      "hints": ["for i in range(5):\n    draw_apple(60 + i * 120, 300)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nclear(\"lightblue\")\ndraw_rect(0, 450, 600, 150, \"green\")\ndef draw_apple(x, y):\n    draw_circle(x, y, 25, \"red\")\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\nfor i in range(5):\n    draw_apple(60 + i * 120, 300)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["du-an"],
+  "docsUnlocked": []
+}

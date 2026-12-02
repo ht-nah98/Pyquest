@@ -20,7 +20,7 @@ Mỗi bài cần khoảng 1 buổi. Nếu buổi học ngắn, tách thành 2 bu
 
 ## Đợt 1 · Phần D–E: phép tính, lặp đến khi, danh sách, hàm có giá trị (6 bài)
 
-- ✅ 02/12: bài 7–9 (bản nháp). **Chờ HLV đọc lại.** Còn bài 10–12.
+- ✅ 02/12: bài 7–12 (bản nháp). **Chờ HLV đọc lại.** Bài 12 là dự án tự do: chấm "ít nhất 5 quả ở 5 chỗ", không có hình mẫu.
 
 Tất cả bài dưới đây dùng khối sẵn có: `pq_assign`, `pq_aug`, `pq_print`, `pq_while`, `pq_list`, `pq_for_each`,
 `pq_def` có `return`. Cách chấm cũng là những mục tiêu sẵn có: `matches`, `varEquals`, `printed`.

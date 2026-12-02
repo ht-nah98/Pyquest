@@ -1,0 +1,172 @@
+{
+  "id": "v10",
+  "courseId": "vuon-code",
+  "order": 10,
+  "title": "Hàm có nhiều tham số",
+  "summary": "def draw_apple(x, y, color): thêm tham số là thêm chỗ để dặn hàm. Mỗi lần gọi, dặn một kiểu khác.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v10-idea",
+          "title": "Dặn thêm màu",
+          "text": "Ở Bài 6, draw_apple chỉ biết chỗ đặt (x, y). Thêm tham số color thì mỗi lần gọi em dặn luôn màu: draw_apple(300, 300, \"green\")."
+        },
+        {
+          "id": "v10-guess",
+          "quiz": {
+            "question": "Đoán xem hai quả táo màu gì?\n\ndraw_apple(150, 300, \"red\")\ndraw_apple(300, 300, \"green\")\n",
+            "choices": ["Cả hai màu đỏ", "Đỏ rồi xanh lá", "Cả hai màu color"],
+            "answer": 1,
+            "explain": "Mỗi lần gọi, color nhận màu em viết trong ngoặc."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v10-read",
+          "title": "Tham số theo thứ tự",
+          "text": "draw_apple(150, 300, \"red\"): số đầu vào x, số thứ hai vào y, chữ thứ ba vào color. Viết sai thứ tự là táo đặt sai chỗ."
+        },
+        {
+          "id": "v10-detail",
+          "quiz": {
+            "question": "Gọi draw_apple(450, 300, \"gold\"). Thân táo màu gì?",
+            "choices": ["Đỏ", "Vàng (gold)", "Nâu"],
+            "answer": 1,
+            "explain": "color nhận \"gold\". Cuống thì luôn nâu."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v10-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: thêm tham số size. Bài tập 2: tự viết hàm draw_box có tham số size."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v10-try",
+          "title": "Thử thêm",
+          "text": "Gọi draw_apple với 5 màu khác nhau trong một vòng lặp: dùng danh sách màu của Bài 9."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v10-e1",
+      "title": "Thêm tham số size",
+      "task": "Thêm tham số size vào sau color: bán kính táo là size, cuống ở y - size - 15. Gọi draw_apple(150, 300, \"red\", 20) và draw_apple(300, 300, \"green\", 40).",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith",
+        "pq_text"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v10-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v10-e1-call",
+          "label": "Gọi draw_apple 2 lần",
+          "kind": "called",
+          "name": "draw_apple",
+          "min": 2,
+          "distinct": true
+        },
+        {
+          "id": "v10-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Trong khối hàm, thêm tham số size.",
+        "Bán kính 25 thành size; y - 40 thành y - size - 15.",
+        "Mỗi lời gọi thêm số cuối: 20 và 40."
+      ],
+      "hints": ["def draw_apple(x, y, color, size):"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y, color):\n    draw_circle(x, y, 25, color)\n    draw_rect(x - 3, y - 40, 6, 15, \"brown\")\n\n\ndraw_apple(150, 300, \"red\")\ndraw_apple(300, 300, \"green\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndef draw_apple(x, y, color, size):\n    draw_circle(x, y, size, color)\n    draw_rect(x - 3, y - size - 15, 6, 15, \"brown\")\n\n\ndraw_apple(150, 300, \"red\", 20)\ndraw_apple(300, 300, \"green\", 40)\n"
+      }
+    },
+    {
+      "id": "v10-e2",
+      "title": "Hàm draw_box",
+      "task": "Viết def draw_box(x, y, size): vẽ ô tím (\"purple\") rộng và cao size. Gọi: draw_box(50, 300, 40), draw_box(150, 300, 80), draw_box(300, 300, 120).",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v10-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v10-e2-call",
+          "label": "Gọi draw_box 3 lần",
+          "kind": "called",
+          "name": "draw_box",
+          "min": 3,
+          "distinct": true
+        },
+        {
+          "id": "v10-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối 'định nghĩa hàm', tên draw_box, tham số x, y, size.",
+        "Bên trong: vẽ ô ở (x, y), rộng size, cao size.",
+        "Gọi hàm 3 lần."
+      ],
+      "hints": ["Ba ô to dần: 40, 80, 120."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndraw_rect(50, 300, 40, 40, \"purple\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndef draw_box(x, y, size):\n    draw_rect(x, y, size, size, \"purple\")\n\n\ndraw_box(50, 300, 40)\ndraw_box(150, 300, 80)\ndraw_box(300, 300, 120)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}

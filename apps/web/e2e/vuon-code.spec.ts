@@ -66,3 +66,30 @@ test('Bài 9: a list of heights draws a bar chart', async ({ page }) => {
   await expectNoPageScroll(page);
   await page.screenshot({ path: 'test-results/shots/vuon-bars-1280.png' });
 });
+
+// Bài 11 · return: the area of a 6 × 4 grid is its number of squares.
+const AREA = `from pyquest import *
+
+def area(w, h):
+    return w * h
+
+
+for j in range(4):
+    for i in range(6):
+        draw_rect(60 + i * 60, 100 + j * 60, 50, 50, "gold")
+a = area(6, 4)
+print(a)
+`;
+
+test('Bài 11: area(6, 4) gives 24, the number of squares in the grid', async ({ page }) => {
+  await asCoach(page);
+  await page.goto('/l/v11/code?ex=v11-e2');
+  await pythonReady(page);
+  await typeCode(page, AREA);
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('goal-v11-e2-a')).toHaveAttribute('data-ok', 'true');
+  await expect(page.getByTestId('goal-v11-e2-same')).toHaveAttribute('data-ok', 'true');
+  await expect(page.getByTestId('var-watch')).toContainText('a = 24');
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: 'test-results/shots/vuon-area-1280.png' });
+});

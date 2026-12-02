@@ -1,0 +1,181 @@
+{
+  "id": "v11",
+  "courseId": "vuon-code",
+  "order": 11,
+  "title": "Hàm tính ra số: return",
+  "summary": "return gửi kết quả về chỗ gọi hàm. perimeter(50) tính chu vi hình vuông cạnh 50.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "v11-idea",
+          "title": "Hàm biết trả lời",
+          "text": "Có hàm để vẽ, có hàm để tính. return side * 4 nghĩa là: tính cạnh nhân 4 rồi gửi số đó về. p = perimeter(50) cất kết quả vào hộp p.",
+          "coachNotes": "Chu vi hình vuông = cạnh × 4: kiến thức lớp 3–4."
+        },
+        {
+          "id": "v11-guess",
+          "quiz": {
+            "question": "Đoán xem máy in ra số mấy?\n\ndef perimeter(side):\n    return side * 4\n\np = perimeter(50)\nprint(p)",
+            "choices": ["50", "54", "200"],
+            "answer": 2,
+            "explain": "50 × 4 = 200."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "v11-read",
+          "title": "Đi và về",
+          "text": "Gọi perimeter(50): máy nhảy vào hàm với side = 50, tính 50 × 4 = 200, return mang 200 về. Dòng p = perimeter(50) thành p = 200."
+        },
+        {
+          "id": "v11-detail",
+          "quiz": {
+            "question": "perimeter(30) bằng mấy?",
+            "choices": ["34", "90", "120"],
+            "answer": 2,
+            "explain": "30 × 4 = 120."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "v11-run",
+          "title": "Chạy, sửa, tự làm",
+          "text": "Bài tập 1: tính chu vi ô cạnh 120. Bài tập 2: tự viết hàm tính diện tích lưới ô."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "v11-try",
+          "title": "Thử thêm",
+          "text": "Viết thêm hàm area(side) trả về side * side. Ô cạnh 50 có diện tích bao nhiêu? So với chu vi, số nào lớn hơn?",
+          "coachNotes": "2500 so với 200."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "v11-e1",
+      "title": "Ô cạnh 120",
+      "task": "Sửa để tính chu vi ô cạnh 120 và vẽ ô teal cạnh 120 ở (100, 100). p phải bằng 480.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith",
+        "pq_return",
+        "pq_assign",
+        "pq_print"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v11-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v11-e1-p",
+          "label": "p bằng 480",
+          "kind": "varEquals",
+          "name": "p",
+          "value": 480
+        },
+        {
+          "id": "v11-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Đổi 50 trong perimeter(50) thành 120.", "Đổi cỡ ô vẽ thành 120 × 120."],
+      "hints": ["120 × 4 = 480"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndef perimeter(side):\n    return side * 4\n\n\np = perimeter(50)\nprint(p)\ndraw_rect(100, 100, 50, 50, \"teal\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndef perimeter(side):\n    return side * 4\n\n\np = perimeter(120)\nprint(p)\ndraw_rect(100, 100, 120, 120, \"teal\")\n"
+      }
+    },
+    {
+      "id": "v11-e2",
+      "title": "Diện tích lưới",
+      "task": "Lưới có 6 cột, 4 hàng ô vàng. Viết def area(w, h): return w * h, rồi a = area(6, 4). a là số ô trong lưới.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_text",
+        "pq_draw_circle",
+        "pq_draw_rect",
+        "pq_def",
+        "pq_var_get",
+        "pq_arith",
+        "pq_return",
+        "pq_assign",
+        "pq_print",
+        "pq_for"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "v11-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "v11-e2-a",
+          "label": "a bằng 24",
+          "kind": "varEquals",
+          "name": "a",
+          "value": 24
+        },
+        {
+          "id": "v11-e2-call",
+          "label": "Gọi area",
+          "kind": "called",
+          "name": "area",
+          "min": 1
+        },
+        {
+          "id": "v11-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối hàm area với 2 tham số w, h.",
+        "Bên trong: trả về w × h.",
+        "Dưới lưới: a = area(6, 4), rồi in a."
+      ],
+      "hints": ["6 × 4 = 24 ô."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor j in range(4):\n    for i in range(6):\n        draw_rect(60 + i * 60, 100 + j * 60, 50, 50, \"gold\")\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\ndef area(w, h):\n    return w * h\n\n\nfor j in range(4):\n    for i in range(6):\n        draw_rect(60 + i * 60, 100 + j * 60, 50, 50, \"gold\")\na = area(6, 4)\nprint(a)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}
