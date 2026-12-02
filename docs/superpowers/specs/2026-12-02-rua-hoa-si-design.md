@@ -1,6 +1,6 @@
 # Khóa "Rùa Họa Sĩ": học biến, lặp, hàm bằng vẽ rùa và câu đố robot
 
-**Ngày:** 02/12/2026 · **Trạng thái:** chờ HLV duyệt
+**Ngày:** 02/12/2026 · **HLV duyệt:** 02/12/2026 ("Duyệt, làm đợt 1")
 
 ## 1. Vì sao
 
