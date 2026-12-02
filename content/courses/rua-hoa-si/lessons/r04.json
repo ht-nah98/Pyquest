@@ -1,0 +1,149 @@
+{
+  "id": "r04",
+  "courseId": "rua-hoa-si",
+  "order": 4,
+  "title": "Lặp: hình vuông",
+  "summary": "for i in range(4): làm các dòng thụt vào 4 lần. Hình vuông là 4 lần 'đi, quay trái 90'.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "r04-same",
+          "title": "Bốn lần giống nhau",
+          "text": "Hình vuông cạnh 100 là: đi 100, quay trái 90 — làm 4 lần. Viết 8 khối thì dài và dễ sai. Máy tính có cách nói 'làm lại 4 lần'.",
+          "coachNotes": "Giống khối 'lặp n lần' của CodeQuest thế giới 2."
+        },
+        {
+          "id": "r04-for",
+          "title": "Vòng lặp for",
+          "text": "for i in range(4): rồi các dòng thụt vào 4 dấu cách. Các dòng thụt vào chạy 4 lần. i đếm số lần: 0, 1, 2, 3."
+        },
+        {
+          "id": "r04-quiz",
+          "quiz": {
+            "question": "Muốn vẽ hình vuông, vòng lặp cần chạy mấy lần?",
+            "choices": ["2 lần", "4 lần", "90 lần"],
+            "answer": 1,
+            "explain": "Hình vuông có 4 cạnh và 4 góc."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "r04-trace",
+          "quiz": {
+            "question": "Code này vẽ gì?\nfor i in range(3):\n    forward(50)\n    left(90)",
+            "choices": ["Hình vuông", "3 cạnh của hình vuông", "Một đường thẳng dài 150"],
+            "answer": 1,
+            "explain": "Chạy 3 lần nên chỉ có 3 cạnh, thiếu cạnh thứ tư."
+          }
+        },
+        {
+          "id": "r04-plan",
+          "title": "Đọc rồi mới chạy",
+          "text": "Trước khi bấm ▶, chỉ tay vào code và đoán rùa sẽ vẽ gì. Rồi chạy để kiểm tra.",
+          "coachNotes": "Thói quen 'đoán trước rồi mới chạy' quan trọng hơn cả bài này."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "r04-code",
+          "title": "Khối lặp",
+          "text": "Kéo khối 'lặp … lần, đếm bằng i' từ nhóm Lặp. Đặt khối đi và khối quay vào bên trong."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "r04-try",
+          "title": "Hình vuông to nhỏ",
+          "text": "Đổi 100 thành 50 rồi 200. Đổi range(4) thành range(8): hình có khác không? Vì sao?",
+          "coachNotes": "range(8) vẽ hình vuông 2 lần đè lên nhau: nhìn không khác."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "r04-e1",
+      "title": "Hình vuông",
+      "task": "Dùng vòng lặp chạy 4 lần, mỗi lần: đi 100, quay trái 90.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_forward", "pq_left", "pq_for", "pq_var_get"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r04-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r04-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Kéo khối 'lặp … lần', gõ 4.", "Kéo 2 khối đi và quay vào trong vòng lặp."],
+      "hints": ["for i in range(4):"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nforward(100)\nleft(90)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(4):\n    forward(100)\n    left(90)\n"
+      }
+    },
+    {
+      "id": "r04-e2",
+      "title": "Hai hình vuông",
+      "task": "Vẽ hình vuông cạnh 100 như bài trước. Rồi nhấc bút, đi 150, hạ bút, vẽ thêm một hình vuông nữa.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_forward",
+        "pq_left",
+        "pq_for",
+        "pq_var_get",
+        "pq_penup",
+        "pq_pendown"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r04-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r04-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Dưới vòng lặp (không thụt vào): nhấc bút, đi 150, hạ bút.",
+        "Thêm một vòng lặp nữa y hệt."
+      ],
+      "hints": ["Sau 4 lần quay trái, rùa nhìn lại sang phải."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(4):\n    forward(100)\n    left(90)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(4):\n    forward(100)\n    left(90)\npenup()\nforward(150)\npendown()\nfor i in range(4):\n    forward(100)\n    left(90)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}

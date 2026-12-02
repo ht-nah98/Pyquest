@@ -1,0 +1,133 @@
+{
+  "id": "r02",
+  "courseId": "rua-hoa-si",
+  "order": 2,
+  "title": "Quay phải và đi lùi",
+  "summary": "right(90) quay phải, backward(bước) đi lùi mà không quay đầu.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "r02-right",
+          "title": "Quay phải",
+          "text": "right(90) làm rùa quay sang phải 90 độ. Trái và phải ngược nhau: left(90) rồi right(90) là rùa nhìn lại hướng cũ.",
+          "coachNotes": "Cho bé đứng, làm left rồi right: về đúng hướng ban đầu."
+        },
+        {
+          "id": "r02-back",
+          "title": "Đi lùi",
+          "text": "backward(50) làm rùa lùi 50 bước, mặt vẫn nhìn hướng cũ. Bút vẫn kẻ khi lùi."
+        },
+        {
+          "id": "r02-quiz",
+          "quiz": {
+            "question": "Rùa nhìn sang phải. right(90) thì rùa nhìn về đâu?",
+            "choices": ["Lên trên", "Xuống dưới", "Sang trái"],
+            "answer": 1,
+            "explain": "Quay phải từ hướng phải là cúi xuống dưới."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "r02-plan",
+          "title": "Cầu thang",
+          "text": "Một bậc thang là: đi lên, rồi đi ngang. Rùa phải quay trái để lên, quay phải để đi ngang. Đếm xem 3 bậc cần bao nhiêu lệnh.",
+          "coachNotes": "3 bậc × 4 lệnh = 12 lệnh. Bài sau sẽ thấy cách viết ngắn hơn: lặp."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "r02-code",
+          "title": "Khối mới",
+          "text": "Nhóm 🐢 Rùa có thêm 'quay phải … độ' và 'rùa lùi … bước'."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "r02-try",
+          "title": "Bậc cao, bậc thấp",
+          "text": "Đổi số bước đi lên thành 20 rồi 80. Cầu thang dốc hơn hay thoải hơn?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "r02-e1",
+      "title": "Cầu thang 3 bậc",
+      "task": "Vẽ 3 bậc thang, mỗi bậc: quay trái 90, đi 50, quay phải 90, đi 50.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_forward", "pq_left", "pq_right"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r02-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r02-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Bậc thứ nhất có sẵn: 4 khối.",
+        "Chép thêm 2 lần 4 khối đó (chuột phải → Nhân bản)."
+      ],
+      "hints": ["Mỗi bậc 4 lệnh, 3 bậc là 12 lệnh."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nleft(90)\nforward(50)\nright(90)\nforward(50)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nleft(90)\nforward(50)\nright(90)\nforward(50)\nleft(90)\nforward(50)\nright(90)\nforward(50)\nleft(90)\nforward(50)\nright(90)\nforward(50)\n"
+      }
+    },
+    {
+      "id": "r02-e2",
+      "title": "Chữ T nằm ngang",
+      "task": "Đi 150, lùi 50, quay trái 90, đi 80. Rùa vẽ một nét dọc mọc lên giữa nét ngang.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_forward", "pq_backward", "pq_left"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r02-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r02-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Sau forward(150), kéo khối 'rùa lùi 50 bước'.",
+        "Rồi quay trái 90 và đi 80."
+      ],
+      "hints": ["Lùi không quay đầu: rùa vẫn nhìn sang phải."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nforward(150)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nforward(150)\nbackward(50)\nleft(90)\nforward(80)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}

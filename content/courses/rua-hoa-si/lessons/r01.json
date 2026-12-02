@@ -1,0 +1,131 @@
+{
+  "id": "r01",
+  "courseId": "rua-hoa-si",
+  "order": 1,
+  "title": "Quay trái",
+  "summary": "left(90) làm rùa quay trái một góc vuông tại chỗ. Đi rồi quay là vẽ được góc.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "r01-turn",
+          "title": "Quay tại chỗ",
+          "text": "left(90) làm rùa quay sang trái 90 độ, nhưng không đi đâu cả. 90 độ là một góc vuông, như góc quyển vở.",
+          "coachNotes": "Cho cả lớp đứng dậy, quay trái 90 độ. Hỏi: quay 4 lần như vậy thì nhìn về đâu?"
+        },
+        {
+          "id": "r01-degree",
+          "title": "Một vòng là 360 độ",
+          "text": "Quay 90 độ bốn lần là đủ một vòng: 90 + 90 + 90 + 90 = 360. Quay 180 độ là quay ngược lại."
+        },
+        {
+          "id": "r01-quiz",
+          "quiz": {
+            "question": "Rùa nhìn sang phải, rồi left(90). Giờ rùa nhìn về đâu?",
+            "choices": ["Lên trên", "Xuống dưới", "Sang trái"],
+            "answer": 0,
+            "explain": "Quay trái từ hướng phải là ngẩng lên trên."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "r01-plan",
+          "title": "Vẽ góc vuông",
+          "text": "Muốn vẽ một góc vuông: đi, quay, đi. Em đọc lệnh to lên trước khi kéo khối: 'đi 150, quay trái 90, đi 100'.",
+          "coachNotes": "Cho một bạn làm rùa trên sàn lớp, bạn khác đọc lệnh."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "r01-code",
+          "title": "Đi, quay, đi",
+          "text": "Kéo khối 'quay trái … độ' vào giữa hai khối 'rùa đi tới'. Chạy và nhìn mũi tên rùa đổi hướng."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "r01-try",
+          "title": "Đổi góc",
+          "text": "Đổi 90 thành 45 rồi 180. Góc mới trông thế nào? Muốn vẽ góc nhọn thì quay nhiều hay ít?",
+          "coachNotes": "left(180) thì rùa đi ngược lại đè lên nét cũ."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "r01-e1",
+      "title": "Góc vuông",
+      "task": "Vẽ một góc vuông: đi 150 bước, quay trái 90 độ, rồi đi 100 bước.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_forward", "pq_left"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r01-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r01-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Dưới khối đi 150, kéo khối 'quay trái 90 độ'.",
+        "Rồi kéo khối 'rùa đi tới 100 bước'."
+      ],
+      "hints": ["forward(150), left(90), forward(100)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nforward(150)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nforward(150)\nleft(90)\nforward(100)\n"
+      }
+    },
+    {
+      "id": "r01-e2",
+      "title": "Ba cạnh hình vuông",
+      "task": "Vẽ 3 cạnh của một hình vuông cạnh 100: đi 100, quay trái 90, đi 100, quay trái 90, đi 100.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_forward", "pq_left"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r01-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r01-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Đi 100, quay trái 90: lặp lại cho đủ 3 cạnh.", "Cạnh cuối không cần quay."],
+      "hints": ["Có 3 lệnh forward và 2 lệnh left."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nforward(100)\nleft(90)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nforward(100)\nleft(90)\nforward(100)\nleft(90)\nforward(100)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": [],
+  "docsUnlocked": []
+}

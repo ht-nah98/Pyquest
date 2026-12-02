@@ -1,0 +1,156 @@
+{
+  "id": "r05",
+  "courseId": "rua-hoa-si",
+  "order": 5,
+  "title": "Lặp và con số i",
+  "summary": "Trong vòng lặp, i tăng dần 0, 1, 2… Dùng i để mỗi vòng vẽ khác đi một chút.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "r05-i",
+          "title": "i đổi sau mỗi vòng",
+          "text": "Trong for i in range(5), vòng đầu i = 0, rồi 1, 2, 3, 4. Nhìn ô 👣 Bước này khi rùa đi: i tăng dần.",
+          "coachNotes": "Bấm ▶ và chỉ cho bé ô 👣 ngay dưới sân."
+        },
+        {
+          "id": "r05-grow",
+          "title": "Càng đi càng xa",
+          "text": "forward(i * 15): vòng 0 đi 0 bước, vòng 1 đi 15, vòng 2 đi 30… Mỗi cạnh dài hơn cạnh trước."
+        },
+        {
+          "id": "r05-quiz",
+          "quiz": {
+            "question": "for i in range(4): forward(i * 10). Rùa đi những đoạn dài bao nhiêu?",
+            "choices": ["10, 20, 30, 40", "0, 10, 20, 30", "4, 4, 4, 4"],
+            "answer": 1,
+            "explain": "i bắt đầu từ 0: 0×10, 1×10, 2×10, 3×10."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "r05-trace",
+          "quiz": {
+            "question": "for i in range(3):\n    forward(50)\nRùa đi tổng cộng bao xa?",
+            "choices": ["50 bước", "150 bước", "3 bước"],
+            "answer": 1,
+            "explain": "3 lần, mỗi lần 50: 3 × 50 = 150."
+          }
+        },
+        {
+          "id": "r05-plan",
+          "title": "Bảng giá trị",
+          "text": "Kẻ bảng hai cột: i và độ dài cạnh i × 15. Điền i = 0, 1, 2, 3 trước khi chạy. Rồi so với ô 👣.",
+          "coachNotes": "Đây là bài toán nhân lớp 4 trong vai lập trình."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "r05-code",
+          "title": "Khối phép tính",
+          "text": "Trong khối 'rùa đi tới', kéo khối '×' vào: bên trái là biến i, bên phải là 15."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "r05-try",
+          "title": "Xoắn ốc to hơn",
+          "text": "Đổi range(12) thành range(20) và 15 thành 10. Đổi left(90) thành left(120): xoắn ốc mấy cạnh?",
+          "coachNotes": "left(120) cho xoắn ốc tam giác, gợi ý cho bài đa giác sau này."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "r05-e1",
+      "title": "Cầu thang 5 bậc",
+      "task": "Dùng vòng lặp 5 lần, mỗi lần một bậc: quay trái 90, đi 40, quay phải 90, đi 40.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_forward",
+        "pq_left",
+        "pq_right",
+        "pq_for",
+        "pq_var_get"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r05-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r05-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Kéo khối 'lặp … lần', gõ 5.", "Đặt cả 4 khối của một bậc vào trong."],
+      "hints": ["So với Bài 2: 20 khối thành 5 khối."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nleft(90)\nforward(40)\nright(90)\nforward(40)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(5):\n    left(90)\n    forward(40)\n    right(90)\n    forward(40)\n"
+      }
+    },
+    {
+      "id": "r05-e2",
+      "title": "Xoắn ốc vuông",
+      "task": "Vòng lặp 12 lần, mỗi lần: đi i × 15 bước, quay trái 90. Xem ô 👣 khi rùa đi.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_forward",
+        "pq_left",
+        "pq_for",
+        "pq_var_get",
+        "pq_arith"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r05-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r05-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Vòng lặp có sẵn nhưng cạnh nào cũng 15.",
+        "Thay số 15 bằng khối '×': i × 15."
+      ],
+      "hints": ["forward(i * 15)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfor i in range(12):\n    forward(15)\n    left(90)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfor i in range(12):\n    forward(i * 15)\n    left(90)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["lap"],
+  "docsUnlocked": []
+}

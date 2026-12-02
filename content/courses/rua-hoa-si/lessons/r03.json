@@ -1,0 +1,139 @@
+{
+  "id": "r03",
+  "courseId": "rua-hoa-si",
+  "order": 3,
+  "title": "Nhấc bút, đổi màu",
+  "summary": "penup() đi mà không vẽ, pendown() vẽ lại, pencolor(màu) đổi màu bút.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "r03-pen",
+          "title": "Nhấc bút",
+          "text": "penup() là nhấc bút lên: rùa đi mà không để lại nét. pendown() là hạ bút: đi tới đâu kẻ tới đó.",
+          "coachNotes": "So sánh: nhấc bút chì khỏi giấy để vẽ chữ cái tiếp theo."
+        },
+        {
+          "id": "r03-color",
+          "title": "Màu bút",
+          "text": "pencolor(\"red\") đổi bút sang màu đỏ. Các nét vẽ sau đều đỏ cho tới khi em đổi màu khác."
+        },
+        {
+          "id": "r03-quiz",
+          "quiz": {
+            "question": "penup() rồi forward(100). Trên sân có gì mới?",
+            "choices": ["Một đường dài 100", "Không có nét nào, rùa chỉ dời chỗ", "Rùa biến mất"],
+            "answer": 1,
+            "explain": "Bút nhấc lên thì rùa vẫn đi nhưng không kẻ."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "r03-plan",
+          "title": "Nét đứt",
+          "text": "Đường nét đứt là: vẽ một đoạn, nhấc bút đi một đoạn, hạ bút vẽ tiếp. Em đọc to thứ tự trước khi làm."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "r03-code",
+          "title": "Bút",
+          "text": "Khối 'nhấc bút', 'hạ bút' và 'màu bút' ở nhóm 🐢 Rùa."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "r03-try",
+          "title": "Thêm màu",
+          "text": "Đổi màu thành \"green\", \"orange\", \"purple\". Khoảng trống của nét đứt to hơn thì sao?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "r03-e1",
+      "title": "Nét đứt",
+      "task": "Vẽ 3 đoạn dài 30, giữa các đoạn để trống 20: vẽ 30, nhấc bút đi 20, hạ bút vẽ 30, nhấc bút đi 20, hạ bút vẽ 30.",
+      "input": "blocks",
+      "toolbox": ["pq_import", "pq_number", "pq_forward", "pq_penup", "pq_pendown"],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r03-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r03-e1-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": ["Đoạn đầu có sẵn.", "nhấc bút → đi 20 → hạ bút → đi 30, làm 2 lần."],
+      "hints": ["Có 3 lệnh forward(30)."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nforward(30)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nforward(30)\npenup()\nforward(20)\npendown()\nforward(30)\npenup()\nforward(20)\npendown()\nforward(30)\n"
+      }
+    },
+    {
+      "id": "r03-e2",
+      "title": "Hai đường ray",
+      "task": "Vẽ đường đỏ dài 200. Nhấc bút, quay phải 90, đi 60, quay phải 90. Hạ bút, đổi màu xanh dương (\"blue\") rồi vẽ 200.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_number",
+        "pq_forward",
+        "pq_right",
+        "pq_penup",
+        "pq_pendown",
+        "pq_pencolor",
+        "pq_text"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "r03-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "r03-e2-same",
+          "label": "Giống hình mẫu 👀",
+          "kind": "matches"
+        }
+      ],
+      "walkthrough": [
+        "Đường đỏ có sẵn.",
+        "Nhấc bút, quay phải 90, đi 60, quay phải 90.",
+        "Hạ bút, màu bút \"blue\", đi 200."
+      ],
+      "hints": ["Đường thứ hai đi ngược lại, nằm dưới đường đỏ."],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\npencolor(\"red\")\nforward(200)\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\npencolor(\"red\")\nforward(200)\npenup()\nright(90)\nforward(60)\nright(90)\npendown()\npencolor(\"blue\")\nforward(200)\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["di-quay"],
+  "docsUnlocked": []
+}

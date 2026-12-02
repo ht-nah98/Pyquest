@@ -121,7 +121,7 @@ function Quiz({
 }) {
   return (
     <div className="flex flex-col gap-3" data-testid="quiz">
-      <p className={`font-display font-extrabold ${big ? 'text-4xl' : 'text-[26px]'}`}>
+      <p className={`font-display font-extrabold whitespace-pre-wrap ${big ? 'text-4xl' : 'text-[26px]'}`}>
         ❓ {quiz.question}
       </p>
       <div className="flex flex-col gap-2">
