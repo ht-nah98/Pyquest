@@ -707,14 +707,15 @@ describe('the turtle (ADR 0015)', () => {
       maxEvents: 5000,
       stage: STAGE,
     });
-  const lines = (r: RunResult) => r.events.filter((e) => e.t === 'line');
+  const lines = (r: RunResult) =>
+    r.events.filter((e): e is Extract<DrawEvent, { t: 'line' }> => e.t === 'line');
   const turtles = (r: RunResult) =>
     r.events.filter((e): e is Extract<DrawEvent, { t: 'turtle' }> => e.t === 'turtle');
 
   test('a square: starts in the middle facing right, left(90) turns it up the screen', async () => {
     const r = await runOn('for _ in range(4):\n    forward(100)\n    left(90)\n');
     expect(r.error).toBeUndefined();
-    expect(lines(r).map((e) => (e.t === 'line' ? [e.x1, e.y1, e.x2, e.y2] : []))).toEqual([
+    expect(lines(r).map((e) => [e.x1, e.y1, e.x2, e.y2])).toEqual([
       [300, 300, 400, 300],
       [400, 300, 400, 200],
       [400, 200, 300, 200],
