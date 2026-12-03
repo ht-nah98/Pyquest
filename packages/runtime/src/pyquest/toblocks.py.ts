@@ -300,6 +300,11 @@ def _stmt(ctx, node):
             return {"type": "pq_draw_image_scale",
                     "inputs": {n: _expr(src, a) for n, a in zip(["PATH", "X", "Y", "SCALE"],
                                                                 [*call.args, call.keywords[0].value])}}
+        if (call.func.id == "draw_image" and "draw_image" not in ctx.defs and len(call.args) == 3
+                and [k.arg for k in call.keywords] == ["frame", "scale"] and _as_typed(src, node)):
+            return {"type": "pq_draw_image_frame",
+                    "inputs": {n: _expr(src, a) for n, a in zip(["PATH", "X", "Y", "FRAME", "SCALE"],
+                                                                [*call.args, *[k.value for k in call.keywords]])}}
         if call.func.id == "draw_text" and not call.keywords and len(call.args) == 4:
             return {"type": "pq_draw_text_size",
                     "inputs": {n: _expr(src, a) for n, a in zip(["TEXT", "X", "Y", "SIZE"], call.args)}}
@@ -359,7 +364,8 @@ def _raw(code):
 
 # Blocks since ADR 0010: their statement is code text unless it is typed the way the blocks write it.
 _EXACT = {"pq_key_held", "pq_mouse_x", "pq_mouse_y", "pq_clicked", "pq_dict", "pq_key_get", "pq_key_set",
-          "pq_key_aug", "pq_abs", "pq_remove", "pq_draw_image_scale"}
+          "pq_key_aug", "pq_abs", "pq_remove", "pq_draw_image_scale",
+          "pq_draw_image_frame"}
 
 
 def _with_inputs(block):

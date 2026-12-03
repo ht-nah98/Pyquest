@@ -16,15 +16,19 @@ test('maps: the coach makes a map, plays it with the arrows, renames and deletes
   await sayWhere(page, 'khu-vuon');
   await page.getByTestId('run').click();
   await expect(page.getByTestId('stop')).toBeVisible();
-  await expect(page.getByTestId('bubble').last()).toHaveText('285 300', { timeout: 60_000 });
+  await expect(page.getByTestId('bubble').last()).toHaveText('285 300 0', { timeout: 60_000 });
   await expect(page.getByTestId('arrow-pad')).toBeVisible();
   await page.keyboard.down('ArrowRight');
   await expect.poll(async () => (await where(page)).x, { timeout: 10_000 }).toBeGreaterThan(330);
   await page.keyboard.up('ArrowRight');
+  // A step may still be in flight with the key it took before the key went up.
+  await page.waitForTimeout(200);
   const stopped = await where(page);
   await page.waitForTimeout(300);
   expect((await where(page)).x).toBe(stopped.x);
   expect((await where(page)).y).toBe(300);
+  // The boy now faces right (frame 4 of hero-boy).
+  expect((await where(page)).face).toBe(4);
   await page.screenshot({ path: `${SHOTS}/maps-play-1280.png` });
   await expectNoPageScroll(page);
   // ⬇️ while playing saves the frame on screen.
@@ -66,7 +70,7 @@ test('maps: ⭐⭐ the pond stops the walker at the shore; ⭐⭐⭐ the farm dr
   await newMap(page, 'ao-ca');
   await sayWhere(page, 'ao-ca');
   await page.getByTestId('run').click();
-  await expect(page.getByTestId('bubble').last()).toHaveText('180 270', { timeout: 60_000 });
+  await expect(page.getByTestId('bubble').last()).toHaveText('180 270 0', { timeout: 60_000 });
   // Up from (285, 270): the pond above stops the girl before its water.
   await page.keyboard.down('ArrowUp');
   await page.waitForTimeout(1500);
@@ -74,6 +78,7 @@ test('maps: ⭐⭐ the pond stops the walker at the shore; ⭐⭐⭐ the farm dr
   const at = await where(page);
   expect(at.y).toBeGreaterThan(200);
   expect(at.y).toBeLessThan(270);
+  expect(at.face).toBe(6);
   await page.screenshot({ path: `${SHOTS}/maps-pond-1280.png` });
   await page.getByTestId('stop').click();
 

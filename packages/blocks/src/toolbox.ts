@@ -12,6 +12,13 @@ const DEFAULT_INPUTS: Record<string, Record<string, object>> = {
   pq_assign: { VALUE: num(0) },
   pq_arith: { A: num(1), B: num(1) },
   pq_draw_image: { PATH: text('images/bird.png'), X: num(100), Y: num(300) },
+  pq_draw_image_frame: {
+    PATH: text('images/hero-boy.png'),
+    X: num(300),
+    Y: num(300),
+    FRAME: num(4),
+    SCALE: num(2),
+  },
   pq_draw_image_scale: {
     PATH: text('images/hero-knight.png'),
     X: num(300),
@@ -107,6 +114,7 @@ const CATEGORIES: { name: string; colour: string; types: string[] }[] = [
       'pq_draw_rect',
       'pq_draw_image',
       'pq_draw_image_scale',
+      'pq_draw_image_frame',
       'pq_draw_text',
       'pq_draw_text_size',
       'pq_draw_circle',

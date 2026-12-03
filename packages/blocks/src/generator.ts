@@ -76,6 +76,10 @@ function installGenerators(): void {
     const args = ['PATH', 'X', 'Y'].map((n) => value(block, n));
     return `draw_image(${args.join(', ')}, scale=${value(block, 'SCALE') || '1'})\n`;
   };
+  g['pq_draw_image_frame'] = (block) => {
+    const args = ['PATH', 'X', 'Y'].map((n) => value(block, n));
+    return `draw_image(${args.join(', ')}, frame=${value(block, 'FRAME') || '0'}, scale=${value(block, 'SCALE') || '1'})\n`;
+  };
   g['pq_draw_text'] = call('draw_text', ['TEXT', 'X', 'Y']);
   g['pq_draw_text_size'] = call('draw_text', ['TEXT', 'X', 'Y', 'SIZE']);
   g['pq_draw_circle'] = call('draw_circle', ['X', 'Y', 'R', 'COLOR']);

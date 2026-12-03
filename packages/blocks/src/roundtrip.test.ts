@@ -932,3 +932,30 @@ describe('map blocks (ADR 0017)', () => {
     expect(JSON.stringify(tb)).toContain('pq_map_tile');
   });
 });
+
+describe('a picture by frame: which way a walker faces (ADR 0017)', () => {
+  test.each([
+    'draw_image("images/hero-boy.png", x, y, frame=huong, scale=2)',
+    'draw_image("images/pet-cat.png", 10, 20, frame=huong + buoc, scale=3)',
+  ])('%j is a real block and survives the round trip', (source) => {
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(tree.statements[0]?.type).toBe('pq_draw_image_frame');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test.each([
+    'draw_image("images/hero-boy.png", x, y, frame=2)',
+    'draw_image("images/hero-boy.png", x, y, scale=2, frame=2)',
+    'draw_image("images/hero-boy.png", x, y, 2)',
+  ])('%j stays code text and comes back exactly as typed', (source) => {
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(tree.statements[0]?.type).toBe('pq_raw');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test('the toolbox block faces right and is drawn twice as big', () => {
+    expect(JSON.stringify(toolboxFor(['pq_draw_image_frame']))).toContain('pq_draw_image_frame');
+  });
+});

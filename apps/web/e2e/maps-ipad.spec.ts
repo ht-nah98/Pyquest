@@ -18,7 +18,7 @@ test('iPad: a finger held on ➡️ walks the map, and lifting it off the button
   await pythonReady(page);
   await sayWhere(page, 'khu-vuon');
   await page.getByTestId('run').tap();
-  await expect(page.getByTestId('bubble').last()).toHaveText('285 300', { timeout: 60_000 });
+  await expect(page.getByTestId('bubble').last()).toHaveText('285 300 0', { timeout: 60_000 });
 
   const pad = await page.getByTestId('pad-right').boundingBox();
   if (pad === null) throw new Error('no ➡️');

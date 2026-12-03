@@ -35,4 +35,7 @@ chưa học danh sách lồng nhau.
 - Trang vẽ cả bản đồ vào một canvas phụ và dùng lại khi sự kiện không đổi, nên `draw_map` trong `draw()` không giật.
 - Bảng lệnh (CallPanel) viết lại sự kiện là `draw_map([…], x, y)`: sự kiện giữ số hình, không giữ chữ.
 - Khối mới `pq_draw_map`, `pq_map_tile`; mục mới trong 📘 Thư viện.
+- Nhân vật đi được (`hero-boy`, `hero-girl`, `pet-cat`, `pet-dog`) có 8 hình: 0–1 xuống, 2–3 trái, 4–5 phải, 6–7 lên. Khối
+  `pq_draw_image_frame` viết `draw_image(ảnh, x, y, frame=…, scale=…)` (đúng thứ tự đó, như ADR 0010 với `scale=`); các
+  mẫu bản đồ nhớ hướng trong biến `huong`, mẫu ⭐⭐⭐ thêm bước chân (`buoc`).
 - Bản đồ to hơn sân (cuộn màn), nhiều tầng, ô do HLV sinh ảnh: chưa làm. Ảnh mới chỉ cần giữ đúng thứ tự ô ở trên.

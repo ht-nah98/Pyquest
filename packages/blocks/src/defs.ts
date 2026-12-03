@@ -177,6 +177,23 @@ const JSON_DEFS = [
       'draw_image(ảnh, x, y, scale=3): dán ảnh to gấp 3, góc trên bên trái ở (x, y). Hợp với hình pixel nhỏ.',
   },
   {
+    type: 'pq_draw_image_frame',
+    message0: 'vẽ ảnh %1 tại x %2 y %3 hình số %4 phóng to %5 lần',
+    args0: [
+      { type: 'input_value', name: 'PATH' },
+      { type: 'input_value', name: 'X' },
+      { type: 'input_value', name: 'Y' },
+      { type: 'input_value', name: 'FRAME' },
+      { type: 'input_value', name: 'SCALE' },
+    ],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: DRAW,
+    tooltip:
+      'draw_image(ảnh, x, y, frame=4, scale=2): một ảnh có nhiều hình, vẽ hình số 4. Nhân vật đi: 0–1 xuống, 2–3 trái, 4–5 phải, 6–7 lên.',
+  },
+  {
     type: 'pq_draw_text',
     message0: 'viết chữ %1 tại x %2 y %3',
     args0: [
