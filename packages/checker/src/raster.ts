@@ -3,6 +3,8 @@ import type { Grid } from './likeness';
 
 /** One cell is CELL × CELL stage pixels: a 400 × 600 stage is 100 × 150 cells. */
 export const CELL = 4;
+/** One draw_map cell on the stage (ADR 0017). */
+const MAP_CELL = 30;
 /** The empty stage's colour (DEFAULT_SKY of apps/web/src/stage/render.ts). */
 export const STAGE_SKY = '#bfe3f2';
 /** The size of a picture the page could not load: the stage draws a 24 × 24 red box. */
@@ -213,6 +215,24 @@ export function rasterize(
         const box: Box = [e.x, e.y, e.x + size.width * k, e.y + size.height * k];
         const name = `sprite ${e.sprite} ${String(e.frame)}${e.mirror === true ? ' mirror' : ''}${e.flip === true ? ' flip' : ''}`;
         paint(name, box, (px, py) => px >= box[0] && px < box[2] && py >= box[1] && py < box[3]);
+        break;
+      }
+      case 'map': {
+        // One box per 30 px cell (ADR 0017); an object (tree, flower…) hides the ground it stands on.
+        for (let i = 0; i < e.cols * e.rows; i++) {
+          const ground = e.cells[2 * i] ?? -1;
+          const obj = e.cells[2 * i + 1] ?? -1;
+          const tile = obj >= 0 ? obj : ground;
+          if (tile < 0) continue;
+          const x = e.x + (i % e.cols) * MAP_CELL;
+          const y = e.y + Math.floor(i / e.cols) * MAP_CELL;
+          const box: Box = [x, y, x + MAP_CELL, y + MAP_CELL];
+          paint(
+            `tile ${String(tile)}`,
+            box,
+            (px, py) => px >= box[0] && px < box[2] && py >= box[1] && py < box[3],
+          );
+        }
         break;
       }
       default:

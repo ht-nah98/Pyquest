@@ -13,6 +13,7 @@ _CALLS = {"print": ("pq_print", ["VALUE"]), "clear": ("pq_clear", ["COLOR"]),
           "draw_rect": ("pq_draw_rect", ["X", "Y", "W", "H", "COLOR"]),
           "draw_image": ("pq_draw_image", ["PATH", "X", "Y"]), "draw_text": ("pq_draw_text", ["TEXT", "X", "Y"]),
           "draw_circle": ("pq_draw_circle", ["X", "Y", "R", "COLOR"]),
+          "draw_map": ("pq_draw_map", ["ROWS"]),
           "draw_ellipse": ("pq_draw_ellipse", ["X", "Y", "W", "H", "COLOR"]),
           "draw_arc": ("pq_draw_arc", ["X", "Y", "R", "START", "END", "COLOR"]),
           "draw_line": ("pq_draw_line", ["X1", "Y1", "X2", "Y2", "COLOR"]),
@@ -135,6 +136,9 @@ def _expr(src, node, parent=None):
             return {"type": "pq_str", "inputs": {"A": _expr(src, node.args[0])}}
         if node.func.id == "abs" and "abs" not in _DEFS and len(node.args) == 1 and _as_typed(src, node):
             return {"type": "pq_abs", "inputs": {"A": _expr(src, node.args[0])}}
+        if node.func.id == "map_tile" and "map_tile" not in _DEFS and len(node.args) == 3:
+            return {"type": "pq_map_tile", "inputs": {"ROWS": _expr(src, node.args[0]), "X": _expr(src, node.args[1]),
+                                                      "Y": _expr(src, node.args[2])}}
         if node.func.id == "random_int" and len(node.args) == 2:
             return {"type": "pq_random", "inputs": {"A": _expr(src, node.args[0]), "B": _expr(src, node.args[1])}}
         params = _DEFS.get(node.func.id)

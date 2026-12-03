@@ -256,6 +256,30 @@ const JSON_DEFS = [
       'draw_arc(x, y, bán kính, góc đầu, góc cuối, màu): một phần đường tròn. 0 tới 180 là nụ cười.',
   },
   {
+    type: 'pq_draw_map',
+    message0: 'vẽ bản đồ %1',
+    args0: [{ type: 'input_value', name: 'ROWS' }],
+    previousStatement: null,
+    nextStatement: null,
+    colour: DRAW,
+    tooltip:
+      'draw_map(ban_do): mỗi dòng chữ là một hàng ô 30 × 30. C cỏ, D đường, N nước, G gỗ, T thông, X cây, H hoa, B bụi, R rào, S đá.',
+  },
+  {
+    type: 'pq_map_tile',
+    message0: 'ô của bản đồ %1 tại x %2 y %3',
+    args0: [
+      { type: 'input_value', name: 'ROWS' },
+      { type: 'input_value', name: 'X' },
+      { type: 'input_value', name: 'Y' },
+    ],
+    inputsInline: true,
+    output: 'String',
+    colour: DRAW,
+    tooltip:
+      'map_tile(ban_do, x, y): chữ của ô dưới điểm (x, y), ví dụ "N" là nước. Ngoài bản đồ là " ".',
+  },
+  {
     type: 'pq_draw_line',
     message0: 'vẽ đường thẳng từ x %1 y %2 tới x %3 y %4 màu %5',
     args0: [

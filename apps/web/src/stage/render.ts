@@ -59,6 +59,36 @@ function paint(ctx: CanvasRenderingContext2D, color: string, border: string | un
   ctx.stroke();
 }
 
+/** One cell of draw_map on the stage, and in the tile sheet (ADR 0017). */
+const MAP_CELL = 30;
+const TILE = 15;
+const MAP_SHEET = 'map-tiles';
+/** The last map's tiles, drawn once: a game calls draw_map in every frame, usually with the same map. */
+let mapCache: { key: string; layer: HTMLCanvasElement } | null = null;
+
+function mapLayer(e: Extract<DrawEvent, { t: 'map' }>, img: HTMLImageElement, frames: number) {
+  const key = JSON.stringify([e.cols, e.rows, e.cells]);
+  if (mapCache?.key === key) return mapCache.layer;
+  const layer = document.createElement('canvas');
+  layer.width = e.cols * TILE;
+  layer.height = e.rows * TILE;
+  const lctx = layer.getContext('2d');
+  if (lctx !== null) {
+    lctx.imageSmoothingEnabled = false;
+    const sw = img.naturalWidth / frames;
+    const sh = img.naturalHeight;
+    e.cells.forEach((frame, i) => {
+      if (frame < 0 || frame >= frames) return;
+      const cell = Math.floor(i / 2);
+      const x = (cell % e.cols) * TILE;
+      const y = Math.floor(cell / e.cols) * TILE;
+      lctx.drawImage(img, frame * sw, 0, sw, sh, x, y, TILE, TILE);
+    });
+  }
+  mapCache = { key, layer };
+  return layer;
+}
+
 /** Draws one event in stage coordinates (origin top-left, y down). 'say' and 'frame' are not drawn here. */
 export function drawEvent(ctx: CanvasRenderingContext2D, e: DrawEvent, size: StageSize): void {
   switch (e.t) {
@@ -151,6 +181,18 @@ export function drawEvent(ctx: CanvasRenderingContext2D, e: DrawEvent, size: Sta
       } else {
         ctx.drawImage(img, frame * sw, 0, sw, sh, e.x, e.y, w, h);
       }
+      ctx.restore();
+      return;
+    }
+    case 'map': {
+      const asset = catalog.asset(MAP_SHEET);
+      const img = images.get(MAP_SHEET);
+      if (asset === undefined || img === undefined || !img.complete || e.cols * e.rows === 0)
+        return;
+      const layer = mapLayer(e, img, asset.frames);
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(layer, e.x, e.y, e.cols * MAP_CELL, e.rows * MAP_CELL);
       ctx.restore();
       return;
     }

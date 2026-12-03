@@ -21,6 +21,12 @@ const DEFAULT_INPUTS: Record<string, Record<string, object>> = {
   pq_draw_text: { TEXT: text('0'), X: num(200), Y: num(60) },
   pq_draw_text_size: { TEXT: text('0'), X: num(200), Y: num(60), SIZE: num(48) },
   pq_draw_circle: { X: num(300), Y: num(300), R: num(100), COLOR: text('orange') },
+  pq_draw_map: { ROWS: { block: { type: 'pq_var_get', fields: { NAME: 'ban_do' } } } },
+  pq_map_tile: {
+    ROWS: { block: { type: 'pq_var_get', fields: { NAME: 'ban_do' } } },
+    X: num(300),
+    Y: num(300),
+  },
   pq_draw_ellipse: { X: num(300), Y: num(300), W: num(160), H: num(100), COLOR: text('pink') },
   pq_draw_arc: {
     X: num(300),
@@ -106,6 +112,7 @@ const CATEGORIES: { name: string; colour: string; types: string[] }[] = [
       'pq_draw_circle',
       'pq_draw_ellipse',
       'pq_draw_arc',
+      'pq_draw_map',
       'pq_draw_line',
       'pq_draw_line_width',
       'pq_draw_triangle',
@@ -140,6 +147,7 @@ const CATEGORIES: { name: string; colour: string; types: string[] }[] = [
       'pq_mouse_x',
       'pq_mouse_y',
       'pq_clicked',
+      'pq_map_tile',
     ],
   },
   { name: 'Lệnh tự đặt', colour: '290', types: ['pq_def', 'pq_return'] },

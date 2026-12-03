@@ -885,3 +885,39 @@ describe('text the blocks must not touch', () => {
     expect(roundTrip('if a: import math').trimEnd()).toBe('if a:\n    import math');
   });
 });
+
+describe('map blocks (ADR 0017)', () => {
+  test.each([
+    ['ban_do = ["CN", "DT"]\ndraw_map(ban_do)', 'pq_draw_map'],
+    ['draw_map(["CCC"])', 'pq_draw_map'],
+  ])('%j is a real block (%s) and survives the round trip', (source, type) => {
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(tree.statements.map((b) => b.type)).toContain(type);
+    expect(JSON.stringify(tree.statements)).not.toContain('pq_raw');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test('map_tile is a value block inside an if', () => {
+    const source = 'if map_tile(ban_do, x + 3, y) != "N":\n    x = x + 3';
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(JSON.stringify(tree.statements)).toContain('pq_map_tile');
+    expect(JSON.stringify(tree.statements)).not.toContain('pq_raw');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test('draw_map with a corner stays code text and comes back exactly as typed', () => {
+    const source = 'draw_map(ban_do, 30, 60)';
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(tree.statements[0]?.type).toBe('pq_raw');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test('the toolbox has both map blocks', () => {
+    const tb = toolboxFor(['pq_draw_map', 'pq_map_tile']);
+    expect(JSON.stringify(tb)).toContain('pq_draw_map');
+    expect(JSON.stringify(tb)).toContain('pq_map_tile');
+  });
+});

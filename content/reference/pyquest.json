@@ -154,6 +154,22 @@
       "example": "draw_arc(300, 320, 40, 0, 180, \"red\", 4)"
     },
     {
+      "name": "draw_map",
+      "signature": "draw_map(bản_đồ, x=0, y=0)",
+      "vi": "Vẽ cả một bản đồ. Mỗi dòng chữ là một hàng ô, mỗi chữ là một ô 30 × 30: C cỏ, D đường đất, N nước, G sàn gỗ, T cây thông, X cây tròn, H hoa, B bụi cây, R hàng rào, S đá. Dấu cách là ô trống.",
+      "why": "Vẽ từng ô một thì code rất dài. Viết bản đồ bằng chữ thì nhìn code là thấy ngay bản đồ, sửa một chữ là đổi một ô.",
+      "inside": "_map_rows kiểm tra từng chữ. Bờ ao, mép đường, hàng rào tự nối theo ô bên cạnh. _emit gửi cả bản đồ cho trang web một lần.",
+      "example": "draw_map([\"TTTT\", \"CDDC\", \"CNNC\"])"
+    },
+    {
+      "name": "map_tile",
+      "signature": "map_tile(bản_đồ, x, y)",
+      "vi": "Cho biết điểm (x, y) đang nằm trên ô gì của bản đồ, ví dụ \"N\" là nước. Ra ngoài bản đồ thì được \" \".",
+      "why": "Muốn nhân vật không lội xuống nước hay không đi xuyên cây, phải biết chỗ sắp bước tới là ô gì.",
+      "inside": "Lấy y chia 30 ra số hàng, x chia 30 ra số cột, rồi đọc chữ ở đó.",
+      "example": "if map_tile(ban_do, x, y) != \"N\":\n    x = x + 3"
+    },
+    {
       "name": "draw_line",
       "signature": "draw_line(x1, y1, x2, y2, màu=\"black\", dày=3)",
       "vi": "Kẻ một đường thẳng từ điểm (x1, y1) tới điểm (x2, y2). Số cuối là độ dày, thường là 3.",

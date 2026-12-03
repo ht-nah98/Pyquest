@@ -5,6 +5,7 @@ vi.mock('../content/catalog', () => {
   const assets = [
     { id: 'smooth', width: 10, height: 20, frames: 2 },
     { id: 'crisp', width: 10, height: 20, frames: 2, pixel: true },
+    { id: 'map-tiles', width: 15, height: 15, frames: 57, pixel: true },
   ];
   return {
     catalog: {
@@ -147,4 +148,51 @@ test('border adds an outline 3 thick; color none leaves the inside empty', () =>
     'ellipse 0 0 1 1 0 0 6.283',
     'stroke gold 3 round',
   ]);
+});
+
+/** A map event drawn on a fake canvas; the tile layer is a fake canvas too, made through document.createElement. */
+function drawMap(e: Extract<DrawEvent, { t: 'map' }>, layers: { calls: string[] }[]) {
+  const main: string[] = [];
+  const ctx = {
+    imageSmoothingEnabled: true,
+    save: () => undefined,
+    restore: () => {
+      ctx.imageSmoothingEnabled = true;
+    },
+    drawImage: (_: unknown, ...n: number[]) =>
+      main.push(`${ctx.imageSmoothingEnabled ? 'smooth' : 'crisp'} ${n.join(' ')}`),
+  };
+  vi.stubGlobal('document', {
+    createElement: () => {
+      const layer = { calls: [] as string[] };
+      layers.push(layer);
+      const lctx = {
+        imageSmoothingEnabled: true,
+        clearRect: () => undefined,
+        drawImage: (_: unknown, ...n: number[]) => layer.calls.push(n.slice(-4).join(' ')),
+      };
+      return { width: 0, height: 0, getContext: () => lctx };
+    },
+  });
+  drawEvent(ctx as unknown as CanvasRenderingContext2D, e, { width: 600, height: 600 });
+  vi.unstubAllGlobals();
+  return main;
+}
+
+test('a map event draws ground then object frames on a 15 px layer, shown crisp at 30 px', () => {
+  const layers: { calls: string[] }[] = [];
+  const main = drawMap({ t: 'map', x: 0, y: 30, cols: 2, rows: 1, cells: [0, 52, 35, -1] }, layers);
+  expect(layers).toHaveLength(1);
+  expect(layers[0]?.calls).toEqual(['0 0 15 15', '0 0 15 15', '15 0 15 15']);
+  expect(main).toEqual(['crisp 0 30 60 30']);
+});
+
+test('map layer is cached for identical events, and redrawn when the map changes', () => {
+  const layers: { calls: string[] }[] = [];
+  const e = { t: 'map', x: 0, y: 0, cols: 1, rows: 1, cells: [1, -1] } as const;
+  drawMap({ ...e, cells: [...e.cells] }, layers);
+  drawMap({ ...e, cells: [...e.cells] }, layers);
+  expect(layers).toHaveLength(1);
+  drawMap({ ...e, cells: [2, -1] }, layers);
+  expect(layers).toHaveLength(2);
 });
