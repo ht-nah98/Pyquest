@@ -246,6 +246,13 @@ test('studio: 🖼️ Kho hình shows the pictures, their code, and ➕ adds one
     'draw_image("images/bird-cu.png", 278, 280)',
   );
   await page.screenshot({ path: `${SHOTS}/studio-pictures-1280.png` });
+  // Characters and little monsters are open too (spec 2026-12-03 §5.4).
+  await page.getByTestId('picture-group-quai-nho').click();
+  await page.getByTestId('picture-mob-slime').click();
+  await expect(page.getByTestId('picture-name')).toContainText('Thạch xanh');
+  await page.screenshot({ path: `${SHOTS}/studio-pictures-monsters-1280.png` });
+  await page.getByTestId('picture-group-chim').click();
+  await page.getByTestId('picture-bird-cu').click();
   await page.getByTestId('picture-add').click();
   await expect.poll(() => codeText(page)).toContain('draw_image("images/bird-cu.png", 278, 280)\n');
   expect(

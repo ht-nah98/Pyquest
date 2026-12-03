@@ -149,7 +149,10 @@
         "deco-lotus",
         "deco-grass",
         "deco-reed",
-        "deco-stump"
+        "deco-stump",
+        "deco-spirit",
+        "deco-thistle",
+        "deco-crystal-flower"
       ]
     },
     {
@@ -163,7 +166,47 @@
         "deco-crate",
         "deco-barrel",
         "item-chest",
-        "item-heart"
+        "item-heart",
+        "item-xp",
+        "deco-brazier",
+        "deco-torch"
+      ]
+    },
+    {
+      "id": "nhan-vat",
+      "title": "🧑 Nhân vật",
+      "pictures": ["hero-knight", "hero-archer", "hero-mage"]
+    },
+    {
+      "id": "quai-nho",
+      "title": "👾 Quái nhỏ",
+      "pictures": [
+        "mob-slime",
+        "mob-mushroom",
+        "mob-ghost",
+        "mob-bat",
+        "mob-golem",
+        "boss-1",
+        "boss-2",
+        "boss-3"
+      ]
+    },
+    {
+      "id": "da-canh",
+      "title": "🪨 Đá và cảnh vật",
+      "pictures": [
+        "deco-boulder",
+        "deco-crystal",
+        "deco-crystal-green",
+        "deco-ember-rock",
+        "deco-column",
+        "deco-pillar",
+        "deco-misc",
+        "deco-ruin",
+        "deco-ground-meadow",
+        "deco-dirt",
+        "deco-swamp",
+        "deco-mist-moss"
       ]
     }
   ]

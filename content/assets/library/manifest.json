@@ -88,7 +88,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Rồng con"
     },
     {
       "id": "boss-2",
@@ -98,7 +99,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Quái lông xanh"
     },
     {
       "id": "boss-3",
@@ -108,7 +110,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Người lửa"
     },
     {
       "id": "deco-ash",
@@ -139,7 +142,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Tảng đá"
     },
     {
       "id": "deco-brazier",
@@ -149,7 +153,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Chậu lửa"
     },
     {
       "id": "deco-burnt",
@@ -191,7 +196,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Cột đá"
     },
     {
       "id": "deco-crate",
@@ -212,7 +218,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Pha lê trắng"
     },
     {
       "id": "deco-crystal-flower",
@@ -222,7 +229,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Hoa pha lê"
     },
     {
       "id": "deco-crystal-green",
@@ -232,7 +240,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Pha lê xanh"
     },
     {
       "id": "deco-dark-cave",
@@ -270,7 +279,8 @@
       "height": 44,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Vũng đất"
     },
     {
       "id": "deco-ember-rock",
@@ -280,7 +290,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Đá than"
     },
     {
       "id": "deco-fence",
@@ -381,7 +392,8 @@
       "height": 160,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Thảm cỏ"
     },
     {
       "id": "deco-haunted",
@@ -433,7 +445,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Cột ngắn"
     },
     {
       "id": "deco-mist-moss",
@@ -443,7 +456,8 @@
       "height": 44,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Vũng nước rêu"
     },
     {
       "id": "deco-oak",
@@ -464,7 +478,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Trụ đá"
     },
     {
       "id": "deco-pond",
@@ -507,7 +522,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Tượng đổ"
     },
     {
       "id": "deco-spirit",
@@ -517,7 +533,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Cây phép"
     },
     {
       "id": "deco-star-tree",
@@ -549,7 +566,8 @@
       "height": 44,
       "frames": 2,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Vũng rêu"
     },
     {
       "id": "deco-thistle",
@@ -559,7 +577,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Hoa gai"
     },
     {
       "id": "deco-torch",
@@ -569,7 +588,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Đuốc"
     },
     {
       "id": "deco-walnut",
@@ -741,7 +761,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Cung thủ"
     },
     {
       "id": "hero-knight",
@@ -751,7 +772,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Hiệp sĩ"
     },
     {
       "id": "hero-mage",
@@ -761,7 +783,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Phù thủy nhỏ"
     },
     {
       "id": "item-chest",
@@ -793,7 +816,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Viên ngọc xanh"
     },
     {
       "id": "mob-bat",
@@ -803,7 +827,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Dơi con"
     },
     {
       "id": "mob-ghost",
@@ -813,7 +838,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Ma nhỏ"
     },
     {
       "id": "mob-golem",
@@ -823,7 +849,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Người đá"
     },
     {
       "id": "mob-mushroom",
@@ -833,7 +860,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Nấm tinh nghịch"
     },
     {
       "id": "mob-slime",
@@ -843,7 +871,8 @@
       "height": 16,
       "frames": 1,
       "pixel": true,
-      "credit": "ai-generated"
+      "credit": "ai-generated",
+      "label": "Thạch xanh"
     },
     {
       "id": "pipe",
