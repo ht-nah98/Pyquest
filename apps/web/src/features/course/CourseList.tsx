@@ -40,6 +40,16 @@ export function CourseList() {
             </Panel>
           </Link>
         )}
+        {profile?.role === 'coach' && (
+          <Link to="/coach/review" data-testid="to-review">
+            <Panel className="h-full border-dashed bg-sun/15 p-5 hover:bg-sun/30">
+              <h2 className="text-3xl text-brand-deep">🧪 Dạy thử</h2>
+              <p className="mt-2 text-ink-soft">
+                Mọi phần đang nháp: mở thử, đánh dấu đã duyệt, ghi góp ý gửi AI.
+              </p>
+            </Panel>
+          </Link>
+        )}
         {catalog
           .courses()
           .filter((c) => seesCourse(c, role))

@@ -22,6 +22,8 @@
   vẽ bằng script (ô bản đồ, 4 nhân vật đi 4 hướng, đồ nông trại); Kho hình của Xưởng vẽ mở thêm 30 hình. Thẻ đang ẩn với bé
   (`"open": false`). **Chờ HLV xem hình (`assets/previews/map-pixel-preview.png`), đọc lại 3 mẫu và thử thách, dạy thử, rồi
   mở cho bé.**
+- ✅ 03/12: 🧪 **Dạy thử** `/coach/review` (chỉ HLV): mọi phần đang nháp trong một danh sách (bài của khóa nháp, bài nháp,
+  mẫu 🗺️ khi thẻ còn đóng, mẫu 🎨), nút Mở, ✅ Đã duyệt, góp ý lưu trên máy (`localStorage`), 📋 Chép góp ý để dán cho AI.
 - Phần thưởng (sao / huy hiệu) — hỏi HLV trước.
 - Phần nâng cao không hướng dẫn.
 - Bé tải ảnh của mình lên.

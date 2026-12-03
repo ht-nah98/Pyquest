@@ -86,6 +86,13 @@ Bài của mỗi khóa là **một gói tải riêng** (ADR 0012): trong gói ch
   sách bài của khóa nên không bao giờ đọc dòng `studio:`. Logic ở `apps/web/src/features/studio/drawings.ts` (có unit test).
 
 
+## 🧪 Dạy thử (HLV, 03/12)
+
+- `/coach/review`, thẻ ở `/courses` chỉ HLV thấy. `features/coach/review.ts` (thuần) gom phần đang nháp: bài của khóa
+  `draft`, bài `draft` ở khóa đã mở (không tính bài `hidden`), mẫu 🗺️ khi `maps.json` còn `"open": false`, mẫu 🎨.
+- Đánh dấu và góp ý lưu ở `localStorage["pq-review-notes"]` trên máy HLV (không đổi DB). 📋 Chép góp ý ra chữ có id từng
+  mục; AI đọc, sửa nội dung, bỏ `draft` / mở thẻ cho những mục đã duyệt.
+
 ## Bản đồ phiêu lưu (🗺️, 03/12)
 
 - Thẻ riêng ở `/courses`, trang `/maps` và `/maps/:id` (spec `superpowers/specs/2026-12-03-studio-map-and-pixel-pictures-design.md`).

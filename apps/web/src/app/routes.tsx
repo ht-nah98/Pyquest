@@ -14,6 +14,7 @@ import { CodeScreen } from '../features/code/CodeScreen';
 import { PlayScreen } from '../features/code/PlayScreen';
 import { CoachNotesWindow } from '../features/slides/CoachNotesWindow';
 import { LessonSlides } from '../features/slides/LessonSlides';
+import { CoachReview } from '../features/coach/CoachReview';
 import { StudioEditor } from '../features/studio/StudioEditor';
 import { StudioList } from '../features/studio/StudioList';
 import { NeedCourse } from './NeedCourse';
@@ -109,6 +110,7 @@ export const router = createBrowserRouter(
     { path: '/maps/:drawingId', element: guard(<StudioEditor kind="maps" />) },
     { path: '/coach', element: coachOnly(<CoachHome />) },
     { path: '/coach/s/:userId', element: coachOnly(<CoachStudent />) },
+    { path: '/coach/review', element: coachOnly(<CoachReview />) },
     {
       path: '/coach/s/:userId/l/:lessonId',
       element: coachOnly(
