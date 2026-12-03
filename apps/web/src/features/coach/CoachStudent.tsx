@@ -8,7 +8,7 @@ import { Panel } from '../../ui/Panel';
 import { TopBar } from '../../ui/TopBar';
 import { lessonsOf, listStudents, manage, type Student } from './coachApi';
 import { randomPin } from './CoachHome';
-import { drawingsOf } from '../studio/drawings';
+import { drawingsOf, MAP_SHELF } from '../studio/drawings';
 
 const when = (ms: number) =>
   new Date(ms).toLocaleString('vi-VN', {
@@ -46,7 +46,9 @@ export function CoachStudent() {
   if (student === undefined) return <TopBar title="Đang tải…" back="/coach" />;
   if (student === null) return <TopBar title="Không tìm thấy bé này" back="/coach" />;
 
-  const drawings = drawingsOf(new Map([...states].map(([id, r]) => [id, r.state])));
+  const rowStates = new Map([...states].map(([id, r]) => [id, r.state]));
+  const drawings = drawingsOf(rowStates);
+  const maps = drawingsOf(rowStates, MAP_SHELF);
 
   const setNewPin = async () => {
     const err = await manage({ action: 'setPin', userId, pin });
@@ -131,6 +133,29 @@ export function CoachStudent() {
             </ul>
           )}
         </Panel>
+        {catalog.maps() !== undefined && (
+          <Panel className="p-4" data-testid="student-maps">
+            <h2 className="mb-2 text-2xl">🗺️ Bản đồ phiêu lưu · {maps.length} bản đồ</h2>
+            {maps.length === 0 ? (
+              <p className="text-ink-soft">Bé chưa làm bản đồ nào.</p>
+            ) : (
+              <ul className="flex flex-wrap gap-2">
+                {maps.map((d) => (
+                  <li key={d.id}>
+                    <Link
+                      to={`/coach/s/${userId}/maps/${d.id}`}
+                      className="flex min-h-11 items-center gap-2 rounded-full border-2 border-ink/30 bg-white px-3 hover:bg-brand-soft"
+                      data-testid={`see-map-${d.id}`}
+                    >
+                      🗺️ {d.title}
+                      <span className="text-sm text-ink-soft">{when(d.changedAt)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        )}
         <Panel className="flex flex-wrap items-center gap-3 p-4">
           <span className="font-display text-lg">🔑 PIN mới</span>
           <input

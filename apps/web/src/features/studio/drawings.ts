@@ -7,6 +7,14 @@ import { emptyLessonState, type LessonState, type ProgressStore } from '../../st
 export const STUDIO_PREFIX = 'studio:';
 /** A friendly limit per child, so one device never fills up the class's free database. */
 export const MAX_DRAWINGS = 50;
+
+/**
+ * Where a kind of work lives: 🎨 drawings in `studio:` rows, 🗺️ maps in `map:` rows (spec 2026-12-03 §5.3). Same
+ * row shape, own list, own limit, own default name.
+ */
+export type Shelf = { prefix: string; max: number; name: string };
+export const STUDIO_SHELF: Shelf = { prefix: STUDIO_PREFIX, max: MAX_DRAWINGS, name: 'Tranh' };
+export const MAP_SHELF: Shelf = { prefix: 'map:', max: 30, name: 'Bản đồ' };
 export const MAX_TITLE = 40;
 export const MAIN = 'main.py';
 
@@ -19,8 +27,8 @@ export type Drawing = {
   template?: string;
 };
 
-export const rowOf = (drawingId: string) => `${STUDIO_PREFIX}${drawingId}`;
-export const isStudioRow = (lessonId: string) => lessonId.startsWith(STUDIO_PREFIX);
+export const rowOf = (drawingId: string, shelf: Shelf = STUDIO_SHELF) =>
+  `${shelf.prefix}${drawingId}`;
 
 /** A live (not deleted) drawing's state, or undefined. */
 export function liveDrawing(state: LessonState | undefined): LessonState | undefined {
@@ -28,13 +36,16 @@ export function liveDrawing(state: LessonState | undefined): LessonState | undef
 }
 
 /** The child's drawings, newest change first; deleted ones and lesson rows are left out. */
-export function drawingsOf(states: ReadonlyMap<string, LessonState>): Drawing[] {
+export function drawingsOf(
+  states: ReadonlyMap<string, LessonState>,
+  shelf: Shelf = STUDIO_SHELF,
+): Drawing[] {
   const out: Drawing[] = [];
   for (const [lessonId, state] of states) {
     const meta = liveDrawing(state)?.studio;
-    if (!isStudioRow(lessonId) || meta === undefined) continue;
+    if (!lessonId.startsWith(shelf.prefix) || meta === undefined) continue;
     out.push({
-      id: lessonId.slice(STUDIO_PREFIX.length),
+      id: lessonId.slice(shelf.prefix.length),
       title: meta.title,
       createdAt: meta.createdAt,
       changedAt: meta.changedAt ?? meta.createdAt,
@@ -50,12 +61,12 @@ export function cleanTitle(title: string, fallback = 'Tranh'): string {
   return t === '' ? fallback : t;
 }
 
-/** "Tranh N": the first number no drawing uses yet. */
-export function nextTitle(drawings: readonly Drawing[]): string {
+/** "Tranh N" (or "Bản đồ N"): the first number no drawing uses yet. */
+export function nextTitle(drawings: readonly Drawing[], name = STUDIO_SHELF.name): string {
   const used = new Set(drawings.map((d) => d.title));
   let n = drawings.length + 1;
-  while (used.has(`Tranh ${String(n)}`)) n += 1;
-  return `Tranh ${String(n)}`;
+  while (used.has(`${name} ${String(n)}`)) n += 1;
+  return `${name} ${String(n)}`;
 }
 
 /** A 📐 drawing's name: the template's title, then "… 2", "… 3" when the child traced it before. */
@@ -82,15 +93,16 @@ export async function createDrawing(
   starter: string,
   now = Date.now(),
   template?: { id: string; title: string },
+  shelf: Shelf = STUDIO_SHELF,
 ): Promise<string | null> {
-  const drawings = drawingsOf(await store.allLessonStates(profileId));
-  if (drawings.length >= MAX_DRAWINGS) return null;
+  const drawings = drawingsOf(await store.allLessonStates(profileId), shelf);
+  if (drawings.length >= shelf.max) return null;
   const id = newDrawingId(now);
   const title =
     template === undefined
-      ? nextTitle(drawings)
+      ? nextTitle(drawings, shelf.name)
       : templateTitle(drawings, cleanTitle(template.title));
-  await store.saveLessonState(profileId, rowOf(id), {
+  await store.saveLessonState(profileId, rowOf(id, shelf), {
     ...emptyLessonState(),
     files: { [MAIN]: starter },
     studio: {
@@ -110,10 +122,11 @@ export async function renameDrawing(
   drawingId: string,
   title: string,
   now = Date.now(),
+  shelf: Shelf = STUDIO_SHELF,
 ): Promise<void> {
-  const state = liveDrawing(await store.getLessonState(profileId, rowOf(drawingId)));
+  const state = liveDrawing(await store.getLessonState(profileId, rowOf(drawingId, shelf)));
   if (state?.studio === undefined) return;
-  await store.saveLessonState(profileId, rowOf(drawingId), {
+  await store.saveLessonState(profileId, rowOf(drawingId, shelf), {
     ...state,
     studio: { ...state.studio, title: cleanTitle(title, state.studio.title), changedAt: now },
   });
@@ -125,10 +138,11 @@ export async function deleteDrawing(
   profileId: string,
   drawingId: string,
   now = Date.now(),
+  shelf: Shelf = STUDIO_SHELF,
 ): Promise<void> {
-  const state = await store.getLessonState(profileId, rowOf(drawingId));
+  const state = await store.getLessonState(profileId, rowOf(drawingId, shelf));
   if (state?.studio === undefined) return;
-  await store.saveLessonState(profileId, rowOf(drawingId), {
+  await store.saveLessonState(profileId, rowOf(drawingId, shelf), {
     ...emptyLessonState(),
     studio: {
       title: state.studio.title,

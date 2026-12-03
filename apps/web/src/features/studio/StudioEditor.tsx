@@ -1,13 +1,15 @@
-import type { Studio, StudioTemplate } from '@pyquest/content-schema';
+import type { StudioTemplate } from '@pyquest/content-schema';
 import type { DrawEvent, RunResult } from '@pyquest/runtime';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { catalog } from '../../content/catalog';
 import { brokenRun } from '../../runtime/broken';
 import { python } from '../../runtime/client';
+import { ArrowPad } from '../../stage/ArrowPad';
 import { preloadSprites } from '../../stage/render';
 import { uiSound, unlock } from '../../stage/sound';
 import { Stage, type StageHandle } from '../../stage/Stage';
+import { useGameKeys } from '../../stage/useGameKeys';
+import { useGameLoop } from '../../stage/useGameLoop';
 import { changeTime, type LessonState, type StudioMeta } from '../../storage/store';
 import { Button } from '../../ui/Button';
 import { TopBar } from '../../ui/TopBar';
@@ -19,6 +21,7 @@ import { Challenges } from './Challenges';
 import { cleanTitle, liveDrawing, MAIN, MAX_TITLE, pngName, rowOf } from './drawings';
 import { likeness } from './likeness';
 import { renderPicture } from './renderPicture';
+import { isGameCode, workshopOf, type Workshop } from './workshop';
 
 /** 📐 In place of 💡 Thử thách: the template's name and, on demand, its hint. */
 function TemplateHint({ template }: { template: StudioTemplate }) {
@@ -58,29 +61,40 @@ export function cheer(score: number): string {
   return 'Nhìn mẫu mờ và vẽ tiếp nhé.';
 }
 
-/** /studio/:drawingId: one drawing, blocks | Python | ▶ and the 600 × 600 stage. No goals, no grading. */
-export function StudioEditor() {
+/**
+ * /studio/:drawingId or /maps/:drawingId: one drawing or map, blocks | Python | ▶ and the 600 × 600 stage. No goals,
+ * no grading. Code with def update() plays as a game.
+ */
+export function StudioEditor({ kind = 'studio' }: { kind?: Workshop['kind'] }) {
   const { drawingId = '' } = useParams();
+  const workshop = workshopOf(kind);
+  if (workshop === undefined) return null;
   // Keyed on the id: a new drawing in the URL gets a fresh state hook, never the last drawing's code.
-  return <StudioDrawing key={drawingId} drawingId={drawingId} />;
+  return <StudioDrawing key={`${kind}/${drawingId}`} drawingId={drawingId} workshop={workshop} />;
 }
 
-function StudioDrawing({ drawingId }: { drawingId: string }) {
-  const studio = catalog.studio();
-  const { state, update, flush } = useLessonState(rowOf(drawingId));
-  if (studio === undefined || state === null) return null;
+function StudioDrawing({ drawingId, workshop }: { drawingId: string; workshop: Workshop }) {
+  const { state, update, flush } = useLessonState(rowOf(drawingId, workshop.shelf));
+  if (state === null) return null;
   const live = liveDrawing(state);
   if (live?.studio === undefined)
     return (
       <div className="flex h-dvh flex-col">
-        <TopBar title="🎨 Xưởng vẽ" back="/studio" />
+        <TopBar title={workshop.title} back={workshop.base} />
         <p className="p-8 text-xl" data-testid="drawing-missing">
-          Không tìm thấy tranh này. <Link to="/studio">Về Xưởng vẽ</Link>
+          Không tìm thấy {workshop.kind === 'maps' ? 'bản đồ' : 'tranh'} này.{' '}
+          <Link to={workshop.base}>Quay lại</Link>
         </p>
       </div>
     );
   return (
-    <DrawingEditor studio={studio} state={live} meta={live.studio} update={update} flush={flush} />
+    <DrawingEditor
+      workshop={workshop}
+      state={live}
+      meta={live.studio}
+      update={update}
+      flush={flush}
+    />
   );
 }
 
@@ -93,13 +107,13 @@ const touched = (s: LessonState, patch: Partial<StudioMeta> = {}): Partial<Lesso
     : { studio: { ...s.studio, ...patch, changedAt: changeTime(s.studio.changedAt) } };
 
 function DrawingEditor({
-  studio,
+  workshop,
   state,
   meta,
   update,
   flush,
 }: {
-  studio: Studio;
+  workshop: Workshop;
   state: LessonState;
   meta: StudioMeta;
   update: Update;
@@ -107,7 +121,7 @@ function DrawingEditor({
 }) {
   const panes = useRef<EditorPanesHandle>(null);
   const stage = useRef<StageHandle>(null);
-  const size = studio.stage;
+  const size = workshop.stage;
   const [result, setResult] = useState<RunResult | null>(null);
   const [running, setRunning] = useState(false);
   const [title, setTitle] = useState(meta.title);
@@ -120,7 +134,7 @@ function DrawingEditor({
   const ranFiles = useRef<string | null>(null);
   /** 📐 the template this drawing traces; a template gone from studio.json makes it a free drawing. */
   const template: StudioTemplate | undefined =
-    meta.template === undefined ? undefined : studio.templates.find((t) => t.id === meta.template);
+    meta.template === undefined ? undefined : workshop.traces.find((t) => t.id === meta.template);
   const [ghostOn, setGhostOn] = useState(template !== undefined);
   const [score, setScore] = useState<number | null>(null);
   const modelRun = useRef<Promise<readonly DrawEvent[]> | null>(null);
@@ -233,8 +247,37 @@ function DrawingEditor({
     }
   };
 
+  /** ▶ on code with def update(): the game keeps playing until ■ or an error (like the lessons' games). */
+  const [playing, setPlaying] = useState(false);
+  const loop = useGameLoop(stage, (r) => {
+    if (r.error === undefined && !r.stoppedByLimit) return;
+    setResult(r);
+    panes.current?.highlight(r.error?.line ?? null, 'error');
+    if (r.error !== undefined) uiSound('oops');
+    setPlaying(false);
+    setRunning(false);
+  });
+  useGameKeys(playing, loop.press);
+
+  const play = async () => {
+    unlock();
+    flush();
+    stage.current?.highlight(null);
+    setResult(null);
+    panes.current?.highlight(null, 'error');
+    const ran = filesRef.current;
+    ranFiles.current = JSON.stringify(ran);
+    setRunning(true);
+    setPlaying(true);
+    // Arrows typed into the code editor are the editor's: start with the focus off it.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    await loop.start(ran, MAIN, size);
+  };
+
   const stop = () => {
     runToken.current++;
+    loop.stop();
+    setPlaying(false);
     stage.current?.clear();
     setRunning(false);
     // Only kill the worker when Python is really busy.
@@ -247,7 +290,8 @@ function DrawingEditor({
   /** ⬇️ Tải tranh: the picture at 600 × 600; runs the code first when the stage does not show it yet. */
   const download = async () => {
     const stale = ranFiles.current !== JSON.stringify(filesRef.current);
-    if (stale || stage.current?.picture() === null) await run();
+    // A game keeps playing: save the frame on screen.
+    if (!playing && (stale || stage.current?.picture() === null)) await run();
     const url = stage.current?.picture();
     if (url === null || url === undefined) return;
     const a = document.createElement('a');
@@ -259,8 +303,8 @@ function DrawingEditor({
   return (
     <div className="flex h-dvh flex-col overflow-hidden" data-testid="studio-screen">
       <TopBar
-        title="🎨 Xưởng vẽ"
-        back="/studio"
+        title={workshop.title}
+        back={workshop.base}
         right={
           <label className="flex min-w-0 items-center gap-1">
             <span aria-hidden>✏️</span>
@@ -273,7 +317,7 @@ function DrawingEditor({
               onBlur={() => {
                 setTitle(cleanTitle(title, meta.title));
               }}
-              aria-label="Tên tranh"
+              aria-label={workshop.kind === 'maps' ? 'Tên bản đồ' : 'Tên tranh'}
               className="min-h-11 w-72 rounded-[10px] border-2 border-white/60 bg-white/15 px-3 text-lg text-white max-[1279px]:w-52"
               data-testid="drawing-title"
             />
@@ -283,23 +327,27 @@ function DrawingEditor({
       <div className="flex min-h-0 flex-1 gap-2 p-2">
         <EditorPanes
           ref={panes}
-          toolbox={studio.toolbox}
+          toolbox={workshop.toolbox}
           files={files}
           main={MAIN}
           workspace={state.workspace}
           onCode={saveCode}
           onWorkspace={saveWorkspace}
           library={{ upto: 'studio', stage: size }}
-          pictures={{ groups: studio.pictureGroups, stage: size }}
+          pictures={{ groups: workshop.pictureGroups, stage: size }}
         />
         <aside className="flex min-h-0 w-[32%] min-w-[340px] shrink-0 flex-col gap-2 max-[1279px]:w-[300px] max-[1279px]:min-w-0">
           <div className="flex gap-2">
-            <RunButton running={running} onRun={() => void run()} onStop={stop} />
+            <RunButton
+              running={running}
+              onRun={() => void (isGameCode(filesRef.current[MAIN] ?? '') ? play() : run())}
+              onStop={stop}
+            />
             <Button
               tone="sun"
               title="Tải tranh về máy (ảnh PNG)"
               onClick={() => void download()}
-              disabled={running}
+              disabled={running && !playing}
               data-testid="download"
             >
               ⬇️ Tải tranh
@@ -318,9 +366,13 @@ function DrawingEditor({
               </Button>
             )}
           </div>
-          <div className="relative min-h-[45%] flex-1 max-[1279px]:aspect-square max-[1279px]:min-h-0 max-[1279px]:flex-none">
+          <div
+            className="relative min-h-[45%] flex-1 touch-none max-[1279px]:aspect-square max-[1279px]:min-h-0 max-[1279px]:flex-none"
+            {...loop.pointer}
+          >
             <Stage ref={stage} className="h-full" size={size} coords />
           </div>
+          {playing && <ArrowPad press={loop.press} />}
           {template !== undefined && score !== null && (
             <p
               className="rounded-[10px] border-2 border-ink bg-paper px-3 py-1 text-lg"
@@ -332,7 +384,7 @@ function DrawingEditor({
           )}
           <ErrorBubble result={result} />
           {template === undefined ? (
-            <Challenges challenges={studio.challenges} />
+            <Challenges challenges={workshop.challenges} />
           ) : (
             <TemplateHint template={template} />
           )}

@@ -10,7 +10,8 @@ import type { LessonState } from '../../storage/store';
 import { Button } from '../../ui/Button';
 import { TopBar } from '../../ui/TopBar';
 import { workOf } from '../code/exercises';
-import { liveDrawing, MAIN, rowOf } from '../studio/drawings';
+import { liveDrawing, MAIN, MAP_SHELF, rowOf } from '../studio/drawings';
+import { isGameCode } from '../studio/workshop';
 import { lessonsOf } from './coachApi';
 
 /**
@@ -18,21 +19,38 @@ import { lessonsOf } from './coachApi';
  * with ▶ to see what it draws. The coach cannot change it.
  */
 export function CoachCode() {
-  const { userId = '', lessonId: lessonParam = '', drawingId } = useParams();
+  const { userId = '', lessonId: lessonParam = '', drawingId, mapId } = useParams();
   const [params] = useSearchParams();
-  const drawing = drawingId !== undefined;
-  const lessonId = drawing ? rowOf(drawingId) : lessonParam;
+  const isMap = mapId !== undefined;
+  const drawing = drawingId !== undefined || isMap;
+  const lessonId = isMap
+    ? rowOf(mapId, MAP_SHELF)
+    : drawingId !== undefined
+      ? rowOf(drawingId)
+      : lessonParam;
   const lesson = drawing ? undefined : catalog.openLesson(lessonId);
   const all = lesson?.exercises ?? [];
   const ex = all.find((e) => e.id === params.get('ex')) ?? all[0];
-  const mode = drawing ? 'script' : ex?.mode;
   const [state, setState] = useState<LessonState | null | undefined>(undefined);
+  const main = ex === undefined || drawing ? MAIN : ex.main;
+  const files =
+    state === undefined || state === null
+      ? null
+      : drawing
+        ? (liveDrawing(state)?.files ?? null)
+        : ex === undefined
+          ? null
+          : workOf(state, all, ex).files;
+  // A drawing is a picture; a 🗺️ map with def update() plays like a lesson's game.
+  const mode = drawing ? (isGameCode(files?.[MAIN] ?? '') ? 'game' : 'script') : ex?.mode;
   const [file, setFile] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const stage = useRef<StageHandle>(null);
-  const size = drawing
-    ? (catalog.studio()?.stage ?? catalog.lessonStage(lessonId))
-    : catalog.lessonStage(lessonId);
+  const size = isMap
+    ? (catalog.maps()?.stage ?? catalog.lessonStage(lessonId))
+    : drawing
+      ? (catalog.studio()?.stage ?? catalog.lessonStage(lessonId))
+      : catalog.lessonStage(lessonId);
   const loop = useGameLoop(stage, (r) => {
     const problem = problemOf(r);
     if (problem !== null) setError(problem);
@@ -51,21 +69,14 @@ export function CoachCode() {
 
   if (!drawing && (lesson === undefined || ex === undefined))
     return <TopBar title="Không có bài này" back={`/coach/s/${userId}`} />;
-  const main = ex === undefined || drawing ? MAIN : ex.main;
-  const files =
-    state === undefined || state === null
-      ? null
-      : drawing
-        ? (liveDrawing(state)?.files ?? null)
-        : ex === undefined
-          ? null
-          : workOf(state, all, ex).files;
   const names = files === null ? [] : Object.keys(files);
   const shown = file !== null && names.includes(file) ? file : main;
   const done = ex !== undefined && state?.exercisesDone?.includes(ex.id) === true;
-  const title = drawing
-    ? `🎨 Tranh: ${state?.studio?.title ?? ''}`
-    : `Bài ${String(lesson?.order ?? '')} · ${ex?.title ?? ''} ${done ? '✓' : ''}`;
+  const title = isMap
+    ? `🗺️ Bản đồ: ${state?.studio?.title ?? ''}`
+    : drawing
+      ? `🎨 Tranh: ${state?.studio?.title ?? ''}`
+      : `Bài ${String(lesson?.order ?? '')} · ${ex?.title ?? ''} ${done ? '✓' : ''}`;
 
   const run = () => {
     if (files === null) return;
@@ -119,7 +130,7 @@ export function CoachCode() {
           {state === undefined && <p className="p-4 text-white">Đang tải…</p>}
           {state === null && <p className="p-4 text-white">Bé chưa mở bài này.</p>}
           {drawing && state !== undefined && state !== null && files === null && (
-            <p className="p-4 text-white">Bé đã xóa tranh này.</p>
+            <p className="p-4 text-white">Bé đã xóa {isMap ? 'bản đồ' : 'tranh'} này.</p>
           )}
           {files !== null && (
             <pre

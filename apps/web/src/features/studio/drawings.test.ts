@@ -8,6 +8,7 @@ import {
   createDrawing,
   deleteDrawing,
   drawingsOf,
+  MAP_SHELF,
   MAX_DRAWINGS,
   nextTitle,
   pngName,
@@ -104,6 +105,44 @@ describe('drawings in the progress store', () => {
     expect(lessonStatus(lessons, rowOf('x'), states, 'student')).toBe('hidden');
     expect(currentLesson(lessons, states)?.id).toBe('l00');
   });
+});
+
+describe('🗺️ maps are a shelf of their own (spec 2026-12-03 §5.3)', () => {
+  test('maps live in map: rows, up to 30, named after their starter; drawings and maps never mix', async () => {
+    const store = fresh();
+    const p = await store.createProfile('Minh', '🦊', 'student');
+    const drawing = await createDrawing(store, p.id, STARTER, 1000);
+    const map = await createDrawing(
+      store,
+      p.id,
+      'def update():\n    pass\n',
+      2000,
+      { id: 'khu-vuon', title: '🌳 Khu vườn nhỏ' },
+      MAP_SHELF,
+    );
+    expect(rowOf(map ?? '', MAP_SHELF)).toBe(`map:${map ?? ''}`);
+    const states = await store.allLessonStates(p.id);
+    expect(drawingsOf(states).map((d) => d.id)).toEqual([drawing]);
+    expect(drawingsOf(states, MAP_SHELF).map((d) => [d.id, d.title])).toEqual([
+      [map, '🌳 Khu vườn nhỏ'],
+    ]);
+    expect(MAP_SHELF.max).toBe(30);
+    await renameDrawing(store, p.id, map ?? '', 'Ao của em', 3000, MAP_SHELF);
+    expect(drawingsOf(await store.allLessonStates(p.id), MAP_SHELF)[0]?.title).toBe('Ao của em');
+    await deleteDrawing(store, p.id, map ?? '', 4000, MAP_SHELF);
+    expect(drawingsOf(await store.allLessonStates(p.id), MAP_SHELF)).toEqual([]);
+    expect(drawingsOf(await store.allLessonStates(p.id))).toHaveLength(1);
+  });
+
+  test(`at most ${String(MAP_SHELF.max)} maps, whatever the number of drawings`, async () => {
+    const store = fresh();
+    const p = await store.createProfile('Minh', '🦊', 'student');
+    for (let i = 0; i < MAP_SHELF.max; i++)
+      expect(await createDrawing(store, p.id, STARTER, i, undefined, MAP_SHELF)).not.toBeNull();
+    expect(await createDrawing(store, p.id, STARTER, 99, undefined, MAP_SHELF)).toBeNull();
+    expect(await createDrawing(store, p.id, STARTER, 100)).not.toBeNull();
+    expect(nextTitle([], MAP_SHELF.name)).toBe('Bản đồ 1');
+  }, 30_000);
 });
 
 describe('names', () => {

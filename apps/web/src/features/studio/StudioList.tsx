@@ -2,7 +2,6 @@ import type { StudioTemplate } from '@pyquest/content-schema';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useSession } from '../../app/session';
-import { catalog } from '../../content/catalog';
 import { Button } from '../../ui/Button';
 import { Panel } from '../../ui/Panel';
 import { TopBar } from '../../ui/TopBar';
@@ -11,12 +10,37 @@ import {
   createDrawing,
   deleteDrawing,
   drawingsOf,
-  MAX_DRAWINGS,
   MAX_TITLE,
   renameDrawing,
   type Drawing,
 } from './drawings';
 import { TemplatePicker } from './TemplatePicker';
+import { thumbCode, workshopOf, type Workshop } from './workshop';
+
+/** What the list says, per workshop: the child's words for a drawing or a map. */
+const WORDS = {
+  studio: {
+    heading: 'Vẽ gì cũng được!',
+    blurb: 'Vẽ bằng khối hoặc gõ code, lưu thành nhiều tranh, tải tranh về máy.',
+    noun: 'tranh',
+    icon: '🖼️',
+    open: 'Mở tranh',
+    empty: 'Chưa có tranh nào. Bấm ✏️ Vẽ sáng tạo hoặc 📐 Vẽ theo mẫu để bắt đầu nhé!',
+    full: (n: number) => `Em đã có ${String(n)} tranh rồi. Xóa bớt tranh cũ để vẽ tranh mới nhé.`,
+    pick: 'Chọn một tranh mẫu. Tranh mẫu hiện mờ trên sân, em vẽ đè lên cho giống nhé!',
+  },
+  maps: {
+    heading: 'Dựng bản đồ, cho nhân vật đi!',
+    blurb: 'Viết bản đồ bằng chữ, bấm ▶ rồi dùng phím mũi tên để đi khắp nơi.',
+    noun: 'bản đồ',
+    icon: '🗺️',
+    open: 'Mở bản đồ',
+    empty: 'Chưa có bản đồ nào. Bấm ➕ Bản đồ mới để bắt đầu nhé!',
+    full: (n: number) =>
+      `Em đã có ${String(n)} bản đồ rồi. Xóa bớt bản đồ cũ để làm bản đồ mới nhé.`,
+    pick: 'Chọn một bản đồ mẫu. Bấm ▶ chơi thử trước, rồi sửa chữ để làm bản đồ của em!',
+  },
+};
 
 const when = (ms: number) =>
   new Date(ms).toLocaleString('vi-VN', {
@@ -26,8 +50,26 @@ const when = (ms: number) =>
     minute: '2-digit',
   });
 
-/** 🎨 Xưởng vẽ: the child's drawings. New, open, rename, delete (spec 2026-11-23 §6). */
-export function StudioList() {
+/**
+ * 🎨 Xưởng vẽ (spec 2026-11-23 §6) or 🗺️ Bản đồ phiêu lưu (spec 2026-12-03 §5.3): the child's drawings or maps.
+ * New, open, rename, delete.
+ */
+export function StudioList({ kind = 'studio' }: { kind?: Workshop['kind'] }) {
+  const { profile } = useSession();
+  const workshop = workshopOf(kind);
+  if (workshop === undefined || (!workshop.open && profile?.role !== 'coach'))
+    return (
+      <div className="flex h-dvh flex-col">
+        <TopBar title={workshop?.title ?? ''} back="/courses" />
+        <p className="p-8 text-xl" data-testid="workshop-closed">
+          Phần này chưa mở. <Link to="/courses">Về trang chính</Link>
+        </p>
+      </div>
+    );
+  return <WorkList key={kind} workshop={workshop} />;
+}
+
+function WorkList({ workshop }: { workshop: Workshop }) {
   const { store, profile } = useSession();
   const navigate = useNavigate();
   const [drawings, setDrawings] = useState<Drawing[] | null>(null);
@@ -35,93 +77,98 @@ export function StudioList() {
   const [msg, setMsg] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const profileId = profile?.id;
-  const studio = catalog.studio();
+  const { shelf, base } = workshop;
+  const words = WORDS[workshop.kind];
 
   const reload = async () => {
     if (profileId === undefined) return;
-    setDrawings(drawingsOf(await store.allLessonStates(profileId)));
+    setDrawings(drawingsOf(await store.allLessonStates(profileId), shelf));
   };
 
   // Load again when the store changes (cloud sign-in swaps it).
   useEffect(() => {
     if (profileId === undefined) return;
     void store.allLessonStates(profileId).then((m) => {
-      setDrawings(drawingsOf(m));
+      setDrawings(drawingsOf(m, shelf));
     });
-  }, [store, profileId]);
+  }, [store, profileId, shelf]);
 
-  if (studio === undefined) return <p className="p-8">Chưa có Xưởng vẽ.</p>;
-  const full = drawings !== null && drawings.length >= MAX_DRAWINGS;
+  const full = drawings !== null && drawings.length >= shelf.max;
+  /** 📐 traces a template; 🗺️ copies a starter. */
+  const picks = workshop.starters.length > 0 ? workshop.starters : workshop.traces;
 
-  /** ✏️ a free drawing, or 📐 one that traces a template. */
+  /** ✏️ a free drawing, 📐 one that traces a template, or 🗺️ a map that starts as a copy of a starter. */
   const create = async (template?: StudioTemplate) => {
     if (profileId === undefined) return;
+    const copied = template !== undefined && workshop.starters.includes(template);
+    const code = copied ? template.code : (workshop.freeStarter ?? '');
     const id = await createDrawing(
       store,
       profileId,
-      studio.starter,
+      code,
       Date.now(),
       template === undefined ? undefined : { id: template.id, title: template.title },
+      shelf,
     );
     if (id === null) {
-      setMsg(`Em đã có ${String(MAX_DRAWINGS)} tranh rồi. Xóa bớt tranh cũ để vẽ tranh mới nhé.`);
+      setMsg(words.full(shelf.max));
       return;
     }
-    void navigate(`/studio/${id}`);
+    void navigate(`${base}/${id}`);
   };
 
   const saveName = async () => {
     if (renaming === null || profileId === undefined) return;
-    await renameDrawing(store, profileId, renaming.id, renaming.title);
+    await renameDrawing(store, profileId, renaming.id, renaming.title, Date.now(), shelf);
     setRenaming(null);
     await reload();
   };
 
   const remove = async (d: Drawing) => {
     if (profileId === undefined) return;
-    if (!window.confirm(`Xóa tranh "${d.title}"? Xóa rồi thì không lấy lại được.`)) return;
-    await deleteDrawing(store, profileId, d.id);
+    if (!window.confirm(`Xóa ${words.noun} "${d.title}"? Xóa rồi thì không lấy lại được.`)) return;
+    await deleteDrawing(store, profileId, d.id, Date.now(), shelf);
     setMsg(null);
     await reload();
   };
 
   return (
     <div className="flex h-dvh flex-col">
-      <TopBar title="🎨 Xưởng vẽ" back="/courses" />
+      <TopBar title={workshop.title} back="/courses" />
       <main className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6">
           <Panel className="flex flex-wrap items-center gap-4 p-5">
             <div className="min-w-0 flex-1">
-              <h2 className="text-3xl text-brand-deep">Vẽ gì cũng được!</h2>
-              <p className="mt-1 text-lg text-ink-soft">
-                Vẽ bằng khối hoặc gõ code, lưu thành nhiều tranh, tải tranh về máy.
-              </p>
+              <h2 className="text-3xl text-brand-deep">{words.heading}</h2>
+              <p className="mt-1 text-lg text-ink-soft">{words.blurb}</p>
             </div>
             <span className="font-pixel text-2xl" data-testid="drawing-count">
-              {drawings?.length ?? 0}/{MAX_DRAWINGS} tranh
+              {drawings?.length ?? 0}/{shelf.max} {words.noun}
             </span>
             <div className="flex flex-wrap gap-2">
-              <Button
-                tone="go"
-                className="min-h-14 px-6 text-2xl"
-                onClick={() => void create()}
-                disabled={drawings === null || full}
-                data-testid="new-drawing"
-              >
-                ✏️ Vẽ sáng tạo
-              </Button>
-              {studio.templates.length > 0 && (
+              {workshop.freeStarter !== null && (
                 <Button
-                  tone="sun"
+                  tone="go"
+                  className="min-h-14 px-6 text-2xl"
+                  onClick={() => void create()}
+                  disabled={drawings === null || full}
+                  data-testid="new-drawing"
+                >
+                  ✏️ Vẽ sáng tạo
+                </Button>
+              )}
+              {picks.length > 0 && (
+                <Button
+                  tone={workshop.freeStarter === null ? 'go' : 'sun'}
                   className="min-h-14 px-6 text-2xl"
                   onClick={() => {
                     setPicking((p) => !p);
                   }}
                   disabled={drawings === null || full}
                   aria-expanded={picking}
-                  data-testid="trace-mode"
+                  data-testid={workshop.kind === 'maps' ? 'new-map' : 'trace-mode'}
                 >
-                  📐 Vẽ theo mẫu
+                  {workshop.kind === 'maps' ? '➕ Bản đồ mới' : '📐 Vẽ theo mẫu'}
                 </Button>
               )}
             </div>
@@ -129,8 +176,10 @@ export function StudioList() {
           {picking && (
             <Panel className="p-5">
               <TemplatePicker
-                templates={studio.templates}
-                stage={studio.stage}
+                templates={picks}
+                stage={workshop.stage}
+                intro={words.pick}
+                thumb={thumbCode}
                 onPick={(t) => void create(t)}
                 disabled={drawings === null || full}
               />
@@ -138,13 +187,12 @@ export function StudioList() {
           )}
           {(msg !== null || full) && (
             <p className="rounded-[8px] bg-sun/40 px-3 py-2" role="status" data-testid="studio-msg">
-              {msg ??
-                `Em đã có ${String(MAX_DRAWINGS)} tranh rồi. Xóa bớt tranh cũ để vẽ tranh mới nhé.`}
+              {msg ?? words.full(shelf.max)}
             </p>
           )}
           {drawings !== null && drawings.length === 0 && (
             <p className="py-8 text-center text-xl text-ink-soft" data-testid="no-drawings">
-              Chưa có tranh nào. Bấm ✏️ Vẽ sáng tạo hoặc 📐 Vẽ theo mẫu để bắt đầu nhé!
+              {words.empty}
             </p>
           )}
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -176,18 +224,18 @@ export function StudioList() {
                     </form>
                   ) : (
                     <Link
-                      to={`/studio/${d.id}`}
+                      to={`${base}/${d.id}`}
                       className="font-display text-2xl font-extrabold text-brand-deep hover:underline"
                       data-testid="open-drawing"
                     >
-                      🖼️ {d.title}
+                      {words.icon} {d.title}
                     </Link>
                   )}
                   <p className="text-sm text-ink-soft">Sửa lần cuối: {when(d.changedAt)}</p>
                   <div className="mt-auto flex flex-wrap gap-2">
-                    <Link to={`/studio/${d.id}`} className="flex-1">
+                    <Link to={`${base}/${d.id}`} className="flex-1">
                       <Button tone="brand" className="w-full">
-                        Mở tranh
+                        {words.open}
                       </Button>
                     </Link>
                     <Button
@@ -202,7 +250,7 @@ export function StudioList() {
                       ✏️
                     </Button>
                     <Button
-                      title="Xóa tranh"
+                      title={`Xóa ${words.noun}`}
                       tone="oops"
                       onClick={() => void remove(d)}
                       data-testid="delete"

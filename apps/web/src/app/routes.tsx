@@ -105,6 +105,8 @@ export const router = createBrowserRouter(
     { path: '/l/:lessonId/play', element: courseGuard(<PlayScreen />) },
     { path: '/studio', element: guard(<StudioList />) },
     { path: '/studio/:drawingId', element: guard(<StudioEditor />) },
+    { path: '/maps', element: guard(<StudioList kind="maps" />) },
+    { path: '/maps/:drawingId', element: guard(<StudioEditor kind="maps" />) },
     { path: '/coach', element: coachOnly(<CoachHome />) },
     { path: '/coach/s/:userId', element: coachOnly(<CoachStudent />) },
     {
@@ -116,6 +118,7 @@ export const router = createBrowserRouter(
       ),
     },
     { path: '/coach/s/:userId/studio/:drawingId', element: coachOnly(<CoachCode />) },
+    { path: '/coach/s/:userId/maps/:mapId', element: coachOnly(<CoachCode />) },
     ...devRoutes,
     // On GitHub Pages the app lives under /Pyquest/ (vite `base`); locally under /.
   ],

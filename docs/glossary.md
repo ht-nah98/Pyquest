@@ -38,4 +38,7 @@
 | Bài kiểm tự động | `Exercise.test` / `GameTest` | số khung, lúc chạm, phím giữ, chỗ bấm dùng để chấm bài game |
 | Xưởng vẽ | `/studio`, `content/studio/studio.json` | chỗ bé vẽ tự do bằng code / khối, lưu nhiều tranh, tải PNG; không chấm |
 | Tranh | dòng tiến độ `studio:<id>`, `state.studio` | một bức vẽ trong Xưởng vẽ: tên, code, khối |
+| Bản đồ phiêu lưu | `/maps`, `content/maps/maps.json` | thẻ để bé viết bản đồ bằng chữ và cho nhân vật đi trên đó (ADR 0017) |
+| Bản đồ | dòng tiến độ `map:<id>`, `state.studio` | một bản đồ của bé: tên, code, khối |
+| Ô (bản đồ) | một chữ trong `draw_map`, 30 × 30 | C cỏ, D đường, N nước, G gỗ, T thông, X cây, H hoa, B bụi, R rào, S đá |
 | Thử thách | `studio.challenges` | 💡 ý tưởng để vẽ trong Xưởng vẽ (đề + gợi ý), không có mục tiêu chấm |

@@ -6,16 +6,20 @@ import { catalog } from '../../content/catalog';
 import { TopBar } from '../../ui/TopBar';
 import { DraftTag } from '../../ui/DraftTag';
 import { Panel } from '../../ui/Panel';
-import { drawingsOf } from '../studio/drawings';
+import { drawingsOf, MAP_SHELF } from '../studio/drawings';
 
 /** Every course on the platform. A new course is a new folder in content/courses/ (spec §2). */
 export function CourseList() {
   const { profile, isCloud, store } = useSession();
   const [drawings, setDrawings] = useState<number | null>(null);
+  const [mapCount, setMapCount] = useState<number | null>(null);
+  /** 🗺️ shown to children only once the coach opened it (maps.json "open"). */
+  const maps = catalog.maps();
   useEffect(() => {
     if (profile !== null)
       void store.allLessonStates(profile.id).then((m) => {
         setDrawings(drawingsOf(m).length);
+        setMapCount(drawingsOf(m, MAP_SHELF).length);
       });
   }, [store, profile]);
   // Fetched while the child looks at the list, so a course opens at once. Entering it tries again if this fails.
@@ -58,6 +62,20 @@ export function CourseList() {
               </p>
               <p className="mt-3 font-pixel text-2xl" data-testid="studio-count">
                 {drawings === null ? '' : `${String(drawings)} tranh`}
+              </p>
+            </Panel>
+          </Link>
+        )}
+        {maps !== undefined && (maps.open || role === 'coach') && (
+          <Link to="/maps" data-testid="to-maps">
+            <Panel className="h-full bg-go/15 p-5 hover:bg-go/30">
+              <h2 className="text-3xl text-brand-deep">🗺️ Bản đồ phiêu lưu</h2>
+              <p className="mt-2 text-ink-soft">
+                Viết bản đồ bằng chữ: cỏ, đường, ao, cây… rồi cho nhân vật đi khắp nơi.
+              </p>
+              {!maps.open && <DraftTag className="mt-2" />}
+              <p className="mt-3 font-pixel text-2xl" data-testid="maps-count">
+                {mapCount === null ? '' : `${String(mapCount)} bản đồ`}
               </p>
             </Panel>
           </Link>

@@ -41,19 +41,23 @@ function Thumb({ code, stage }: { code: string; stage: StageSize }) {
 export function TemplatePicker({
   templates,
   stage,
+  intro,
+  thumb = (code) => code,
   onPick,
   disabled,
 }: {
   templates: readonly StudioTemplate[];
   stage: StageSize;
+  /** One line above the cards. */
+  intro: string;
+  /** The code the small picture runs (a game's first frame needs draw() called). */
+  thumb?: (code: string) => string;
   onPick: (t: StudioTemplate) => void;
   disabled: boolean;
 }) {
   return (
     <section className="flex flex-col gap-3" data-testid="template-picker">
-      <p className="text-lg text-ink-soft">
-        Chọn một tranh mẫu. Tranh mẫu hiện mờ trên sân, em vẽ đè lên cho giống nhé!
-      </p>
+      <p className="text-lg text-ink-soft">{intro}</p>
       <ul className="grid grid-cols-6 gap-3 max-[1100px]:grid-cols-3">
         {templates.map((t) => (
           <li key={t.id}>
@@ -66,7 +70,7 @@ export function TemplatePicker({
               disabled={disabled}
               data-testid={`template-${t.id}`}
             >
-              <Thumb code={t.code} stage={stage} />
+              <Thumb code={thumb(t.code)} stage={stage} />
               <span className="font-display text-base leading-tight font-extrabold">{t.title}</span>
               <span aria-label={`Độ khó ${String(t.level)} trên 3`}>{'⭐'.repeat(t.level)}</span>
             </button>
