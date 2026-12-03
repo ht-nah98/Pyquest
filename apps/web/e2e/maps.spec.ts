@@ -142,7 +142,7 @@ test('maps: the 🗺️ Bản đồ blocks are in the toolbox, and a dragged blo
         const numbers = [...document.querySelectorAll('.cm-lineNumbers .cm-gutterElement')];
         const lines = [...document.querySelectorAll('.cm-content .cm-line')];
         const first = numbers.map((n) => Number(n.textContent)).find((n) => n > 0) ?? 1;
-        lines.forEach((l, i) => seen.set(first + i, l.textContent ?? ''));
+        lines.forEach((l, i) => seen.set(first + i, l.textContent));
       }
       return [...seen.entries()]
         .sort((a, b) => a[0] - b[0])
