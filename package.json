@@ -20,6 +20,7 @@
     "e2e": "npm -w apps/web run e2e --",
     "assets:clean": "python3 tools/assets/clean.py",
     "assets:placeholders": "python3 tools/assets/placeholders.py",
+    "assets:pixel": "python3 tools/assets/pixel_art.py --preview",
     "assets:test": "python3 -m unittest discover -s tools/assets"
   },
   "devDependencies": {

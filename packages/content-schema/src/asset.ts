@@ -18,6 +18,8 @@ export const AssetSchema = z.object({
     'skill',
     'deco',
     'fx',
+    // 🗺️ Bản đồ phiêu lưu: the tile sheet of draw_map (ADR 0017).
+    'map',
   ]),
   file: z.string().min(1),
   width: z.int().positive(),
@@ -25,8 +27,11 @@ export const AssetSchema = z.object({
   frames: z.int().positive(),
   /** Pixel art: drawn without smoothing, so it stays crisp when scaled (ADR 0010). */
   pixel: z.literal(true).optional(),
-  /** pixelfx-mit: prerendered from pixelfx, its licence ships in public/licenses/. */
-  credit: z.enum(['ai-generated', 'placeholder', 'pixelfx-mit']),
+  /**
+   * pixelfx-mit: prerendered from pixelfx, its licence ships in public/licenses/.
+   * drawn-by-script: drawn pixel by pixel by tools/assets/pixel_art.py.
+   */
+  credit: z.enum(['ai-generated', 'placeholder', 'pixelfx-mit', 'drawn-by-script']),
   label: z.string().max(30).optional(),
 });
 

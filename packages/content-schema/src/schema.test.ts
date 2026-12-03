@@ -321,6 +321,21 @@ test('AssetSchema: pixel art is marked with pixel: true, anything else is refuse
   expect(() => AssetSchema.parse({ ...asset, pixel: false })).toThrow();
 });
 
+test('AssetSchema: map tiles drawn by tools/assets/pixel_art.py (spec 2026-12-03 §5.4)', () => {
+  const tiles = {
+    id: 'map-tiles',
+    group: 'map',
+    file: 'map-tiles.png',
+    width: 15,
+    height: 15,
+    frames: 57,
+    pixel: true,
+    credit: 'drawn-by-script',
+  };
+  expect(AssetSchema.parse(tiles).group).toBe('map');
+  expect(() => AssetSchema.parse({ ...tiles, credit: 'drawn' })).toThrow();
+});
+
 describe('ADR 0011: draft course, test keys and clicks, varCompare', () => {
   const course = {
     id: 'ham-ngoc',

@@ -614,6 +614,83 @@
       "label": "Giếng nước"
     },
     {
+      "id": "farm-barrel",
+      "group": "deco",
+      "file": "farm-barrel.png",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Thùng gỗ"
+    },
+    {
+      "id": "farm-boat",
+      "group": "deco",
+      "file": "farm-boat.png",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Thuyền nhỏ"
+    },
+    {
+      "id": "farm-crops",
+      "group": "deco",
+      "file": "farm-crops.png",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Luống rau"
+    },
+    {
+      "id": "farm-house",
+      "group": "deco",
+      "file": "farm-house.png",
+      "width": 48,
+      "height": 48,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Nhà gỗ"
+    },
+    {
+      "id": "farm-mailbox",
+      "group": "deco",
+      "file": "farm-mailbox.png",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Hộp thư"
+    },
+    {
+      "id": "farm-scarecrow",
+      "group": "deco",
+      "file": "farm-scarecrow.png",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Bù nhìn"
+    },
+    {
+      "id": "farm-well",
+      "group": "deco",
+      "file": "farm-well.png",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Giếng nước"
+    },
+    {
       "id": "fx-explosion",
       "group": "fx",
       "file": "fx-explosion.png",
@@ -765,6 +842,28 @@
       "label": "Cung thủ"
     },
     {
+      "id": "hero-boy",
+      "group": "hero",
+      "file": "hero-boy.png",
+      "width": 16,
+      "height": 16,
+      "frames": 8,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Bé trai"
+    },
+    {
+      "id": "hero-girl",
+      "group": "hero",
+      "file": "hero-girl.png",
+      "width": 16,
+      "height": 16,
+      "frames": 8,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Bé gái"
+    },
+    {
       "id": "hero-knight",
       "group": "hero",
       "file": "hero-knight.png",
@@ -820,6 +919,17 @@
       "label": "Viên ngọc xanh"
     },
     {
+      "id": "map-tiles",
+      "group": "map",
+      "file": "map-tiles.png",
+      "width": 15,
+      "height": 15,
+      "frames": 57,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Ô bản đồ"
+    },
+    {
       "id": "mob-bat",
       "group": "mob",
       "file": "mob-bat.png",
@@ -873,6 +983,28 @@
       "pixel": true,
       "credit": "ai-generated",
       "label": "Thạch xanh"
+    },
+    {
+      "id": "pet-cat",
+      "group": "hero",
+      "file": "pet-cat.png",
+      "width": 16,
+      "height": 16,
+      "frames": 8,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Mèo cam"
+    },
+    {
+      "id": "pet-dog",
+      "group": "hero",
+      "file": "pet-dog.png",
+      "width": 16,
+      "height": 16,
+      "frames": 8,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Cún con"
     },
     {
       "id": "pipe",
