@@ -1,8 +1,10 @@
 import {
   AssetManifestSchema,
   LibraryRefSchema,
+  MapsSchema,
   StudioSchema,
   type LibraryEntry,
+  type Maps,
   type Studio,
   type Asset,
   type OpenLesson,
@@ -48,6 +50,10 @@ const studioFile = import.meta.glob<unknown>('@content/studio/studio.json', {
   eager: true,
   import: 'default',
 });
+const mapsFile = import.meta.glob<unknown>('@content/maps/maps.json', {
+  eager: true,
+  import: 'default',
+});
 const assetUrls = import.meta.glob<string>('@content/assets/library/*.png', {
   eager: true,
   query: '?url',
@@ -68,9 +74,12 @@ function build() {
   );
   const studioJson = Object.values(studioFile)[0];
   const studio = studioJson === undefined ? undefined : StudioSchema.parse(studioJson);
+  const mapsJson = Object.values(mapsFile)[0];
+  const maps = mapsJson === undefined ? undefined : MapsSchema.parse(mapsJson);
   return {
     courses,
     studio,
+    maps,
     assets: new Map(manifest.assets.map((a) => [a.id, a])),
     urls,
     library: library.entries,
@@ -147,6 +156,10 @@ export const catalog = {
   /** The 🎨 Xưởng vẽ (content/studio/studio.json), if there is one. */
   studio(): Studio | undefined {
     return data.studio;
+  },
+  /** The 🗺️ Bản đồ phiêu lưu (content/maps/maps.json), if there is one. */
+  maps(): Maps | undefined {
+    return data.maps;
   },
   asset(id: string): Asset | undefined {
     return data.assets.get(id);

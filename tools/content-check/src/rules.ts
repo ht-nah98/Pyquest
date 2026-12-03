@@ -12,6 +12,7 @@ import {
   AssetManifestSchema,
   CourseSchema,
   LibraryRefSchema,
+  MapsSchema,
   StudioSchema,
   type Asset,
   type Studio,
@@ -48,6 +49,8 @@ export type ContentInput = {
   library?: unknown;
   /** content/studio/studio.json (🎨 Xưởng vẽ). */
   studio?: unknown;
+  /** content/maps/maps.json (🗺️ Bản đồ phiêu lưu). */
+  maps?: unknown;
 };
 
 const SEED = 1;
@@ -79,6 +82,8 @@ export async function checkContent(input: ContentInput, py: PyRunner): Promise<s
   if (manifest.success) py.setAssets(manifest.data.assets.map((a) => a.id));
   if (input.studio !== undefined)
     await checkStudio(input.studio, py, err, manifest.success ? manifest.data.assets : []);
+  if (input.maps !== undefined)
+    await checkMaps(input.maps, py, err, manifest.success ? manifest.data.assets : []);
   const assetIds = new Set<string>();
   // 'matches' compares pictures at their real size on the stage, as the page does.
   const sprites: SpriteSizes = Object.fromEntries(
@@ -254,18 +259,85 @@ async function checkStudio(
     stage: studio.stage,
   });
   if (run.error !== undefined) err(where, `starter fails: ${run.error.raw}`);
-  // 🖼️ Kho hình: every picture is in the library and has a Vietnamese name for the child.
-  const byId = new Map(assets.map((a) => [a.id, a]));
-  for (const id of studio.pictureGroups.flatMap((g) => g.pictures)) {
-    const a = byId.get(id);
-    if (a === undefined) err(where, `picture "${id}" is not in the library`);
-    else if (a.label === undefined || a.label.trim() === '')
-      err(where, `picture "${id}" has no label`);
-  }
+  checkPictures(studio.pictureGroups, assets, (msg) => {
+    err(where, msg);
+  });
   for (const t of studio.templates)
     await checkTemplate(studio, t, py, (msg) => {
       err(where, msg);
     });
+}
+
+/** 🖼️ Kho hình: every picture is in the library and has a Vietnamese name for the child. */
+function checkPictures(
+  groups: readonly { pictures: readonly string[] }[],
+  assets: readonly Asset[],
+  err: (msg: string) => void,
+): void {
+  const byId = new Map(assets.map((a) => [a.id, a]));
+  for (const id of groups.flatMap((g) => g.pictures)) {
+    const a = byId.get(id);
+    if (a === undefined) err(`picture "${id}" is not in the library`);
+    else if (a.label === undefined || a.label.trim() === '') err(`picture "${id}" has no label`);
+  }
+}
+
+/** Steps a 🗺️ starter plays in content:check: standing still, then walking right. */
+const MAP_STEPS = 60;
+
+/**
+ * Rule 14: a 🗺️ map starter (spec 2026-12-03 §5.3) is a game the child can play at once and rebuild with the
+ * card's blocks: it has def update(), keeps its exact text through the block editor, uses only real blocks from
+ * the toolbox, and runs 60 frames standing still and 60 walking right without breaking.
+ */
+async function checkMaps(
+  json: unknown,
+  py: PyRunner,
+  err: (where: string, msg: string) => void,
+  assets: readonly Asset[],
+): Promise<void> {
+  const where = 'maps/maps.json';
+  const parsed = MapsSchema.safeParse(json);
+  if (!parsed.success) {
+    err(where, parsed.error.message);
+    return;
+  }
+  const maps = parsed.data;
+  const known: readonly string[] = BLOCK_TYPES;
+  for (const id of maps.toolbox)
+    if (!known.includes(id)) err(where, `unknown toolbox block "${id}"`);
+  registerBlocks();
+  for (const s of maps.starters) {
+    const name = `starter "${s.id}"`;
+    if (!/^def update\(\):/m.test(s.code)) err(where, `${name} has no def update()`);
+    const tree = py.parseBlocks(s.code);
+    const back = tree.ok ? toPython(treeToState(tree.statements)) : null;
+    if (back === null || back.trimEnd() !== s.code.trimEnd())
+      err(where, `${name} does not survive the blocks round trip`);
+    if (tree.ok) {
+      if (usesCodeText(tree.statements))
+        err(
+          where,
+          `${name} has code text blocks: every line must be a real block the child can drag`,
+        );
+      const missing = [...blockTypes(tree.statements)].filter((b) => !maps.toolbox.includes(b));
+      if (missing.length > 0)
+        err(where, `${name} uses blocks not in the toolbox: ${missing.join(', ')}`);
+    }
+    const start = await py.startGame({ 'main.py': s.code }, 'main.py', {
+      seed: SEED,
+      stage: maps.stage,
+    });
+    let broke = start.error?.raw;
+    for (let f = 0; broke === undefined && f < 2 * MAP_STEPS; f++) {
+      const r = py.step({ keys: f < MAP_STEPS ? [] : ['right'], tapped: false });
+      if (r.error !== undefined) broke = `frame ${String(f)}: ${r.error.raw}`;
+    }
+    if (broke !== undefined) err(where, `${name} fails: ${broke}`);
+  }
+  checkPictures(maps.pictureGroups, assets, (msg) => {
+    err(where, msg);
+  });
 }
 
 /** Drawn pieces, not the sky, words to the console, sounds or frame marks. */

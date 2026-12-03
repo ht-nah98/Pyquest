@@ -7,6 +7,7 @@ import {
   LibraryRefSchema,
   parseLesson,
   StudioSchema,
+  MapsSchema,
 } from './index';
 
 /** The first exercise of a test lesson, to change one field. */
@@ -389,4 +390,20 @@ describe('ADR 0011: draft course, test keys and clicks, varCompare', () => {
     expect(goal({ op: '>', value: 1 })).toBe(false);
     expect(goal({ op: '>=', value: 1, when: 'once' })).toBe(false);
   });
+});
+
+test('maps.json: starters are required with unique ids, and the card is closed for children by default', () => {
+  const starter = { id: 'khu-vuon', title: '🌳 Khu vườn nhỏ', level: 1, code: 'x = 1', hint: 'Bấm ▶' };
+  const maps = {
+    stage: { width: 600, height: 600 },
+    toolbox: ['pq_draw_map'],
+    challenges: [],
+    starters: [starter],
+  };
+  const parsed = MapsSchema.parse(maps);
+  expect(parsed.open).toBe(false);
+  expect(parsed.pictureGroups).toEqual([]);
+  expect(() => MapsSchema.parse({ ...maps, starters: [] })).toThrow();
+  expect(() => MapsSchema.parse({ ...maps, starters: [starter, starter] })).toThrow(/duplicate/);
+  expect(MapsSchema.parse({ ...maps, open: true }).open).toBe(true);
 });

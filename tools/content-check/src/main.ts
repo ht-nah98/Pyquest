@@ -15,6 +15,7 @@ const ALLOWED = [
   /^assets\/library\/manifest\.json$/,
   /^reference\/pyquest\.json$/,
   /^studio\/studio\.json$/,
+  /^maps\/maps\.json$/,
   /^assets\/library\/[a-z0-9-]+\.png$/,
 ];
 
@@ -48,6 +49,9 @@ const input: ContentInput = {
   strayFiles: files.filter((f) => !ALLOWED.some((re) => re.test(f))),
   library: existsSync(join(CONTENT, 'reference/pyquest.json'))
     ? readJson(join(CONTENT, 'reference/pyquest.json'))
+    : undefined,
+  maps: existsSync(join(CONTENT, 'maps/maps.json'))
+    ? readJson(join(CONTENT, 'maps/maps.json'))
     : undefined,
   studio: existsSync(join(CONTENT, 'studio/studio.json'))
     ? readJson(join(CONTENT, 'studio/studio.json'))

@@ -570,4 +570,65 @@ def draw():
       expect(errors.join('\n')).toContain('starter fails');
     });
   });
+
+  describe('the adventure maps card (rule 14, ADR 0017)', () => {
+    const GAME =
+      'from pyquest import *\n\nban_do = ["CCNN", "CDDC"]\nx = 30\n\n\ndef update():\n    global x\n' +
+      '    if key_pressed("right"):\n        x = x + 3\n\n\ndef draw():\n    draw_map(ban_do)\n' +
+      '    draw_image("images/bird.png", x, 30)\n';
+    const TOOLBOX = [
+      'pq_import',
+      'pq_assign',
+      'pq_list',
+      'pq_text',
+      'pq_number',
+      'pq_def',
+      'pq_global',
+      'pq_if',
+      'pq_key_held',
+      'pq_arith',
+      'pq_var_get',
+      'pq_draw_map',
+      'pq_draw_image',
+    ];
+    const maps = (code = GAME, over: Record<string, unknown> = {}) => ({
+      stage: { width: 600, height: 600 },
+      toolbox: TOOLBOX,
+      challenges: [],
+      starters: [{ id: 'vuon', title: 'Vườn', level: 1, code, hint: 'Bấm ▶.' }],
+      ...over,
+    });
+    const check = (m: unknown) => checkContent({ ...input(lesson()), maps: m }, py);
+
+    test('a starter that runs as a game, with blocks from the toolbox, has no errors', async () => {
+      expect(await check(maps())).toEqual([]);
+    });
+
+    test('a starter with no update() is reported', async () => {
+      const errors = (await check(maps('from pyquest import *\n\ndraw_map(["CC"])\n'))).join('\n');
+      expect(errors).toContain('maps/maps.json');
+      expect(errors).toContain('has no def update()');
+    });
+
+    test('a starter using a block the toolbox lacks is reported', async () => {
+      const errors = (
+        await check(maps(GAME.replace('draw_map(ban_do)', 'draw_map(ban_do)\n    clear("red")')))
+      ).join('\n');
+      expect(errors).toContain('blocks not in the toolbox: pq_clear');
+    });
+
+    test('a starter that breaks while it runs is reported', async () => {
+      const errors = (
+        await check(maps(GAME.replace('x = x + 3', 'x = x + 3\n        draw_map(["Q"])')))
+      ).join('\n');
+      expect(errors).toContain('starter "vuon" fails');
+    });
+
+    test('an unknown picture in the map shelves is reported', async () => {
+      const errors = (
+        await check(maps(GAME, { pictureGroups: [{ id: 'a', title: 'A', pictures: ['nope'] }] }))
+      ).join('\n');
+      expect(errors).toContain('picture "nope" is not in the library');
+    });
+  });
 });

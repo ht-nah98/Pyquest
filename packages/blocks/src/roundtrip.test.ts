@@ -898,6 +898,17 @@ describe('map blocks (ADR 0017)', () => {
     expect(roundTrip(source).trimEnd()).toBe(source);
   });
 
+  test('a map of 3 or more same-length rows keeps one row per line, also inside a def', () => {
+    const top = 'ban_do = [\n    "CCCC",\n    "CDDC",\n    "CNNC",\n]';
+    expect(roundTrip(top).trimEnd()).toBe(top);
+    const inside =
+      'def ve():\n    draw_map([\n        "CCC",\n        "DDD",\n        "NNN",\n    ])';
+    expect(roundTrip(inside).trimEnd()).toBe(inside);
+    // other lists stay on one line
+    expect(roundTrip('xs = ["a", "bb", "c"]').trimEnd()).toBe('xs = ["a", "bb", "c"]');
+    expect(roundTrip('ys = ["CC", "DD"]').trimEnd()).toBe('ys = ["CC", "DD"]');
+  });
+
   test('map_tile is a value block inside an if', () => {
     const source = 'if map_tile(ban_do, x + 3, y) != "N":\n    x = x + 3';
     const tree = py.parseBlocks(source);

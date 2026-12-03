@@ -89,6 +89,9 @@ của bài ngay khi bé chạm vào khối). Bài `game` được chấm bằng 
 `test.clicks` nằm trong sân.
 12. `content/studio/studio.json` (🎨 Xưởng vẽ) hợp lệ; khối trong `toolbox` có thật và đủ khối `starter` dùng; `starter` đi
 qua khối rồi về lại code không đổi và chạy không lỗi trên sân của Xưởng vẽ.
+14. `content/maps/maps.json` (🗺️ Bản đồ phiêu lưu, ADR 0017) hợp lệ; mỗi mẫu bản đồ có `def update():`, đi qua khối
+rồi về lại code không đổi, chỉ dùng khối thật có trong `toolbox`, và chơi 60 khung đứng yên rồi 60 khung giữ ➡️ không lỗi.
+Hình trong `pictureGroups` có trong kho và có `label`. Bản đồ 3 dòng chữ trở lên, dài bằng nhau, giữ mỗi dòng một hàng.
 Thêm tệp mới trong `content/` thì khởi động lại `npm run dev` (AGENTS.md §9.3).
 
 ## Bài tập (ADR 0005)

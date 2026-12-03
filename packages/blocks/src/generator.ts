@@ -142,6 +142,10 @@ function installGenerators(): void {
       { length: itemsOf(block) },
       (_, i) => value(block, `ITEM${String(i)}`) || '0',
     );
+    // A map for draw_map (ADR 0017): 3+ quoted rows of the same length read as a picture, one row per line.
+    const row = /^"[^"\\]*"$/;
+    if (items.length >= 3 && items.every((t) => row.test(t) && t.length === items[0]?.length))
+      return [`[\n${items.map((t) => `${INDENT}${t},\n`).join('')}]`, Order.ATOMIC];
     return [`[${items.join(', ')}]`, Order.ATOMIC];
   };
   g['pq_for_each'] = (block) =>
