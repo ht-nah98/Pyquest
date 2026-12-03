@@ -18,7 +18,7 @@
 - 🚧 02/12: Khóa **Vườn Code** cho lớp 4 (spec `2026-12-02-vuon-code-design.md`): 7 bài, mỗi bài một ý (lệnh, for, i,
   biến, lưới, if, hàm), Đoán → Chạy → Hiểu → Sửa → Tự làm, hình táo và ô vuông. Bản nháp. **Chờ HLV đọc lại và dạy thử.**
 - 🚧 03/12: 🗺️ **Bản đồ phiêu lưu** (spec `2026-12-03-studio-map-and-pixel-pictures-design.md`, ADR 0017): thẻ riêng,
-  bản đồ viết bằng chữ (`draw_map`, `map_tile`), nhân vật đi bằng phím / ⬅️⬆️⬇️➡️ trên iPad, quay mặt theo hướng đi (khối `frame=`), 3 mẫu, 5 thử thách; hình pixel
+  bản đồ dựng bằng khối kéo thả (`fill_map`, `put_tile`, `fill_row`, `fill_column`) hoặc viết bằng chữ (`draw_map`), nhân vật đi bằng phím / ⬅️⬆️⬇️➡️ trên iPad, quay mặt theo hướng đi (khối `frame=`), 3 mẫu, 5 thử thách; hình pixel
   vẽ bằng script (ô bản đồ, 4 nhân vật đi 4 hướng, đồ nông trại); Kho hình của Xưởng vẽ mở thêm 30 hình. Thẻ đang ẩn với bé
   (`"open": false`). **Chờ HLV xem hình (`assets/previews/map-pixel-preview.png`), đọc lại 3 mẫu và thử thách, dạy thử, rồi
   mở cho bé.**

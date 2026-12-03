@@ -154,20 +154,52 @@
       "example": "draw_arc(300, 320, 40, 0, 180, \"red\", 4)"
     },
     {
+      "name": "fill_map",
+      "signature": "fill_map(ô)",
+      "vi": "Tô mọi ô của bản đồ thành một loại ô. Bản đồ có 20 cột, 20 hàng, mỗi ô 30 × 30, đánh số từ 0. Thường làm đầu tiên: fill_map(\"C\") là cả sân cỏ.",
+      "why": "Phải có nền trước rồi mới vẽ đường, ao, cây lên trên.",
+      "inside": "Ghi chữ của ô vào mọi chỗ trong bản đồ đang dựng. draw_map() mới vẽ ra.",
+      "example": "fill_map(\"C\")"
+    },
+    {
+      "name": "put_tile",
+      "signature": "put_tile(ô, cột, hàng)",
+      "vi": "Đặt một ô ở cột, hàng đó. Cột tính từ trái sang (0 tới 19), hàng tính từ trên xuống (0 tới 19).",
+      "why": "Đặt từng cây, từng bông hoa đúng chỗ em muốn.",
+      "inside": "Kiểm tra cột, hàng nằm trong bản đồ rồi ghi chữ của ô vào đó.",
+      "example": "put_tile(\"X\", 5, 3)"
+    },
+    {
+      "name": "fill_row",
+      "signature": "fill_row(ô, hàng, từ_cột, tới_cột)",
+      "vi": "Tô một hàng ngang, từ cột này tới cột kia, tính cả hai đầu. Lặp nhiều hàng liền nhau là ra một cái ao.",
+      "why": "Đường, sông, hàng rào là những dãy ô dài: tô một lần thay vì đặt từng ô.",
+      "inside": "Đi qua từng cột từ đầu tới cuối và ghi chữ của ô.",
+      "example": "for i in range(3, 7):\n    fill_row(\"N\", i, 12, 16)"
+    },
+    {
+      "name": "fill_column",
+      "signature": "fill_column(ô, cột, từ_hàng, tới_hàng)",
+      "vi": "Tô một cột dọc, từ hàng này tới hàng kia, tính cả hai đầu.",
+      "why": "Con đường đi xuống, bức rào dọc, viền rừng hai bên.",
+      "inside": "Đi qua từng hàng từ đầu tới cuối và ghi chữ của ô.",
+      "example": "fill_column(\"D\", 8, 9, 18)"
+    },
+    {
       "name": "draw_map",
-      "signature": "draw_map(bản_đồ, x=0, y=0)",
+      "signature": "draw_map(…): draw_map() hoặc draw_map(bản_đồ, x, y)",
       "vi": "Vẽ cả một bản đồ, mỗi chữ là một ô 30 × 30. Nền: C cỏ, D đường, N nước, G sàn gỗ, R rào. Vật: T thông, X sồi, H hoa, B bụi, S đá, O tảng đá, U gốc cây, F dương xỉ, Y cỏ cao, P lau sậy, K thùng, L sen (trên nước).",
       "why": "Vẽ từng ô một thì code rất dài. Viết bản đồ bằng chữ thì nhìn code là thấy ngay bản đồ, sửa một chữ là đổi một ô.",
       "inside": "_map_rows kiểm tra từng chữ. Bờ ao, mép đường, hàng rào tự nối theo ô bên cạnh. _emit gửi cả bản đồ cho trang web một lần.",
-      "example": "draw_map([\"TTTT\", \"CDDC\", \"CNNC\"])"
+      "example": "fill_map(\"C\")\nfill_row(\"D\", 8, 0, 19)\ndraw_map()"
     },
     {
       "name": "map_tile",
-      "signature": "map_tile(bản_đồ, x, y)",
+      "signature": "map_tile(…): map_tile(x, y) hoặc map_tile(bản_đồ, x, y)",
       "vi": "Cho biết điểm (x, y) đang nằm trên ô gì của bản đồ, ví dụ \"N\" là nước. Ra ngoài bản đồ thì được \" \".",
       "why": "Muốn nhân vật không lội xuống nước hay không đi xuyên cây, phải biết chỗ sắp bước tới là ô gì.",
       "inside": "Lấy y chia 30 ra số hàng, x chia 30 ra số cột, rồi đọc chữ ở đó.",
-      "example": "if map_tile(ban_do, x, y) != \"N\":\n    x = x + 3"
+      "example": "if map_tile(x + 33, y + 24) != \"N\":\n    x = x + 3"
     },
     {
       "name": "draw_line",

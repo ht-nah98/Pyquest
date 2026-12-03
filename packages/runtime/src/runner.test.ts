@@ -410,6 +410,37 @@ describe('coordinate drawing (draw_circle, draw_line, draw_triangle, draw_polygo
       expect(JSON.stringify(r.events)).toContain('N C [   ]');
     });
 
+    test('blocks build the map: fill_map, fill_row, fill_column, put_tile; draw_map() draws it', async () => {
+      const m = await mapOf(
+        'fill_map("C")\nfill_row("D", 1, 0, 19)\nfill_column("N", 3, 2, 4)\nput_tile("x", 5, 0)\ndraw_map()',
+      );
+      expect(m).toMatchObject({ cols: 20, rows: 20 });
+      expect(cell(m, 0, 1)[0]).toBe(3 + 2); // road, joined to the east
+      expect(cell(m, 3, 3)[0]).toBe(19 + (1 | 4)); // water, joined north and south
+      expect(cell(m, 5, 0)[1]).toBe(1); // oak
+      expect(cell(m, 6, 0)).toEqual([expect.any(Number), -1]);
+    });
+
+    test('map_tile(x, y) reads the map built with blocks; every run starts with an empty map', async () => {
+      const r = await onMap('put_tile("N", 1, 0)\nprint(map_tile(45, 10), "[" + map_tile(5, 5) + "]")');
+      expect(JSON.stringify(r.events)).toContain('N [ ]');
+      const empty = await onMap('print("[" + map_tile(45, 10) + "]")');
+      expect(JSON.stringify(empty.events)).toContain('[ ]');
+    });
+
+    test('a row or column out of the map, or an unknown tile, is a Vietnamese error', async () => {
+      expect((await onMap('put_tile("C", 20, 0)')).error?.messageVi).toBe(
+        'Dòng 2: Cột phải là số từ 0 tới 19.',
+      );
+      expect((await onMap('fill_row("C", -1, 0, 3)')).error?.messageVi).toBe(
+        'Dòng 2: Hàng phải là số từ 0 tới 19.',
+      );
+      expect((await onMap('fill_map("Q")')).error?.messageVi).toContain('Bản đồ không có ô "Q"');
+      // from and to the other way round still fill the cells between them
+      const m = await mapOf('fill_row("D", 0, 5, 3)\ndraw_map()');
+      expect([3, 4, 5].map((c) => cell(m, c, 0)[0])).toEqual([3 + 2, 3 + (2 | 8), 3 + 8]);
+    });
+
     test('draw_map is one event against the limit, not one per cell', async () => {
       const r = await py.runScript(
         { 'main.py': IMPORT + `draw_map(["${'C'.repeat(20)}"] * 20)\ndraw_rect(0, 0, 1, 1)` },

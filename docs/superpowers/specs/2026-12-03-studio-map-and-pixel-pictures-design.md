@@ -193,3 +193,16 @@ quá nhỏ và phẳng; hình trong kho chi tiết hơn. HLV chọn:
 - **Chữ mới:** `L` sen (trên nước, tính là nước khi nối bờ), `P` lau sậy, `U` gốc cây, `F` dương xỉ, `K` thùng gỗ, `Y` cỏ cao,
   `O` tảng đá to. Chữ cũ giữ nghĩa: `X` là cây sồi của kho, `H`, `B`, `S` là hoa, bụi, đá của kho, `T` là thông vẽ lại cho đẹp.
 - **Cỏ, đường, nước vẽ lại** đậm và nhiều vân hơn, hợp màu với hình kho; vẫn tự nối bờ như cũ.
+
+## 9. Vẽ bản đồ bằng khối (HLV chọn 03/12)
+
+HLV: "ý của tôi là được kéo thả các khối để vẽ lên một cái map". Viết chữ trong danh sách thì ở chế độ khối chỉ có một
+khối danh sách dài, không kéo thả được gì. HLV chọn **khối lệnh đặt ô, như Scratch** (không chọn kéo hình thẳng lên sân):
+
+- Lệnh mới (Python thật, `pyquest`): `fill_map(ô)`, `put_tile(ô, cột, hàng)`, `fill_row(ô, hàng, từ_cột, tới_cột)`,
+  `fill_column(ô, cột, từ_hàng, tới_hàng)`. Cột, hàng từ 0 tới 19; "tới" tính cả ô cuối; ngoài bản đồ là lỗi tiếng Việt.
+- Bản đồ dựng bằng các lệnh này nằm trong thư viện (mỗi lần ▶ bắt đầu trống). `draw_map()` vẽ nó, `map_tile(x, y)` hỏi ô
+  trên nó. Cách viết chữ cũ (`draw_map(ban_do)`, `map_tile(ban_do, x, y)`) vẫn chạy.
+- Khối nhóm **🗺️ Bản đồ**: "tô cả bản đồ [ô]", "đặt [ô] ở cột … hàng …", "tô hàng [ô] hàng … từ cột … tới …", "tô cột [ô]
+  cột … từ hàng … tới …", "vẽ bản đồ", "ô bản đồ tại x … y …". Ô chọn trong danh sách có hình (🌱 cỏ (C), 💧 nước (N)…).
+- 3 bản đồ mẫu dựng lại bằng các khối này; ao làm bằng vòng lặp tô hàng.

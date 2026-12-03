@@ -3,6 +3,7 @@ import { asCoach, codeText, expectNoPageScroll, newStudent, pythonReady } from '
 import { newMap, sayWhere, where } from './mapsHelpers';
 
 const SHOTS = process.env['PQ_SHOTS'] ?? 'test-results/shots';
+const BLOCK_TEXT = '.blocklyWorkspace > .blocklyBlockCanvas .blocklyText';
 
 test('maps: the coach makes a map, plays it with the arrows, renames and deletes it', async ({
   page,
@@ -11,7 +12,7 @@ test('maps: the coach makes a map, plays it with the arrows, renames and deletes
   await expect(page.getByTestId('to-maps')).toContainText('Bản đồ phiêu lưu');
   await newMap(page);
   await expect(page.getByTestId('drawing-title')).toHaveValue('🌳 Khu vườn nhỏ');
-  expect(await codeText(page)).toContain('    "TTTTTTTTTTTTTTTTTTTT",\n');
+  expect(await codeText(page)).toContain('fill_map("C")\nfill_row("T", 0, 0, 19)\n');
 
   await sayWhere(page, 'khu-vuon');
   await page.getByTestId('run').click();
@@ -102,4 +103,52 @@ test('maps: children do not see the card while maps.json is not open', async ({ 
   await expect(page.getByTestId('to-maps')).toHaveCount(0);
   await page.goto('/maps');
   await expect(page.getByTestId('workshop-closed')).toBeVisible();
+});
+
+test('maps: the 🗺️ Bản đồ blocks are in the toolbox, and a dragged block becomes put_tile in the code', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await asCoach(page);
+  await newMap(page);
+  // The starter itself is drawn with these blocks.
+  await expect(page.locator(BLOCK_TEXT, { hasText: 'tô cả bản đồ' }).first()).toBeVisible();
+  await page.locator('.blocklyToolboxCategory', { hasText: 'Bản đồ' }).first().click();
+  for (const text of ['tô cả bản đồ', 'đặt', 'tô hàng', 'tô cột', 'vẽ bản đồ', 'ô bản đồ tại x'])
+    await expect(
+      page.locator('.blocklyFlyout .blocklyText', { hasText: text }).first(),
+    ).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/maps-blocks-1280.png` });
+  const source = page.locator('.blocklyFlyout .blocklyDraggable', { hasText: 'cột' }).nth(0);
+  const box = await source.boundingBox();
+  const target = await page.getByTestId('blocks-pane').boundingBox();
+  if (box === null || target === null) throw new Error('no boxes');
+  await page.mouse.move(box.x + 12, box.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(target.x + target.width * 0.6, target.y + target.height - 80, {
+    steps: 15,
+  });
+  await page.mouse.up();
+  // The editor renders only the lines on screen: scroll through it and gather every line.
+  const whole = () =>
+    page.evaluate(async () => {
+      const scroller = document.querySelector('.cm-scroller');
+      if (scroller === null) return '';
+      const seen = new Map<number, string>();
+      for (let top = 0; top <= scroller.scrollHeight; top += scroller.clientHeight / 2) {
+        scroller.scrollTop = top;
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const numbers = [...document.querySelectorAll('.cm-lineNumbers .cm-gutterElement')];
+        const lines = [...document.querySelectorAll('.cm-content .cm-line')];
+        const first = numbers.map((n) => Number(n.textContent)).find((n) => n > 0) ?? 1;
+        lines.forEach((l, i) => seen.set(first + i, l.textContent ?? ''));
+      }
+      return [...seen.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .map((e) => e[1])
+        .join('\n');
+    });
+  await expect.poll(whole).toMatch(/put_tile\("C", 5, 3\)/);
+  expect(errors).toEqual([]);
 });

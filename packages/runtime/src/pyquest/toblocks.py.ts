@@ -2,6 +2,7 @@
 // block holding the exact source, so a child's code is never lost (ADR 0003).
 import { KEYS } from '../keys';
 import { MUSIC, SOUNDS } from '../sounds';
+import { MAP_TILES } from '../tiles';
 
 export const TOBLOCKS_SOURCE = String.raw`
 import ast, io, json, re, tokenize
@@ -19,6 +20,7 @@ _CALLS = {"print": ("pq_print", ["VALUE"]), "clear": ("pq_clear", ["COLOR"]),
           "draw_line": ("pq_draw_line", ["X1", "Y1", "X2", "Y2", "COLOR"]),
           "draw_triangle": ("pq_draw_triangle", ["X1", "Y1", "X2", "Y2", "X3", "Y3", "COLOR"])}
 _SOUNDS = ${JSON.stringify(SOUNDS)}
+_TILES = ${JSON.stringify(MAP_TILES)}
 _MUSIC = ${JSON.stringify(MUSIC)}
 _KEYS = ${JSON.stringify(KEYS)}
 _POINTER = {"mouse_x": "pq_mouse_x", "mouse_y": "pq_mouse_y", "clicked": "pq_clicked"}
@@ -136,6 +138,8 @@ def _expr(src, node, parent=None):
             return {"type": "pq_str", "inputs": {"A": _expr(src, node.args[0])}}
         if node.func.id == "abs" and "abs" not in _DEFS and len(node.args) == 1 and _as_typed(src, node):
             return {"type": "pq_abs", "inputs": {"A": _expr(src, node.args[0])}}
+        if node.func.id == "map_tile" and "map_tile" not in _DEFS and len(node.args) == 2:
+            return {"type": "pq_map_tile_at", "inputs": {"X": _expr(src, node.args[0]), "Y": _expr(src, node.args[1])}}
         if node.func.id == "map_tile" and "map_tile" not in _DEFS and len(node.args) == 3:
             return {"type": "pq_map_tile", "inputs": {"ROWS": _expr(src, node.args[0]), "X": _expr(src, node.args[1]),
                                                       "Y": _expr(src, node.args[2])}}
@@ -311,6 +315,16 @@ def _stmt(ctx, node):
         if call.func.id == "draw_line" and not call.keywords and len(call.args) == 6:
             return {"type": "pq_draw_line_width",
                     "inputs": {n: _expr(src, a) for n, a in zip(["X1", "Y1", "X2", "Y2", "COLOR", "WIDTH"], call.args)}}
+        # Map blocks (spec 2026-12-03 §9): the tile is a dropdown, so only a letter on the list makes a block.
+        tiled = {"fill_map": [], "put_tile": ["COL", "ROW"], "fill_row": ["ROW", "FROM", "TO"],
+                 "fill_column": ["COL", "FROM", "TO"]}
+        if (call.func.id in tiled and call.func.id not in ctx.defs and not call.keywords
+                and len(call.args) == 1 + len(tiled[call.func.id]) and isinstance(call.args[0], ast.Constant)
+                and call.args[0].value in _TILES):
+            return {"type": "pq_" + call.func.id, "fields": {"TILE": call.args[0].value},
+                    "inputs": {n: _expr(src, a) for n, a in zip(tiled[call.func.id], call.args[1:])}}
+        if call.func.id == "draw_map" and "draw_map" not in ctx.defs and not call.args and not call.keywords:
+            return {"type": "pq_draw_built_map"}
         # Sounds: a block only for a name on the list; a typo stays raw so Python can say which name was meant.
         named = (len(call.args) == 1 and not call.keywords and isinstance(call.args[0], ast.Constant)
                  and isinstance(call.args[0].value, str))

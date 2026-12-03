@@ -84,6 +84,17 @@ function installGenerators(): void {
   g['pq_draw_text_size'] = call('draw_text', ['TEXT', 'X', 'Y', 'SIZE']);
   g['pq_draw_circle'] = call('draw_circle', ['X', 'Y', 'R', 'COLOR']);
   g['pq_draw_map'] = call('draw_map', ['ROWS']);
+  const tiled = (fn: string, names: string[]) => (block: Block) =>
+    `${fn}(${[key(block, 'TILE'), ...names.map((n) => value(block, n) || '0')].join(', ')})\n`;
+  g['pq_fill_map'] = tiled('fill_map', []);
+  g['pq_put_tile'] = tiled('put_tile', ['COL', 'ROW']);
+  g['pq_fill_row'] = tiled('fill_row', ['ROW', 'FROM', 'TO']);
+  g['pq_fill_column'] = tiled('fill_column', ['COL', 'FROM', 'TO']);
+  g['pq_draw_built_map'] = () => 'draw_map()\n';
+  g['pq_map_tile_at'] = (block) => [
+    `map_tile(${value(block, 'X') || '0'}, ${value(block, 'Y') || '0'})`,
+    Order.FUNCTION_CALL,
+  ];
   g['pq_map_tile'] = (block) => [
     `map_tile(${value(block, 'ROWS')}, ${value(block, 'X')}, ${value(block, 'Y')})`,
     Order.FUNCTION_CALL,

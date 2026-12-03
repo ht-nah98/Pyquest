@@ -15,7 +15,8 @@ HEIGHT = 600
 __all__ = [
     "WIDTH", "HEIGHT", "clear", "draw_rect", "draw_image", "draw_text", "key_pressed", "random_int", "print",
     "play_sound", "play_music", "stop_music", "draw_circle", "draw_line", "draw_triangle", "draw_polygon",
-    "draw_ellipse", "draw_arc", "mouse_x", "mouse_y", "clicked", "draw_map", "map_tile",
+    "draw_ellipse", "draw_arc", "mouse_x", "mouse_y", "clicked", "draw_map", "map_tile", "fill_map", "put_tile",
+    "fill_row", "fill_column",
 ]
 
 # Made by the page itself (8-bit synth): the names are the whole list, there are no sound files.
@@ -52,6 +53,7 @@ def _reset(seed, max_events, width=400, height=600):
     _state["stack"] = []
     _state["calls"] = []
     _state["calls_truncated"] = False
+    _state["map"] = None
 
 
 def _emit(event):
@@ -255,11 +257,60 @@ def _mask(rows, r, c, letter):
         (8 if same(r, c - 1) else 0)
 
 
-def draw_map(rows, x=0, y=0):
+def _built():
+    """The map the blocks build (fill_map, put_tile…): one row of letters per 30 px of the stage, empty at first."""
+    if _state.get("map") is None:
+        _state["map"] = [[" "] * (WIDTH // _CELL) for _ in range(HEIGHT // _CELL)]
+    return _state["map"]
+
+
+def _tile(tile):
+    return _map_rows([str(tile)])[0][:1] or " "
+
+
+def _place(value, size, what):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < size:
+        raise PyQuestError(what + " phải là số từ 0 tới " + str(size - 1))
+    return int(value)
+
+
+def fill_map(tile):
+    """Every cell of the map becomes this tile, e.g. fill_map("C") for grass everywhere."""
+    t = _tile(tile)
+    grid = _built()
+    for row in grid:
+        row[:] = [t] * len(row)
+
+
+def put_tile(tile, col, row):
+    """One cell: put_tile("X", 5, 3) puts an oak in column 5, row 3 (both counted from 0)."""
+    grid = _built()
+    grid[_place(row, len(grid), "Hàng")][_place(col, len(grid[0]), "Cột")] = _tile(tile)
+
+
+def fill_row(tile, row, from_col, to_col):
+    """Cells of one row, from one column to another, both ends included."""
+    grid = _built()
+    t, r = _tile(tile), _place(row, len(grid), "Hàng")
+    a, b = sorted((_place(from_col, len(grid[0]), "Cột"), _place(to_col, len(grid[0]), "Cột")))
+    for c in range(a, b + 1):
+        grid[r][c] = t
+
+
+def fill_column(tile, col, from_row, to_row):
+    """Cells of one column, from one row to another, both ends included."""
+    grid = _built()
+    t, c = _tile(tile), _place(col, len(grid[0]), "Cột")
+    a, b = sorted((_place(from_row, len(grid), "Hàng"), _place(to_row, len(grid), "Hàng")))
+    for r in range(a, b + 1):
+        grid[r][c] = t
+
+
+def draw_map(rows=None, x=0, y=0):
     """Draw a whole map: each string is a row, each letter one 30 x 30 cell (C grass, D road, N water, G wood,
     R fence, T pine, X oak, H flowers, B bush, S rocks, L lotus, P reeds, U stump, F fern, K barrel, Y tall grass,
-    O boulder, space empty)."""
-    rows = _map_rows(rows)
+    O boulder, space empty). With no rows, it draws the map built with fill_map, put_tile…"""
+    rows = ["".join(r) for r in _built()] if rows is None else _map_rows(rows)
     x, y = _num(x, "x"), _num(y, "y")
     longest = max([len(r) for r in rows] + [0])
     cols = max(0, min(longest, -(-(WIDTH - x) // _CELL)))
@@ -281,9 +332,15 @@ def draw_map(rows, x=0, y=0):
     _emit({"t": "map", "x": x, "y": y, "cols": int(cols), "rows": int(count), "cells": cells})
 
 
-def map_tile(rows, x, y):
-    """The letter of the map cell under the point (x, y), for a map drawn at (0, 0); " " outside the map."""
-    rows = _map_rows(rows)
+def map_tile(*args):
+    """map_tile(x, y): the letter of the cell under (x, y) on the map built with blocks; map_tile(rows, x, y) on a
+    map written as rows. The map is drawn at (0, 0); outside it the answer is " "."""
+    if len(args) == 2:
+        rows, (x, y) = ["".join(r) for r in _built()], args
+    elif len(args) == 3:
+        rows, x, y = _map_rows(args[0]), args[1], args[2]
+    else:
+        raise PyQuestError("map_tile cần x, y (hoặc bản đồ, x, y)")
     x, y = _num(x, "x"), _num(y, "y")
     if x < 0 or y < 0:
         return " "

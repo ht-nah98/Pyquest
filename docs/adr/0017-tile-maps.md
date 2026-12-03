@@ -28,11 +28,16 @@ chưa học danh sách lồng nhau.
 
   `pyquest.py.ts` và `pixel_art.py` (`OBJECTS`) cùng dùng bảng này; đổi một bên thì đổi cả hai.
 
+- **Dựng bản đồ bằng khối** (03/12, spec §9): `fill_map`, `put_tile`, `fill_row`, `fill_column` ghi vào một bản đồ trong
+  thư viện (`_state["map"]`, cỡ sân / 30, trống ở đầu mỗi lần chạy); `draw_map()` không tham số vẽ nó, `map_tile(x, y)` hỏi
+  nó. Danh sách chữ dùng chung cho Python và ô chọn của khối: `packages/runtime/src/tiles.ts` (`MAP_TILES`).
+
 ## Hệ quả
 - Trang vẽ cả bản đồ vào một canvas phụ (theo đơn vị sân, chừa lề 9 px hai bên và 18 px phía trên cho tán cây) và dùng
   lại khi sự kiện không đổi, nên `draw_map` trong `draw()` không giật. Nền vẽ hết trước, rồi vật theo từng hàng.
 - Bảng lệnh (CallPanel) viết lại sự kiện là `draw_map([…], x, y)`: sự kiện giữ số hình, không giữ chữ.
-- Khối mới `pq_draw_map`, `pq_map_tile`; mục mới trong 📘 Thư viện.
+- Khối `pq_draw_map`, `pq_map_tile` (bản đồ chữ) và nhóm 🗺️ Bản đồ: `pq_fill_map`, `pq_put_tile`, `pq_fill_row`,
+  `pq_fill_column`, `pq_draw_built_map`, `pq_map_tile_at`. Chữ ô lạ hay chữ thường thì giữ là code chữ. Mục mới trong 📘.
 - Nhân vật đi được (`hero-boy`, `hero-girl`, `pet-cat`, `pet-dog`) có 8 hình: 0–1 xuống, 2–3 trái, 4–5 phải, 6–7 lên. Khối
   `pq_draw_image_frame` viết `draw_image(ảnh, x, y, frame=…, scale=…)` (đúng thứ tự đó, như ADR 0010 với `scale=`); các
   mẫu bản đồ nhớ hướng trong biến `huong`, mẫu ⭐⭐⭐ thêm bước chân (`buoc`).

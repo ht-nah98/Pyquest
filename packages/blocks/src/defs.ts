@@ -1,4 +1,4 @@
-import { KEYS, MUSIC, SOUNDS } from '@pyquest/runtime';
+import { KEYS, MAP_TILES, MUSIC, SOUNDS } from '@pyquest/runtime';
 import { Blockly, type Block } from './blockly';
 
 /** Block colours by family, so a child links a colour with a kind of command. */
@@ -18,6 +18,33 @@ const DICT = 110;
 const SOUND = 345;
 
 /** Dropdown labels: what the child hears, then the name the code uses (ADR 0007). */
+/** The tile dropdown of the map blocks: a picture word for each draw_map letter (ADR 0017). */
+const TILE_LABEL: Record<(typeof MAP_TILES)[number], string> = {
+  C: '🌱 cỏ',
+  D: '🟫 đường',
+  N: '💧 nước',
+  G: '🪵 sàn gỗ',
+  R: '🚧 hàng rào',
+  T: '🌲 thông',
+  X: '🌳 sồi',
+  H: '🌸 hoa',
+  B: '🌿 bụi',
+  S: '🪨 đá',
+  L: '🪷 sen',
+  P: '🎋 lau sậy',
+  U: '🪵 gốc cây',
+  F: '🌴 dương xỉ',
+  K: '🛢️ thùng',
+  Y: '🌾 cỏ cao',
+  O: '🗿 tảng đá',
+};
+const MAP = 160;
+const tileField = {
+  type: 'field_dropdown',
+  name: 'TILE',
+  options: MAP_TILES.map((t) => [`${TILE_LABEL[t]} (${t})`, t]),
+};
+
 const SOUND_LABEL: Record<(typeof SOUNDS)[number], string> = {
   flap: 'vỗ cánh',
   point: 'ghi điểm',
@@ -295,6 +322,77 @@ const JSON_DEFS = [
     colour: DRAW,
     tooltip:
       'map_tile(ban_do, x, y): chữ của ô dưới điểm (x, y), ví dụ "N" là nước. Ngoài bản đồ là " ".',
+  },
+  {
+    type: 'pq_fill_map',
+    message0: 'tô cả bản đồ %1',
+    args0: [tileField],
+    previousStatement: null,
+    nextStatement: null,
+    colour: MAP,
+    tooltip:
+      'fill_map("C"): mọi ô của bản đồ thành một loại ô, ví dụ cỏ. Bản đồ có 20 cột, 20 hàng, đánh số từ 0.',
+  },
+  {
+    type: 'pq_put_tile',
+    message0: 'đặt %1 ở cột %2 hàng %3',
+    args0: [tileField, { type: 'input_value', name: 'COL' }, { type: 'input_value', name: 'ROW' }],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: MAP,
+    tooltip:
+      'put_tile("X", 5, 3): đặt một ô ở cột 5, hàng 3. Cột tính từ trái (0), hàng tính từ trên (0).',
+  },
+  {
+    type: 'pq_fill_row',
+    message0: 'tô hàng %1 hàng %2 từ cột %3 tới %4',
+    args0: [
+      tileField,
+      { type: 'input_value', name: 'ROW' },
+      { type: 'input_value', name: 'FROM' },
+      { type: 'input_value', name: 'TO' },
+    ],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: MAP,
+    tooltip: 'fill_row("D", 8, 0, 19): tô một hàng ngang, từ cột 0 tới cột 19 (tính cả hai đầu).',
+  },
+  {
+    type: 'pq_fill_column',
+    message0: 'tô cột %1 cột %2 từ hàng %3 tới %4',
+    args0: [
+      tileField,
+      { type: 'input_value', name: 'COL' },
+      { type: 'input_value', name: 'FROM' },
+      { type: 'input_value', name: 'TO' },
+    ],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    colour: MAP,
+    tooltip: 'fill_column("D", 8, 0, 19): tô một cột dọc, từ hàng 0 tới hàng 19 (tính cả hai đầu).',
+  },
+  {
+    type: 'pq_draw_built_map',
+    message0: 'vẽ bản đồ',
+    previousStatement: null,
+    nextStatement: null,
+    colour: MAP,
+    tooltip: 'draw_map(): vẽ bản đồ em vừa dựng bằng các khối tô, đặt.',
+  },
+  {
+    type: 'pq_map_tile_at',
+    message0: 'ô bản đồ tại x %1 y %2',
+    args0: [
+      { type: 'input_value', name: 'X' },
+      { type: 'input_value', name: 'Y' },
+    ],
+    inputsInline: true,
+    output: 'String',
+    colour: MAP,
+    tooltip: 'map_tile(x, y): chữ của ô dưới điểm (x, y), ví dụ "N" là nước. Ngoài bản đồ là " ".',
   },
   {
     type: 'pq_draw_line',

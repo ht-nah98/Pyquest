@@ -618,6 +618,31 @@ def render_map(rows: list[str], out: Path) -> Image.Image:
     return img
 
 
+def built_map(code: str) -> list[str]:
+    """The map a starter builds with fill_map / fill_row / fill_column / put_tile (its lines before "x ="), as rows.
+    Only for our own starters in content/maps/maps.json."""
+    grid = [[" "] * 20 for _ in range(20)]
+
+    def fill_map(t):
+        for row in grid:
+            row[:] = [t] * 20
+
+    def put_tile(t, c, r):
+        grid[r][c] = t
+
+    def fill_row(t, r, a, b):
+        for c in range(min(a, b), max(a, b) + 1):
+            grid[r][c] = t
+
+    def fill_column(t, c, a, b):
+        for r in range(min(a, b), max(a, b) + 1):
+            grid[r][c] = t
+
+    build = code.split("\nx = ")[0].replace("from pyquest import *", "")
+    exec(build, {"fill_map": fill_map, "put_tile": put_tile, "fill_row": fill_row, "fill_column": fill_column})
+    return ["".join(r) for r in grid]
+
+
 def preview(out: Path, maps: list[list[str]]) -> Path:
     """The maps given, then every picture x4, to look at before using them."""
     drawn = [render_map(m, out) for m in maps]
@@ -648,10 +673,9 @@ def main() -> None:
     print(f"{len(entries)} pictures drawn into {LIB.relative_to(ROOT)}")
     if "--preview" in sys.argv:
         import json
-        import re
 
         starters = json.loads((ROOT / "content/maps/maps.json").read_text())["starters"]
-        maps = [re.findall(r'"([A-Z. ]{4,})"', s["code"]) for s in starters]
+        maps = [built_map(s["code"]) for s in starters]
         print(f"preview: {preview(LIB, maps).relative_to(ROOT)}")
 
 

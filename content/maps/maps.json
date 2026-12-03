@@ -6,6 +6,12 @@
   },
   "toolbox": [
     "pq_import",
+    "pq_fill_map",
+    "pq_put_tile",
+    "pq_fill_row",
+    "pq_fill_column",
+    "pq_draw_built_map",
+    "pq_map_tile_at",
     "pq_draw_map",
     "pq_map_tile",
     "pq_draw_image",
@@ -47,21 +53,21 @@
       "id": "khu-vuon",
       "title": "🌳 Khu vườn nhỏ",
       "level": 1,
-      "code": "from pyquest import *\n\nban_do = [\n    \"TTTTTTTTTTTTTTTTTTTT\",\n    \"TTXCCHCCCCCCCCCCXTTT\",\n    \"TXCCCCCCYCCCCHCCCCXT\",\n    \"TCCHCCCCCCCCNNNNCCCT\",\n    \"TCCCCBCCCCCPNNLNNCCT\",\n    \"TYCCCCCCCCCPNNNNNCCT\",\n    \"TCCFCCCCCCCCCNNNCCHT\",\n    \"TCCCCCCCCCCCCCCCCCCT\",\n    \"TDDDDDDDDDDDDDDDDDDT\",\n    \"TCCCCCCCDCCCCCCCCCCT\",\n    \"TCXXCCCCDCCCCCCBCCCT\",\n    \"TCXCCCCCDCCCUCCCCCCT\",\n    \"TCCCCHCCDCCCCCXCCCYT\",\n    \"TCCCCCCCDCCCCCCCCCCT\",\n    \"TCCSCCCCDCCCCHCCCSCT\",\n    \"TCCCCCCCDCCCCCCCCCCT\",\n    \"TCHCCCXCDCCFCCCCCCCT\",\n    \"TTCCCCCCDCCCCCCCXCTT\",\n    \"TTXCCCCCDCCCCCCCCTTT\",\n    \"TTTTTTTTTTTTTTTTTTTT\",\n]\nx = 285\ny = 300\nhuong = 0\n\n\ndef update():\n    global x, y, huong\n    if key_pressed(\"right\"):\n        huong = 4\n        x = x + 3\n    if key_pressed(\"left\"):\n        huong = 2\n        x = x - 3\n    if key_pressed(\"down\"):\n        huong = 0\n        y = y + 3\n    if key_pressed(\"up\"):\n        huong = 6\n        y = y - 3\n\n\ndef draw():\n    draw_map(ban_do)\n    draw_image(\"images/hero-boy.png\", x, y, frame=huong, scale=2)\n",
-      "hint": "Bấm ▶ rồi bấm phím mũi tên để đi dạo. huong nhớ bạn nhỏ quay mặt về đâu: 0 xuống, 2 trái, 4 phải, 6 lên."
+      "code": "from pyquest import *\n\nfill_map(\"C\")\nfill_row(\"T\", 0, 0, 19)\nfill_row(\"T\", 19, 0, 19)\nfill_column(\"T\", 0, 0, 19)\nfill_column(\"T\", 19, 0, 19)\nfill_row(\"D\", 8, 1, 18)\nfill_column(\"D\", 8, 9, 18)\nfor i in range(3, 7):\n    fill_row(\"N\", i, 12, 16)\nput_tile(\"L\", 14, 4)\nput_tile(\"P\", 11, 4)\nput_tile(\"P\", 11, 5)\nput_tile(\"X\", 3, 3)\nput_tile(\"X\", 2, 10)\nput_tile(\"X\", 3, 10)\nput_tile(\"X\", 15, 13)\nput_tile(\"H\", 2, 2)\nput_tile(\"H\", 6, 15)\nput_tile(\"B\", 5, 11)\nput_tile(\"S\", 3, 14)\nput_tile(\"F\", 3, 6)\nput_tile(\"Y\", 16, 12)\nx = 285\ny = 300\nhuong = 0\n\n\ndef update():\n    global x, y, huong\n    if key_pressed(\"right\"):\n        huong = 4\n        x = x + 3\n    if key_pressed(\"left\"):\n        huong = 2\n        x = x - 3\n    if key_pressed(\"down\"):\n        huong = 0\n        y = y + 3\n    if key_pressed(\"up\"):\n        huong = 6\n        y = y - 3\n\n\ndef draw():\n    draw_map()\n    draw_image(\"images/hero-boy.png\", x, y, frame=huong, scale=2)\n",
+      "hint": "Bấm ▶, đi dạo bằng phím mũi tên. Kéo thêm khối 🗺️ Bản đồ (tô hàng, đặt ô) để vẽ thêm ao, cây, hoa."
     },
     {
       "id": "ao-ca",
       "title": "🏞️ Ao cá",
       "level": 2,
-      "code": "from pyquest import *\n\nban_do = [\n    \"TTTTTTTTTTTTTTTTTTTT\",\n    \"TXCCCCCCCCCCCCCCCXTT\",\n    \"TCHCCPCCCCCCYCCHCCXT\",\n    \"TCCCNNNNNCCCCCCCCCCT\",\n    \"TCCNNNLNNNPCCCBCCCCT\",\n    \"TCCNNLNNNNCCCCCCCCCT\",\n    \"TCPNNNNNLNCCCCCCCCCT\",\n    \"TCCCNNNNNCCCCCUCCHCT\",\n    \"TCCCCCCCCCCCCCCCCCCT\",\n    \"TDDDDDDDDDDDDDDDDDDT\",\n    \"TCCCCCCCCCCCCCCCCCCT\",\n    \"TCXCCCCCCCCCCNNNNCCT\",\n    \"TCCCCCHCCCCPNNNLNNCT\",\n    \"TCFCCCCCCCCCNNLNNNCT\",\n    \"TCCSCCCCCCCCNNNNNNCT\",\n    \"TCCCCCCCCCCCCNNNNPCT\",\n    \"TCHCCCCXCCCYCCCCCCCT\",\n    \"TCCCCCCCCCCCCCCCHCCT\",\n    \"TXXCCCCCCCBCCCCCCCXT\",\n    \"TTTTTTTTTTTTTTTTTTTT\",\n]\nx = 180\ny = 270\nhuong = 0\n\n\ndef update():\n    global x, y, huong\n    if key_pressed(\"right\"):\n        huong = 4\n        if map_tile(ban_do, x + 33, y + 24) != \"N\":\n            x = x + 3\n    if key_pressed(\"left\"):\n        huong = 2\n        if map_tile(ban_do, x - 1, y + 24) != \"N\":\n            x = x - 3\n    if key_pressed(\"down\"):\n        huong = 0\n        if map_tile(ban_do, x + 16, y + 34) != \"N\":\n            y = y + 3\n    if key_pressed(\"up\"):\n        huong = 6\n        if map_tile(ban_do, x + 16, y + 13) != \"N\":\n            y = y - 3\n\n\ndef draw():\n    draw_map(ban_do)\n    draw_image(\"images/hero-girl.png\", x, y, frame=huong, scale=2)\n",
-      "hint": "Bạn nhỏ không lội xuống nước: trước khi bước, map_tile xem chỗ sắp tới có phải \"N\" không."
+      "code": "from pyquest import *\n\nfill_map(\"C\")\nfill_row(\"T\", 0, 0, 19)\nfill_row(\"T\", 19, 0, 19)\nfill_column(\"T\", 0, 0, 19)\nfill_column(\"T\", 19, 0, 19)\nfill_row(\"D\", 9, 1, 18)\nfor i in range(3, 8):\n    fill_row(\"N\", i, 3, 8)\nfor i in range(11, 16):\n    fill_row(\"N\", i, 12, 17)\nput_tile(\"L\", 5, 5)\nput_tile(\"L\", 14, 13)\nput_tile(\"P\", 2, 6)\nput_tile(\"P\", 11, 12)\nput_tile(\"X\", 2, 11)\nput_tile(\"X\", 16, 2)\nput_tile(\"H\", 15, 7)\nput_tile(\"F\", 2, 13)\nput_tile(\"U\", 14, 7)\nput_tile(\"S\", 3, 14)\nput_tile(\"B\", 9, 17)\nx = 180\ny = 270\nhuong = 0\n\n\ndef update():\n    global x, y, huong\n    if key_pressed(\"right\"):\n        huong = 4\n        if map_tile(x + 33, y + 24) != \"N\":\n            x = x + 3\n    if key_pressed(\"left\"):\n        huong = 2\n        if map_tile(x - 1, y + 24) != \"N\":\n            x = x - 3\n    if key_pressed(\"down\"):\n        huong = 0\n        if map_tile(x + 16, y + 34) != \"N\":\n            y = y + 3\n    if key_pressed(\"up\"):\n        huong = 6\n        if map_tile(x + 16, y + 13) != \"N\":\n            y = y - 3\n\n\ndef draw():\n    draw_map()\n    draw_image(\"images/hero-girl.png\", x, y, frame=huong, scale=2)\n",
+      "hint": "Bạn nhỏ không lội xuống nước: trước khi bước, map_tile(x, y) xem chỗ sắp tới có phải \"N\" không."
     },
     {
       "id": "nong-trai",
       "title": "🏡 Nông trại",
       "level": 3,
-      "code": "from pyquest import *\n\nban_do = [\n    \"TTTTTTTTTTTTTTTTTTTT\",\n    \"TCCCCCCCCKCCCCCCCCXT\",\n    \"TCCCCCCCCCCCCCCCCCCT\",\n    \"TCCCCCCCCCCRRRRRRRCT\",\n    \"TXCCCCCCCCCRCCCCCRCT\",\n    \"TCCCCCCCCCCRCCCCCRCT\",\n    \"TCYCCDCCCCCRCCCCCRCT\",\n    \"TCCCCDCCCCCRRRDRRRCT\",\n    \"TDDDDDDDDDDDDDDCCCXT\",\n    \"TCCPCCCCCCDCCCCCCPCT\",\n    \"TCCCCCCCCCDCCCCCCCCT\",\n    \"TNNNNLNNNNGNNNNLNNNT\",\n    \"TNNNNNNNNNGNNNNNNNNT\",\n    \"TCPCCCCCCCDCCCCCCPCT\",\n    \"TCXCCCCCCCDDDDDDDCCT\",\n    \"TCCCCHCCUCCCCCCCDCCT\",\n    \"TCXCCCCCXCCCCFCCDCCT\",\n    \"TCHCCCYCCCCCBCCCDCCT\",\n    \"TXCCCSCCCCCXCCCCCCXT\",\n    \"TTTTTTTTTTTTTTTTTTTT\",\n]\nx = 285\ny = 400\nhuong = 0\ndem = 0\nbuoc = 0\nco_ruong = True\n\n\ndef di_duoc(px, py):\n    o = map_tile(ban_do, px, py)\n    return o == \"C\" or o == \"D\" or o == \"G\"\n\n\ndef update():\n    global x, y, huong, dem, buoc, co_ruong\n    dang_di = False\n    if key_pressed(\"right\"):\n        huong = 4\n        dang_di = True\n        if di_duoc(x + 33, y + 24):\n            x = x + 3\n    if key_pressed(\"left\"):\n        huong = 2\n        dang_di = True\n        if di_duoc(x - 1, y + 24):\n            x = x - 3\n    if key_pressed(\"down\"):\n        huong = 0\n        dang_di = True\n        if di_duoc(x + 16, y + 34):\n            y = y + 3\n    if key_pressed(\"up\"):\n        huong = 6\n        dang_di = True\n        if di_duoc(x + 16, y + 13):\n            y = y - 3\n    if dang_di:\n        dem = dem + 1\n    if dem % 16 < 8:\n        buoc = 0\n    else:\n        buoc = 1\n    if x > 480 and y > 480:\n        co_ruong = False\n\n\ndef draw():\n    draw_map(ban_do)\n    draw_image(\"images/farm-house.png\", 60, 60, scale=2)\n    draw_image(\"images/farm-crops.png\", 390, 120, scale=2)\n    draw_image(\"images/farm-scarecrow.png\", 450, 120, scale=2)\n    draw_image(\"images/farm-well.png\", 210, 150, scale=2)\n    if co_ruong:\n        draw_image(\"images/item-chest.png\", 510, 510, scale=2)\n    else:\n        draw_text(\"Giỏi lắm!\", 300, 40)\n    draw_image(\"images/pet-dog.png\", x, y, frame=huong + buoc, scale=2)\n",
+      "code": "from pyquest import *\n\nfill_map(\"C\")\nfill_row(\"T\", 0, 0, 19)\nfill_row(\"T\", 19, 0, 19)\nfill_column(\"T\", 0, 0, 19)\nfill_column(\"T\", 19, 0, 19)\nfill_row(\"R\", 3, 11, 17)\nfill_row(\"R\", 7, 11, 17)\nfill_column(\"R\", 11, 3, 7)\nfill_column(\"R\", 17, 3, 7)\nput_tile(\"D\", 14, 7)\nfill_row(\"D\", 8, 1, 14)\nfill_column(\"D\", 5, 6, 7)\nfill_column(\"D\", 10, 9, 14)\nfill_row(\"N\", 11, 1, 18)\nfill_row(\"N\", 12, 1, 18)\nfill_column(\"G\", 10, 11, 12)\nfill_row(\"D\", 14, 10, 16)\nfill_column(\"D\", 16, 14, 17)\nput_tile(\"L\", 5, 11)\nput_tile(\"L\", 15, 11)\nput_tile(\"P\", 3, 9)\nput_tile(\"P\", 17, 9)\nput_tile(\"P\", 2, 13)\nput_tile(\"P\", 17, 13)\nput_tile(\"X\", 1, 4)\nput_tile(\"X\", 18, 1)\nput_tile(\"X\", 2, 14)\nput_tile(\"X\", 8, 16)\nput_tile(\"X\", 11, 18)\nput_tile(\"H\", 5, 15)\nput_tile(\"H\", 2, 17)\nput_tile(\"U\", 8, 15)\nput_tile(\"F\", 13, 16)\nput_tile(\"Y\", 2, 6)\nput_tile(\"Y\", 6, 17)\nput_tile(\"B\", 12, 17)\nput_tile(\"S\", 5, 18)\nput_tile(\"K\", 9, 1)\nx = 285\ny = 400\nhuong = 0\ndem = 0\nbuoc = 0\nco_ruong = True\n\n\ndef di_duoc(px, py):\n    o = map_tile(px, py)\n    return o == \"C\" or o == \"D\" or o == \"G\"\n\n\ndef update():\n    global x, y, huong, dem, buoc, co_ruong\n    dang_di = False\n    if key_pressed(\"right\"):\n        huong = 4\n        dang_di = True\n        if di_duoc(x + 33, y + 24):\n            x = x + 3\n    if key_pressed(\"left\"):\n        huong = 2\n        dang_di = True\n        if di_duoc(x - 1, y + 24):\n            x = x - 3\n    if key_pressed(\"down\"):\n        huong = 0\n        dang_di = True\n        if di_duoc(x + 16, y + 34):\n            y = y + 3\n    if key_pressed(\"up\"):\n        huong = 6\n        dang_di = True\n        if di_duoc(x + 16, y + 13):\n            y = y - 3\n    if dang_di:\n        dem = dem + 1\n    if dem % 16 < 8:\n        buoc = 0\n    else:\n        buoc = 1\n    if x > 480 and y > 480:\n        co_ruong = False\n\n\ndef draw():\n    draw_map()\n    draw_image(\"images/farm-house.png\", 60, 60, scale=2)\n    draw_image(\"images/farm-crops.png\", 390, 120, scale=2)\n    draw_image(\"images/farm-scarecrow.png\", 450, 120, scale=2)\n    draw_image(\"images/farm-well.png\", 210, 150, scale=2)\n    if co_ruong:\n        draw_image(\"images/item-chest.png\", 510, 510, scale=2)\n    else:\n        draw_text(\"Giỏi lắm!\", 300, 40)\n    draw_image(\"images/pet-dog.png\", x, y, frame=huong + buoc, scale=2)\n",
       "hint": "di_duoc cho biết ô nào đi được. huong + buoc chọn hình: cún quay mặt và bước chân khi đi."
     }
   ],
@@ -69,14 +75,14 @@
     {
       "id": "them-ao",
       "title": "💧 Thêm một cái ao",
-      "task": "Đổi vài chữ C thành N để có một cái ao mới.",
-      "hint": "Ao to ít nhất 2 × 2 ô thì bờ ao mới tròn đẹp."
+      "task": "Thêm một cái ao: dùng khối lặp và khối tô hàng 💧 nước, mỗi vòng một hàng.",
+      "hint": "Ao to ít nhất 2 × 2 ô thì bờ ao mới tròn đẹp. Đặt thêm 🪷 sen vào giữa ao."
     },
     {
       "id": "duong-ra-ao",
       "title": "🟫 Đường ra ao",
-      "task": "Làm một con đường chữ D đi từ chỗ nhân vật đứng tới bờ ao.",
-      "hint": "Các chữ D nằm sát nhau thì đường tự nối liền."
+      "task": "Làm con đường 🟫 từ chỗ nhân vật đứng tới bờ ao bằng khối tô hàng và tô cột.",
+      "hint": "Các ô đường nằm sát nhau thì tự nối liền."
     },
     {
       "id": "doi-nhan-vat",

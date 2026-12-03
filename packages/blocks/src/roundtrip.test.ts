@@ -959,3 +959,60 @@ describe('a picture by frame: which way a walker faces (ADR 0017)', () => {
     expect(JSON.stringify(toolboxFor(['pq_draw_image_frame']))).toContain('pq_draw_image_frame');
   });
 });
+
+describe('map building blocks: drag blocks to draw the map (spec 2026-12-03 §9)', () => {
+  test.each([
+    ['fill_map("C")', 'pq_fill_map'],
+    ['put_tile("X", 5, 3)', 'pq_put_tile'],
+    ['fill_row("N", i, 12, 16)', 'pq_fill_row'],
+    ['fill_column("D", 8, 0, 19)', 'pq_fill_column'],
+    ['draw_map()', 'pq_draw_built_map'],
+  ])('%j is a real block (%s) and survives the round trip', (source, type) => {
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(tree.statements[0]?.type).toBe(type);
+    expect(JSON.stringify(tree.statements)).not.toContain('pq_raw');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test('map_tile(x, y) is a value block; a loop of rows makes a pond', () => {
+    const source =
+      'for i in range(3, 7):\n    fill_row("N", i, 12, 16)\nif map_tile(x + 33, y + 24) != "N":\n    x = x + 3';
+    const tree = py.parseBlocks(source);
+    if (!tree.ok) throw new Error(tree.messageVi);
+    expect(JSON.stringify(tree.statements)).toContain('pq_map_tile_at');
+    expect(JSON.stringify(tree.statements)).not.toContain('pq_raw');
+    expect(roundTrip(source).trimEnd()).toBe(source);
+  });
+
+  test('a tile that is not on the list, or a lowercase one, stays code text so Python can explain it', () => {
+    for (const source of ['fill_map("Q")', 'put_tile("x", 1, 2)', 'fill_map(o)']) {
+      const tree = py.parseBlocks(source);
+      if (!tree.ok) throw new Error(tree.messageVi);
+      expect(tree.statements[0]?.type).toBe('pq_raw');
+      expect(roundTrip(source).trimEnd()).toBe(source);
+    }
+  });
+
+  test('the tile list shows a picture word for each letter', () => {
+    const tb = JSON.stringify(
+      toolboxFor([
+        'pq_fill_map',
+        'pq_put_tile',
+        'pq_fill_row',
+        'pq_fill_column',
+        'pq_draw_built_map',
+        'pq_map_tile_at',
+      ]),
+    );
+    for (const t of [
+      'pq_fill_map',
+      'pq_put_tile',
+      'pq_fill_row',
+      'pq_fill_column',
+      'pq_draw_built_map',
+      'pq_map_tile_at',
+    ])
+      expect(tb).toContain(t);
+  });
+});
