@@ -35,6 +35,9 @@ export function eventAsCall(e: DrawEvent): string | null {
       return `play_sound("${e.name}")`;
     case 'music':
       return e.name === null ? 'stop_music()' : `play_music("${e.name}")`;
+    case 'map':
+      // The event keeps the tiles, not the letters: the rows stay in the child's code.
+      return `draw_map([…], ${n(e.x)}, ${n(e.y)})`;
     case 'frame':
       return null;
   }

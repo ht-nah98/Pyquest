@@ -15,7 +15,7 @@ HEIGHT = 600
 __all__ = [
     "WIDTH", "HEIGHT", "clear", "draw_rect", "draw_image", "draw_text", "key_pressed", "random_int", "print",
     "play_sound", "play_music", "stop_music", "draw_circle", "draw_line", "draw_triangle", "draw_polygon",
-    "draw_ellipse", "draw_arc", "mouse_x", "mouse_y", "clicked",
+    "draw_ellipse", "draw_arc", "mouse_x", "mouse_y", "clicked", "draw_map", "map_tile",
 ]
 
 # Made by the page itself (8-bit synth): the names are the whole list, there are no sound files.
@@ -211,6 +211,79 @@ def draw_image(path, x, y, frame=0, flip=False, scale=1, mirror=False):
     if mirror:
         event["mirror"] = True
     _emit(event)
+
+
+# Tile maps (ADR 0017): one letter is one 30 x 30 cell. The frame numbers are those of map-tiles.png, drawn by
+# tools/assets/pixel_art.py: keep the two in step.
+_CELL = 30
+_GRASS, _ROAD, _WATER, _WOOD, _FENCE = 0, 3, 19, 35, 36
+_OBJECTS = {"T": 52, "X": 53, "H": 54, "B": 55, "S": 56}
+_LETTERS = "C D N G T X H B R S"
+_JOINED = {"D": _ROAD, "N": _WATER, "R": _FENCE}
+
+
+def _map_rows(rows):
+    if not isinstance(rows, (list, tuple)) or not all(isinstance(r, str) for r in rows):
+        raise PyQuestError("Bản đồ phải là một danh sách các dòng chữ")
+    out = []
+    for row in rows:
+        row = row.upper().replace(".", "C")
+        for ch in row:
+            if ch != " " and ch not in _LETTERS.split():
+                raise PyQuestError('Bản đồ không có ô "' + ch + '". Các ô có: ' + _LETTERS)
+        out.append(row)
+    return out
+
+
+def _letter(rows, r, c):
+    """The letter at row r, column c; None off the map (or past the end of a short row)."""
+    if 0 <= r < len(rows) and 0 <= c < len(rows[r]):
+        return rows[r][c]
+    return None
+
+
+def _mask(rows, r, c, letter):
+    # N 1, E 2, S 4, W 8. Water running off the map has no shore on that side.
+    def same(rr, cc):
+        got = _letter(rows, rr, cc)
+        return got == letter or (got is None and letter == "N")
+    return (1 if same(r - 1, c) else 0) | (2 if same(r, c + 1) else 0) | (4 if same(r + 1, c) else 0) | \
+        (8 if same(r, c - 1) else 0)
+
+
+def draw_map(rows, x=0, y=0):
+    """Draw a whole map: each string is a row, each letter one 30 x 30 cell (C grass, D road, N water, G wood,
+    T pine, X round tree, H flower, B bush, R fence, S stone, space empty)."""
+    rows = _map_rows(rows)
+    x, y = _num(x, "x"), _num(y, "y")
+    longest = max([len(r) for r in rows] + [0])
+    cols = max(0, min(longest, -(-(WIDTH - x) // _CELL)))
+    count = max(0, min(len(rows), -(-(HEIGHT - y) // _CELL)))
+    if cols == 0 or count == 0:
+        return
+    cells = []
+    for r in range(count):
+        for c in range(cols):
+            ch = _letter(rows, r, c)
+            if ch is None or ch == " ":
+                cells += [-1, -1]
+            elif ch in _JOINED:
+                cells += [_JOINED[ch] + _mask(rows, r, c, ch), -1]
+            elif ch == "G":
+                cells += [_WOOD, -1]
+            else:
+                cells += [_GRASS + (c * 7 + r * 13) % 3, _OBJECTS.get(ch, -1)]
+    _emit({"t": "map", "x": x, "y": y, "cols": int(cols), "rows": int(count), "cells": cells})
+
+
+def map_tile(rows, x, y):
+    """The letter of the map cell under the point (x, y), for a map drawn at (0, 0); " " outside the map."""
+    rows = _map_rows(rows)
+    x, y = _num(x, "x"), _num(y, "y")
+    if x < 0 or y < 0:
+        return " "
+    got = _letter(rows, int(y // _CELL), int(x // _CELL))
+    return " " if got is None else got
 
 
 def key_pressed(key="space"):

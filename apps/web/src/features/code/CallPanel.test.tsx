@@ -50,6 +50,9 @@ test('a call lights up with every call made inside it', () => {
 });
 
 test('drawings read back as Python', () => {
+  expect(eventAsCall({ t: 'map', x: 0, y: 30, cols: 2, rows: 1, cells: [0, -1, 0, 52] })).toBe(
+    'draw_map([…], 0, 30)',
+  );
   expect(eventAsCall({ t: 'sprite', sprite: 'pipe', x: 1, y: 2, frame: 0, flip: true })).toBe(
     'draw_image("images/pipe.png", 1, 2, flip=True)',
   );

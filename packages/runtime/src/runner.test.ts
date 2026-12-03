@@ -322,6 +322,95 @@ describe('coordinate drawing (draw_circle, draw_line, draw_triangle, draw_polygo
     expect(r.error?.messageVi).toContain(words);
   });
 
+  describe('draw_map and map_tile (ADR 0017)', () => {
+    const onMap = (code: string) =>
+      py.runScript({ 'main.py': IMPORT + code }, 'main.py', {
+        seed: 1,
+        maxEvents: 5000,
+        stage: { width: 600, height: 600 },
+      });
+    type MapEvent = { t: 'map'; x: number; y: number; cols: number; rows: number; cells: number[] };
+    const mapOf = async (code: string): Promise<MapEvent> => {
+      const r = await onMap(code);
+      expect(r.error).toBeUndefined();
+      const maps = r.events.filter((e) => e.t === 'map');
+      expect(maps).toHaveLength(1);
+      return maps[0] as MapEvent;
+    };
+    const cell = (m: MapEvent, c: number, r: number) =>
+      m.cells.slice(2 * (r * m.cols + c), 2 * (r * m.cols + c) + 2);
+
+    test('draw_map emits one map event: ground and object frame per cell', async () => {
+      const m = await mapOf('draw_map(["CN", "DT"])');
+      expect(m).toMatchObject({ t: 'map', x: 0, y: 0, cols: 2, rows: 2 });
+      const [ground, obj] = cell(m, 1, 1);
+      expect(ground).toBeGreaterThanOrEqual(0);
+      expect(ground).toBeLessThanOrEqual(2);
+      expect(obj).toBe(52);
+      expect(cell(m, 1, 0)[1]).toBe(-1);
+    });
+
+    test('auto-tiling picks the shore and road frames from the neighbours', async () => {
+      const m = await mapOf('draw_map(["CCCCC", "CNNNC", "CNNNC", "CNNNC", "CCCCC"])');
+      expect(cell(m, 2, 2)[0]).toBe(19 + 15);
+      expect(cell(m, 1, 1)[0]).toBe(19 + (2 | 4));
+      // a pond touching the edge has no shore there: the two off-map sides count as water
+      const corner = await mapOf('draw_map(["NC", "CC"])');
+      expect(cell(corner, 0, 0)[0]).toBe(19 + (1 | 8));
+      const road = await mapOf('draw_map(["DDD"])');
+      expect(road.cells.filter((_, i) => i % 2 === 0)).toEqual([3 + 2, 3 + (2 | 8), 3 + 8]);
+    });
+
+    test('the grass variant is deterministic', async () => {
+      const a = await mapOf('draw_map(["CCCC", "CCCC"])');
+      const b = await mapOf('draw_map(["CCCC", "CCCC"])');
+      expect(a.cells).toEqual(b.cells);
+      expect(new Set(a.cells.filter((_, i) => i % 2 === 0)).size).toBeGreaterThan(1);
+    });
+
+    test('ragged, empty and too long maps never break', async () => {
+      const r = await onMap('draw_map([])');
+      expect(r.error).toBeUndefined();
+      const m = await mapOf('draw_map(["CCCC", "C"])');
+      expect(cell(m, 3, 1)).toEqual([-1, -1]);
+      expect((await mapOf(`draw_map(["${'C'.repeat(25)}"])`)).cols).toBe(20);
+      expect((await mapOf('draw_map(["CCCC"], 540, 0)')).cols).toBe(2);
+    });
+
+    test('lowercase letters and a dot are fine: "n." is the same map as "NC"', async () => {
+      const a = await mapOf('draw_map(["n."])');
+      const b = await mapOf('draw_map(["NC"])');
+      expect(a.cells).toEqual(b.cells);
+    });
+
+    test('an unknown letter and a map that is not a list are Vietnamese errors', async () => {
+      expect((await onMap('draw_map(["CQ"])')).error?.messageVi).toBe(
+        'Dòng 2: Bản đồ không có ô "Q". Các ô có: C D N G T X H B R S.',
+      );
+      expect((await onMap('draw_map("CC")')).error?.messageVi).toBe(
+        'Dòng 2: Bản đồ phải là một danh sách các dòng chữ.',
+      );
+    });
+
+    test('map_tile says which letter is under a point, and " " outside the map', async () => {
+      const r = await onMap(
+        'b = ["Cn"]\nprint(map_tile(b, 45, 10), map_tile(b, 5, 5), "[" + map_tile(b, -1, 0) + map_tile(b, 0, 30) + map_tile(b, 90, 0) + "]")',
+      );
+      expect(r.error).toBeUndefined();
+      expect(JSON.stringify(r.events)).toContain('N C [   ]');
+    });
+
+    test('draw_map is one event against the limit, not one per cell', async () => {
+      const r = await py.runScript(
+        { 'main.py': IMPORT + `draw_map(["${'C'.repeat(20)}"] * 20)\ndraw_rect(0, 0, 1, 1)` },
+        'main.py',
+        { seed: 1, maxEvents: 2, stage: { width: 600, height: 600 } },
+      );
+      expect(r.error).toBeUndefined();
+      expect(r.stoppedByLimit).toBe(false);
+    });
+  });
+
   test('draw_ellipse and draw_arc record their events, with defaults', async () => {
     const r = await run(
       'draw_ellipse(300, 200, 80, 40)\ndraw_ellipse(1, 2, 3, 4, "red")\ndraw_arc(300, 300, 15, 0, 180)\n' +

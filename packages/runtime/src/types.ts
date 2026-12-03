@@ -56,6 +56,11 @@ export type DrawEvent =
   /** draw_triangle / draw_polygon: a filled shape through these corners, in order. */
   | ({ t: 'polygon'; points: [number, number][]; color: string; border?: string } & By)
   | ({ t: 'say'; text: string } & By)
+  /**
+   * draw_map(rows, x, y): a tile map, one event for the whole map (ADR 0017). Cell (c, r) is at
+   * cells[2 * (r * cols + c)] (frame of map-tiles under it) and the next number (object frame over it); -1 = none.
+   */
+  | ({ t: 'map'; x: number; y: number; cols: number; rows: number; cells: number[] } & By)
   /** play_sound: a short 8-bit sound, once. */
   | ({ t: 'sound'; name: string } & By)
   /** play_music: a looping tune; name null is stop_music(). */
