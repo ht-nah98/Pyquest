@@ -62,6 +62,9 @@ export default defineConfig(
     'apps/web/public/',
     '**/.omc/',
     '**/.superpowers/',
+    // Measuring scripts run by hand (tools/perf/README.md), outside every tsconfig project.
+    'tools/perf/',
+    'apps/web/perf/',
     // Edge Functions run on Deno inside Supabase (npm: imports, Deno globals); checked by deploying them.
     'supabase/',
   ]),
