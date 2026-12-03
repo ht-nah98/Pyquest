@@ -5,7 +5,8 @@ vi.mock('../content/catalog', () => {
   const assets = [
     { id: 'smooth', width: 10, height: 20, frames: 2 },
     { id: 'crisp', width: 10, height: 20, frames: 2, pixel: true },
-    { id: 'map-tiles', width: 15, height: 15, frames: 57, pixel: true },
+    { id: 'map-tiles', width: 15, height: 15, frames: 52, pixel: true },
+    { id: 'map-objects', width: 48, height: 48, frames: 12, pixel: true },
   ];
   return {
     catalog: {
@@ -179,12 +180,13 @@ function drawMap(e: Extract<DrawEvent, { t: 'map' }>, layers: { calls: string[] 
   return main;
 }
 
-test('a map event draws ground then object frames on a 15 px layer, shown crisp at 30 px', () => {
+test('a map event draws all the ground at 30 px, then objects standing on their cells, spilling above', () => {
   const layers: { calls: string[] }[] = [];
-  const main = drawMap({ t: 'map', x: 0, y: 30, cols: 2, rows: 1, cells: [0, 52, 35, -1] }, layers);
+  const main = drawMap({ t: 'map', x: 0, y: 30, cols: 2, rows: 1, cells: [0, 0, 35, -1] }, layers);
   expect(layers).toHaveLength(1);
-  expect(layers[0]?.calls).toEqual(['0 0 15 15', '0 0 15 15', '15 0 15 15']);
-  expect(main).toEqual(['crisp 0 30 60 30']);
+  // A margin of 9 px each side and 18 px on top holds what spills out of the map.
+  expect(layers[0]?.calls).toEqual(['9 18 30 30', '39 18 30 30', '0 0 48 48']);
+  expect(main).toEqual(['crisp -9 12 78 48']);
 });
 
 test('map layer is cached for identical events, and redrawn when the map changes', () => {

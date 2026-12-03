@@ -156,7 +156,7 @@
     {
       "name": "draw_map",
       "signature": "draw_map(bản_đồ, x=0, y=0)",
-      "vi": "Vẽ cả một bản đồ. Mỗi dòng chữ là một hàng ô, mỗi chữ là một ô 30 × 30: C cỏ, D đường đất, N nước, G sàn gỗ, T cây thông, X cây tròn, H hoa, B bụi cây, R hàng rào, S đá. Dấu cách là ô trống.",
+      "vi": "Vẽ cả một bản đồ, mỗi chữ là một ô 30 × 30. Nền: C cỏ, D đường, N nước, G sàn gỗ, R rào. Vật: T thông, X sồi, H hoa, B bụi, S đá, O tảng đá, U gốc cây, F dương xỉ, Y cỏ cao, P lau sậy, K thùng, L sen (trên nước).",
       "why": "Vẽ từng ô một thì code rất dài. Viết bản đồ bằng chữ thì nhìn code là thấy ngay bản đồ, sửa một chữ là đổi một ô.",
       "inside": "_map_rows kiểm tra từng chữ. Bờ ao, mép đường, hàng rào tự nối theo ô bên cạnh. _emit gửi cả bản đồ cho trang web một lần.",
       "example": "draw_map([\"TTTT\", \"CDDC\", \"CNNC\"])"

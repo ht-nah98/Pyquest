@@ -222,16 +222,14 @@ export function rasterize(
         for (let i = 0; i < e.cols * e.rows; i++) {
           const ground = e.cells[2 * i] ?? -1;
           const obj = e.cells[2 * i + 1] ?? -1;
-          const tile = obj >= 0 ? obj : ground;
-          if (tile < 0) continue;
+          // Two sheets (ADR 0017): ground tiles and the objects standing on them.
+          const tile =
+            obj >= 0 ? `object ${String(obj)}` : ground >= 0 ? `tile ${String(ground)}` : null;
+          if (tile === null) continue;
           const x = e.x + (i % e.cols) * MAP_CELL;
           const y = e.y + Math.floor(i / e.cols) * MAP_CELL;
           const box: Box = [x, y, x + MAP_CELL, y + MAP_CELL];
-          paint(
-            `tile ${String(tile)}`,
-            box,
-            (px, py) => px >= box[0] && px < box[2] && py >= box[1] && py < box[3],
-          );
+          paint(tile, box, (px, py) => px >= box[0] && px < box[2] && py >= box[1] && py < box[3]);
         }
         break;
       }

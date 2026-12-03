@@ -213,13 +213,15 @@ def draw_image(path, x, y, frame=0, flip=False, scale=1, mirror=False):
     _emit(event)
 
 
-# Tile maps (ADR 0017): one letter is one 30 x 30 cell. The frame numbers are those of map-tiles.png, drawn by
-# tools/assets/pixel_art.py: keep the two in step.
+# Tile maps (ADR 0017): one letter is one 30 x 30 cell. The ground numbers are frames of map-tiles.png, the object
+# numbers frames of map-objects.png, both drawn by tools/assets/pixel_art.py (OBJECTS): keep them in step.
 _CELL = 30
 _GRASS, _ROAD, _WATER, _WOOD, _FENCE = 0, 3, 19, 35, 36
-_OBJECTS = {"T": 52, "X": 53, "H": 54, "B": 55, "S": 56}
-_LETTERS = "C D N G T X H B R S"
-_JOINED = {"D": _ROAD, "N": _WATER, "R": _FENCE}
+_OBJECTS = {"T": 0, "X": 1, "H": 2, "B": 3, "S": 4, "L": 5, "P": 6, "U": 7, "F": 8, "K": 9, "Y": 10, "O": 11}
+_LETTERS = "C D N G T X H B R S L P U F K Y O"
+_JOINED = {"D": _ROAD, "N": _WATER, "L": _WATER, "R": _FENCE}
+# A lotus floats on water: for the shore it is water.
+_WATERS = "NL"
 
 
 def _map_rows(rows):
@@ -246,14 +248,17 @@ def _mask(rows, r, c, letter):
     # N 1, E 2, S 4, W 8. Water running off the map has no shore on that side.
     def same(rr, cc):
         got = _letter(rows, rr, cc)
-        return got == letter or (got is None and letter == "N")
+        if letter in _WATERS:
+            return got is None or got in _WATERS
+        return got == letter
     return (1 if same(r - 1, c) else 0) | (2 if same(r, c + 1) else 0) | (4 if same(r + 1, c) else 0) | \
         (8 if same(r, c - 1) else 0)
 
 
 def draw_map(rows, x=0, y=0):
     """Draw a whole map: each string is a row, each letter one 30 x 30 cell (C grass, D road, N water, G wood,
-    T pine, X round tree, H flower, B bush, R fence, S stone, space empty)."""
+    R fence, T pine, X oak, H flowers, B bush, S rocks, L lotus, P reeds, U stump, F fern, K barrel, Y tall grass,
+    O boulder, space empty)."""
     rows = _map_rows(rows)
     x, y = _num(x, "x"), _num(y, "y")
     longest = max([len(r) for r in rows] + [0])
@@ -268,7 +273,7 @@ def draw_map(rows, x=0, y=0):
             if ch is None or ch == " ":
                 cells += [-1, -1]
             elif ch in _JOINED:
-                cells += [_JOINED[ch] + _mask(rows, r, c, ch), -1]
+                cells += [_JOINED[ch] + _mask(rows, r, c, ch), _OBJECTS.get(ch, -1)]
             elif ch == "G":
                 cells += [_WOOD, -1]
             else:

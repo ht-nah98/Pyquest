@@ -141,8 +141,8 @@ describe('likeness: two grids, 0–100', () => {
 });
 
 test('a map paints each 30 px cell with its tile; an object hides the ground under it (ADR 0017)', () => {
-  const map: DrawEvent = { t: 'map', x: 0, y: 30, cols: 2, rows: 1, cells: [0, 52, 19, -1] };
-  expect(at([map], 10, 40)).toBe('tile 52');
+  const map: DrawEvent = { t: 'map', x: 0, y: 30, cols: 2, rows: 1, cells: [0, 0, 19, -1] };
+  expect(at([map], 10, 40)).toBe('object 0');
   expect(at([map], 40, 40)).toBe('tile 19');
   expect(at([map], 10, 10)).toBeNull();
   const empty: DrawEvent = { t: 'map', x: 0, y: 0, cols: 1, rows: 1, cells: [-1, -1] };

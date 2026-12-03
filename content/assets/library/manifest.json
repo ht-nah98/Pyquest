@@ -919,12 +919,23 @@
       "label": "Viên ngọc xanh"
     },
     {
+      "id": "map-objects",
+      "group": "map",
+      "file": "map-objects.png",
+      "width": 48,
+      "height": 48,
+      "frames": 12,
+      "pixel": true,
+      "credit": "drawn-by-script",
+      "label": "Vật trên bản đồ"
+    },
+    {
       "id": "map-tiles",
       "group": "map",
       "file": "map-tiles.png",
       "width": 15,
       "height": 15,
-      "frames": 57,
+      "frames": 52,
       "pixel": true,
       "credit": "drawn-by-script",
       "label": "Ô bản đồ"

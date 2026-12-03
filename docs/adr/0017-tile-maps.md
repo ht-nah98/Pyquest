@@ -9,30 +9,28 @@ chưa học danh sách lồng nhau.
 
 ## Quyết định
 - **`draw_map(rows, x=0, y=0)`**: `rows` là danh sách chuỗi, mỗi chữ là một ô 30 × 30 (sân 600 → 20 × 20 ô). Chữ
-  (không phân biệt hoa thường): `C` hoặc `.` cỏ, `D` đường đất, `N` nước, `G` sàn gỗ, `T` cây thông, `X` cây tròn,
-  `H` hoa, `B` bụi, `R` hàng rào, `S` đá, dấu cách là ô trống. Chữ lạ là lỗi tiếng Việt kèm danh sách chữ.
+  (không phân biệt hoa thường): nền `C` hoặc `.` cỏ, `D` đường đất, `N` nước, `G` sàn gỗ, `R` hàng rào; vật đặt trên
+  nền `T` thông, `X` sồi, `H` hoa, `B` bụi, `S` đá, `L` sen (nền là nước), `P` lau sậy, `U` gốc cây, `F` dương xỉ, `K` thùng,
+  `Y` cỏ cao, `O` tảng đá; dấu cách là ô trống. (Bản đầu chỉ có 10 chữ, vật tự vẽ 15 px; HLV chê "lỏ", đổi ngày 03/12.) Chữ lạ là lỗi tiếng Việt kèm danh sách chữ.
   Hàng ngắn thì phần thiếu để trống; phần ra ngoài sân không vẽ.
 - **`map_tile(rows, x, y)`**: chữ (in hoa) của ô chứa điểm `(x, y)` khi bản đồ vẽ ở `(0, 0)`; ngoài bản đồ là `" "`.
 - **Tự nối trong Python, tất định:** đường, nước và rào chọn hình theo 4 ô bên cạnh cùng loại (mask
-  N 1 | E 2 | S 4 | W 8). Nước chạy ra ngoài bản đồ thì không có bờ ở phía đó. Cỏ có 3 kiểu, chọn bằng
+  N 1 | E 2 | S 4 | W 8). Nước chạy ra ngoài bản đồ thì không có bờ ở phía đó. Sen (`L`) tính là nước khi nối bờ. Cỏ có 3 kiểu, chọn bằng
   `(cột * 7 + hàng * 13) % 3`.
 - **Một sự kiện cho cả bản đồ:** `{ t: 'map', x, y, cols, rows, cells }`; ô `(c, r)` là `cells[2 * (r * cols + c)]` (hình
   nền) và số kế tiếp (hình vật đặt lên trên), `-1` là không có. Một sự kiện tính một lần vào giới hạn 5000.
-- **Một tấm hình `map-tiles`** (15 × 15 mỗi ô, vẽ ×2), vẽ bằng `tools/assets/pixel_art.py`. Thứ tự các ô:
+- **Hai tấm hình**, vẽ bằng `tools/assets/pixel_art.py`:
+  - `map-tiles` (15 × 15 mỗi ô, vẽ ×2): cỏ 0–2 (3 kiểu), đường 3 + mask, nước 19 + mask, sàn gỗ 35, rào 36 + mask (52 ô).
+  - `map-objects` (48 × 48 mỗi hình, đã phóng sẵn, đứng trên đáy ô, giữa ô): theo thứ tự `T X H B S L P U F K Y O` là
+    0–11. Cây (×3) cao một ô rưỡi, **tán chồng lên ô phía trên** như bản đồ RPG; vật nhỏ ×2. Trừ thông (tự vẽ), mọi vật
+    là hình **có sẵn trong kho** (`deco-oak`, `deco-flowers`, `deco-bush`, `deco-rock`, `deco-lotus`, `deco-reed`,
+    `deco-stump`, `deco-fern`, `deco-barrel`, `deco-grass`, `deco-boulder`).
 
-  | Ô | Số |
-  |---|---|
-  | cỏ (3 kiểu) | 0–2 |
-  | đường | 3 + mask (3–18) |
-  | nước | 19 + mask (19–34) |
-  | sàn gỗ | 35 |
-  | rào | 36 + mask (36–51) |
-  | thông, cây tròn, hoa, bụi, đá (trên nền cỏ) | 52, 53, 54, 55, 56 |
-
-  `pyquest.py.ts` và `pixel_art.py` cùng dùng bảng này; đổi một bên thì đổi cả hai.
+  `pyquest.py.ts` và `pixel_art.py` (`OBJECTS`) cùng dùng bảng này; đổi một bên thì đổi cả hai.
 
 ## Hệ quả
-- Trang vẽ cả bản đồ vào một canvas phụ và dùng lại khi sự kiện không đổi, nên `draw_map` trong `draw()` không giật.
+- Trang vẽ cả bản đồ vào một canvas phụ (theo đơn vị sân, chừa lề 9 px hai bên và 18 px phía trên cho tán cây) và dùng
+  lại khi sự kiện không đổi, nên `draw_map` trong `draw()` không giật. Nền vẽ hết trước, rồi vật theo từng hàng.
 - Bảng lệnh (CallPanel) viết lại sự kiện là `draw_map([…], x, y)`: sự kiện giữ số hình, không giữ chữ.
 - Khối mới `pq_draw_map`, `pq_map_tile`; mục mới trong 📘 Thư viện.
 - Nhân vật đi được (`hero-boy`, `hero-girl`, `pet-cat`, `pet-dog`) có 8 hình: 0–1 xuống, 2–3 trái, 4–5 phải, 6–7 lên. Khối

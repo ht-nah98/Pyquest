@@ -346,7 +346,7 @@ describe('coordinate drawing (draw_circle, draw_line, draw_triangle, draw_polygo
       const [ground, obj] = cell(m, 1, 1);
       expect(ground).toBeGreaterThanOrEqual(0);
       expect(ground).toBeLessThanOrEqual(2);
-      expect(obj).toBe(52);
+      expect(obj).toBe(0); // T: frame 0 of map-objects
       expect(cell(m, 1, 0)[1]).toBe(-1);
     });
 
@@ -359,6 +359,16 @@ describe('coordinate drawing (draw_circle, draw_line, draw_triangle, draw_polygo
       expect(cell(corner, 0, 0)[0]).toBe(19 + (1 | 8));
       const road = await mapOf('draw_map(["DDD"])');
       expect(road.cells.filter((_, i) => i % 2 === 0)).toEqual([3 + 2, 3 + (2 | 8), 3 + 8]);
+    });
+
+    test('a lotus floats on water: water under it, the shore joins round it, map_tile says "L"', async () => {
+      const m = await mapOf('draw_map(["CCCCC", "CNLNC", "CCCCC"])');
+      expect(cell(m, 2, 1)).toEqual([19 + (2 | 8), 5]);
+      expect(cell(m, 1, 1)[0]).toBe(19 + 2);
+      const objects = await mapOf('draw_map(["XHBSPUFKYO"])');
+      expect(objects.cells.filter((_, i) => i % 2 === 1)).toEqual([1, 2, 3, 4, 6, 7, 8, 9, 10, 11]);
+      const r = await onMap('print(map_tile(["NL"], 40, 5))');
+      expect(JSON.stringify(r.events)).toContain('"L"');
     });
 
     test('the grass variant is deterministic', async () => {
@@ -385,7 +395,7 @@ describe('coordinate drawing (draw_circle, draw_line, draw_triangle, draw_polygo
 
     test('an unknown letter and a map that is not a list are Vietnamese errors', async () => {
       expect((await onMap('draw_map(["CQ"])')).error?.messageVi).toBe(
-        'Dòng 2: Bản đồ không có ô "Q". Các ô có: C D N G T X H B R S.',
+        'Dòng 2: Bản đồ không có ô "Q". Các ô có: C D N G T X H B R S L P U F K Y O.',
       );
       expect((await onMap('draw_map("CC")')).error?.messageVi).toBe(
         'Dòng 2: Bản đồ phải là một danh sách các dòng chữ.',

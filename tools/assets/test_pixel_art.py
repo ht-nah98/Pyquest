@@ -30,12 +30,30 @@ class PixelArtTest(unittest.TestCase):
     def test_map_tiles_sheet(self):
         sheet = Image.open(self.out / "map-tiles.png")
         self.assertEqual(sheet.mode, "RGBA")
-        self.assertEqual(sheet.size, (57 * 15, 15))
-        # Ground tiles cover their whole cell; objects stand on a see-through background.
-        for i in list(range(0, 52)):
+        self.assertEqual(sheet.size, (52 * 15, 15))
+        # Ground tiles cover their whole cell.
+        for i in range(52):
             self.assertNotIn(0, alphas(frame(sheet, i, 15)), f"frame {i} has a hole")
-        for i in range(52, 57):
-            self.assertIn(0, alphas(frame(sheet, i, 15)), f"frame {i} has no transparent pixel")
+
+    def test_map_objects_sheet(self):
+        sheet = Image.open(self.out / "map-objects.png")
+        self.assertEqual(sheet.size, (len(pixel_art.OBJECTS) * 48, 48))
+        for i, (letter, source, k) in enumerate(pixel_art.OBJECTS):
+            f = frame(sheet, i, 48)
+            self.assertIn(0, alphas(f), letter)
+            # Standing on the bottom of the cell, centred.
+            bottom = [f.getpixel((x, y))[3] for y in range(44, 48) for x in range(48)]
+            self.assertTrue(any(bottom), f"{letter} does not stand on the cell's bottom")
+            if source != "pine":
+                with Image.open(pixel_art.LIB / f"{source}.png") as src:
+                    want = src.convert("RGBA").resize((16 * k, 16 * k), Image.Resampling.NEAREST)
+                left, top = (48 - 16 * k) // 2, 48 - 16 * k
+                self.assertEqual(f.crop((left, top, left + 16 * k, 48)).tobytes(), want.tobytes(), letter)
+
+    def test_grass_has_texture(self):
+        sheet = Image.open(self.out / "map-tiles.png")
+        colours = {frame(sheet, 0, 15).getpixel((x, y)) for x in range(15) for y in range(15)}
+        self.assertGreaterEqual(len(colours), 4)
 
     def test_auto_tiles_differ_by_mask(self):
         sheet = Image.open(self.out / "map-tiles.png")
@@ -64,7 +82,7 @@ class PixelArtTest(unittest.TestCase):
 
     def test_entries(self):
         ids = {e["id"] for e in self.entries}
-        self.assertTrue({"map-tiles", "hero-boy", "hero-girl", "pet-cat", "pet-dog", "farm-house"} <= ids)
+        self.assertTrue({"map-tiles", "map-objects", "hero-boy", "hero-girl", "pet-cat", "pet-dog", "farm-house"} <= ids)
         for e in self.entries:
             self.assertEqual(e["credit"], "drawn-by-script")
             self.assertTrue(e["pixel"])

@@ -59,31 +59,57 @@ function paint(ctx: CanvasRenderingContext2D, color: string, border: string | un
   ctx.stroke();
 }
 
-/** One cell of draw_map on the stage, and in the tile sheet (ADR 0017). */
+/** One cell of draw_map on the stage, a ground tile in its sheet, an object frame (ADR 0017). */
 const MAP_CELL = 30;
 const TILE = 15;
+const OBJ = 48;
+/** An object stands on the bottom of its cell, centred: it spills this much left and right, and above. */
+const SIDE = (OBJ - MAP_CELL) / 2;
+const TOP = OBJ - MAP_CELL;
 const MAP_SHEET = 'map-tiles';
-/** The last map's tiles, drawn once: a game calls draw_map in every frame, usually with the same map. */
+const OBJECT_SHEET = 'map-objects';
+/** The last map, drawn once: a game calls draw_map in every frame, usually with the same map. */
 let mapCache: { key: string; layer: HTMLCanvasElement } | null = null;
 
-function mapLayer(e: Extract<DrawEvent, { t: 'map' }>, img: HTMLImageElement, frames: number) {
+/** A loaded library sheet and its frame count, or null while it is not there. */
+function sheet(id: string): { img: HTMLImageElement; frames: number } | null {
+  const asset = catalog.asset(id);
+  const img = images.get(id);
+  return asset === undefined || img === undefined || !img.complete
+    ? null
+    : { img, frames: asset.frames };
+}
+
+/** The map in stage units, with a margin (SIDE, TOP) for trees spilling out of the top row and the sides. */
+function mapLayer(e: Extract<DrawEvent, { t: 'map' }>) {
   const key = JSON.stringify([e.cols, e.rows, e.cells]);
   if (mapCache?.key === key) return mapCache.layer;
   const layer = document.createElement('canvas');
-  layer.width = e.cols * TILE;
-  layer.height = e.rows * TILE;
+  layer.width = e.cols * MAP_CELL + 2 * SIDE;
+  layer.height = e.rows * MAP_CELL + TOP;
   const lctx = layer.getContext('2d');
+  const tiles = sheet(MAP_SHEET);
+  const objects = sheet(OBJECT_SHEET);
   if (lctx !== null) {
     lctx.imageSmoothingEnabled = false;
-    const sw = img.naturalWidth / frames;
-    const sh = img.naturalHeight;
-    e.cells.forEach((frame, i) => {
-      if (frame < 0 || frame >= frames) return;
-      const cell = Math.floor(i / 2);
-      const x = (cell % e.cols) * TILE;
-      const y = Math.floor(cell / e.cols) * TILE;
-      lctx.drawImage(img, frame * sw, 0, sw, sh, x, y, TILE, TILE);
-    });
+    // All the ground first, then the objects row by row, so a tree covers the cell above it.
+    for (const [part, s, size] of [
+      [0, tiles, TILE],
+      [1, objects, OBJ],
+    ] as const) {
+      if (s === null) continue;
+      const sw = s.img.naturalWidth / s.frames;
+      const sh = s.img.naturalHeight;
+      for (let cell = 0; cell < e.cols * e.rows; cell++) {
+        const frame = e.cells[2 * cell + part] ?? -1;
+        if (frame < 0 || frame >= s.frames) continue;
+        const x = (cell % e.cols) * MAP_CELL;
+        const y = Math.floor(cell / e.cols) * MAP_CELL;
+        if (size === TILE)
+          lctx.drawImage(s.img, frame * sw, 0, sw, sh, x + SIDE, y + TOP, MAP_CELL, MAP_CELL);
+        else lctx.drawImage(s.img, frame * sw, 0, sw, sh, x, y, OBJ, OBJ);
+      }
+    }
   }
   mapCache = { key, layer };
   return layer;
@@ -185,14 +211,17 @@ export function drawEvent(ctx: CanvasRenderingContext2D, e: DrawEvent, size: Sta
       return;
     }
     case 'map': {
-      const asset = catalog.asset(MAP_SHEET);
-      const img = images.get(MAP_SHEET);
-      if (asset === undefined || img === undefined || !img.complete || e.cols * e.rows === 0)
-        return;
-      const layer = mapLayer(e, img, asset.frames);
+      if (sheet(MAP_SHEET) === null || e.cols * e.rows === 0) return;
+      const layer = mapLayer(e);
       ctx.save();
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(layer, e.x, e.y, e.cols * MAP_CELL, e.rows * MAP_CELL);
+      ctx.drawImage(
+        layer,
+        e.x - SIDE,
+        e.y - TOP,
+        e.cols * MAP_CELL + 2 * SIDE,
+        e.rows * MAP_CELL + TOP,
+      );
       ctx.restore();
       return;
     }

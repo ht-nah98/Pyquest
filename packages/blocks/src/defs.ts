@@ -280,7 +280,7 @@ const JSON_DEFS = [
     nextStatement: null,
     colour: DRAW,
     tooltip:
-      'draw_map(ban_do): mỗi dòng chữ là một hàng ô 30 × 30. C cỏ, D đường, N nước, G gỗ, T thông, X cây, H hoa, B bụi, R rào, S đá.',
+      'draw_map(ban_do): mỗi dòng chữ là một hàng ô 30 × 30. C cỏ, D đường, N nước, G gỗ, R rào, T thông, X sồi, H hoa, B bụi, S đá, L sen, P lau, U gốc cây, F dương xỉ, K thùng, Y cỏ cao, O tảng đá.',
   },
   {
     type: 'pq_map_tile',

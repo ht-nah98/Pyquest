@@ -182,3 +182,14 @@ tên khối và màu khối; tên nhãn tiếng Việt của quái. Ghi vào com
 **Rủi ro cần HLV biết:** mẫu có `update()` cần `global x, y`, thứ bé lớp 4 chưa học. Đợt đầu `global` nằm sẵn trong mẫu, bé
 chỉ sửa chữ của bản đồ và số trong `update()`. Nếu dạy thử thấy bé vấp, cách gỡ là cho `pyquest` một nhân vật có sẵn
 (`hero = Hero(...)`), nhưng đó là thêm cơ chế, nên chưa làm.
+
+## 8. Làm lại hình bản đồ (HLV chọn 03/12, sau khi xem bản đầu)
+
+HLV: bản đồ "trông lỏ lỏ", sao không dùng hình pixel có sẵn kết hợp với hình tự vẽ. Bản thử so sánh cho thấy cây, hoa, đá tự vẽ
+quá nhỏ và phẳng; hình trong kho chi tiết hơn. HLV chọn:
+
+- **Vật trên ô lấy từ kho**, vẽ to (cây ×3, vật nhỏ ×2), gốc đặt ở đáy ô, tán **chồng lên ô phía trên** như bản đồ RPG. Một tấm
+  `map-objects.png`, mỗi hình 48 × 48 đã phóng sẵn (ADR 0017 sửa lại).
+- **Chữ mới:** `L` sen (trên nước, tính là nước khi nối bờ), `P` lau sậy, `U` gốc cây, `F` dương xỉ, `K` thùng gỗ, `Y` cỏ cao,
+  `O` tảng đá to. Chữ cũ giữ nghĩa: `X` là cây sồi của kho, `H`, `B`, `S` là hoa, bụi, đá của kho, `T` là thông vẽ lại cho đẹp.
+- **Cỏ, đường, nước vẽ lại** đậm và nhiều vân hơn, hợp màu với hình kho; vẫn tự nối bờ như cũ.

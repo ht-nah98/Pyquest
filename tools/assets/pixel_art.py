@@ -18,8 +18,17 @@ PREVIEW = ROOT / "assets/previews/map-pixel-preview.png"
 
 T = 15  # one map cell, drawn x2 on the 30 px grid
 # Frame order of map-tiles.png. pyquest's draw_map uses the same numbers (ADR 0017): keep them in step.
-GRASS, ROAD, WATER, WOOD, FENCE, PINE, ROUND_TREE, FLOWER, BUSH, STONE = 0, 3, 19, 35, 36, 52, 53, 54, 55, 56
-FRAMES = 57
+GRASS, ROAD, WATER, WOOD, FENCE = 0, 3, 19, 35, 36
+FRAMES = 52
+# map-objects.png: what stands on a cell, by letter, in frame order (ADR 0017). The source is a library picture
+# (16 x 16) or "pine" (drawn here); k is how many times bigger it is drawn. Each frame is 48 x 48, the picture
+# standing on its bottom edge, centred: a tree (x3) is a cell and a half tall and covers the cell above it.
+OBJECTS = [
+    ("T", "pine", 3), ("X", "deco-oak", 3), ("H", "deco-flowers", 2), ("B", "deco-bush", 2),
+    ("S", "deco-rock", 2), ("L", "deco-lotus", 2), ("P", "deco-reed", 2), ("U", "deco-stump", 2),
+    ("F", "deco-fern", 2), ("K", "deco-barrel", 2), ("Y", "deco-grass", 2), ("O", "deco-boulder", 2),
+]
+OBJ = 48
 N, E, S, W = 1, 2, 4, 8  # neighbour of the same kind on that side
 
 RGBA = tuple[int, int, int, int]
@@ -44,11 +53,13 @@ PAL: dict[str, RGBA] = {
     "c": c(252, 236, 208),
 }
 
-GRASS_C, GRASS_DARK, GRASS_LIGHT = c(104, 180, 58), c(80, 150, 46), c(138, 206, 80)
-DIRT, DIRT_DARK, DIRT_LIGHT = c(204, 160, 104), c(160, 116, 70), c(226, 190, 138)
-WATER_C, WATER_DEEP, WATER_LIGHT = c(70, 148, 224), c(54, 120, 200), c(156, 206, 246)
-SHORE, SHORE_DARK, WATER_EDGE = c(196, 178, 140), c(150, 134, 108), c(44, 98, 172)
-WOOD_C, WOOD_DARK, WOOD_LIGHT = c(180, 118, 64), c(118, 72, 38), c(206, 146, 86)
+# Greens and browns taken from the library pictures (deco-grass, deco-oak, deco-fern), so tiles and objects match.
+GRASS_C, GRASS_DARK, GRASS_LIGHT = c(98, 156, 64), c(74, 126, 50), c(124, 184, 72)
+GRASS_DEEP, GRASS_TIP = c(58, 104, 44), c(150, 204, 92)
+DIRT, DIRT_DARK, DIRT_LIGHT = c(184, 138, 88), c(146, 102, 64), c(210, 170, 116)
+WATER_C, WATER_DEEP, WATER_LIGHT = c(62, 128, 204), c(50, 106, 182), c(146, 200, 242)
+SHORE, SHORE_DARK, WATER_EDGE = c(164, 150, 124), c(118, 106, 90), c(36, 80, 146)
+WOOD_C, WOOD_DARK, WOOD_LIGHT = c(160, 98, 58), c(96, 54, 34), c(194, 132, 80)
 
 
 def noise(x: int, y: int, seed: int) -> int:
@@ -76,18 +87,25 @@ def outline(img: Image.Image) -> Image.Image:
 # ---------- map tiles ----------
 
 def grass(variant: int) -> Image.Image:
+    """Grass with darker patches and little tufts (a light tip over a dark root); variant 1 has tiny flowers,
+    variant 2 more patches. Everything stays inside the cell, so any two cells sit side by side."""
     img = Image.new("RGBA", (T, T), GRASS_C)
     for y in range(T):
         for x in range(T):
-            n = noise(x, y, variant + 1)
-            if n % 17 == 0:
+            n = noise(x, y, variant + 11) % 23
+            if n < 2 or (variant == 2 and n < 4):
                 img.putpixel((x, y), GRASS_DARK)
-                if y > 0:
-                    img.putpixel((x, y - 1), GRASS_LIGHT)
-            elif variant == 2 and n % 7 == 1:
-                img.putpixel((x, y), GRASS_DARK)
+                if x + 1 < T and noise(x, y, 5) % 2 == 0:
+                    img.putpixel((x + 1, y), GRASS_DARK)
+            elif n == 5:
+                img.putpixel((x, y), GRASS_LIGHT)
+    for y in range(1, T):
+        for x in range(T):
+            if noise(x, y, variant + 1) % 19 == 0:
+                img.putpixel((x, y), GRASS_DEEP)
+                img.putpixel((x, y - 1), GRASS_TIP)
     if variant == 1:
-        for (x, y), col in (((3, 4), c(255, 255, 255)), ((10, 10), c(255, 220, 80)), ((11, 3), c(255, 255, 255))):
+        for (x, y), col in (((3, 4), c(255, 250, 240)), ((10, 10), c(255, 214, 90)), ((11, 3), c(246, 150, 190))):
             img.putpixel((x, y), col)
     return img
 
@@ -189,70 +207,39 @@ def fence(mask: int) -> Image.Image:
 
 
 def pine() -> Image.Image:
-    img = new(T, T)
-    dark, mid, light = c(30, 104, 64), c(44, 138, 78), c(86, 176, 96)
-    for y in range(1, 12):
-        half = (y - 1) % 4 + 1 + (y - 1) // 4
-        for x in range(7 - half, 8 + half):
-            if 1 <= x <= 13:
-                img.putpixel((x, y), light if x < 7 - half + 2 and y % 4 != 0 else dark if x > 7 + half - 2 else mid)
-    for y in range(12, 14):
-        for x in range(6, 9):
-            img.putpixel((x, y), c(116, 74, 44))
-    return outline(img)
-
-
-def round_tree() -> Image.Image:
-    img = new(T, T)
-    for y in range(T):
-        for x in range(T):
-            dx, dy = x - 7, y - 6
-            if dx * dx + dy * dy <= 27:
-                col = c(52, 140, 58) if dx + dy > 2 else c(84, 172, 70) if dx + dy > -4 else c(130, 204, 96)
+    """A 16 x 16 pine in the library's style: three tiers lit from the left, a dark outline."""
+    img = new(16, 16)
+    dark, mid, light, tip = c(26, 52, 45), c(37, 82, 50), c(70, 120, 52), c(112, 163, 80)
+    tiers = [(1, 5, 3), (4, 9, 5), (7, 13, 7)]  # top row, bottom row, widest half
+    for top, bottom, widest in tiers:
+        for y in range(top, bottom + 1):
+            half = 1 + (y - top) * (widest - 1) // max(1, bottom - top)
+            for x in range(8 - half, 8 + half):
+                if not 1 <= x <= 14:
+                    continue
+                side = x - (8 - half)
+                col = tip if side == 0 else light if side < half // 2 + 1 else mid if x < 8 + half - 2 else dark
+                if y == bottom:
+                    col = dark
                 img.putpixel((x, y), col)
-    for y in range(11, 14):
-        for x in range(6, 9):
-            img.putpixel((x, y), c(116, 74, 44))
-    img.putpixel((5, 4), c(230, 70, 70))
-    img.putpixel((9, 7), c(230, 70, 70))
+    for y in (13, 14):
+        for x in (7, 8):
+            img.putpixel((x, y), c(123, 73, 48) if x == 7 else c(67, 36, 27))
     return outline(img)
 
 
-def flower() -> Image.Image:
-    img = new(T, T)
-    stem = c(60, 140, 60)
-    for (cx, cy), col in (((4, 5), c(246, 120, 170)), ((10, 4), c(255, 214, 70)), ((7, 9), c(250, 250, 250))):
-        for y in range(cy + 1, min(cy + 4, 14)):
-            img.putpixel((cx, y), stem)
-        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
-            img.putpixel((cx + dx, cy + dy), col)
-        img.putpixel((cx, cy), c(255, 240, 120) if col != c(255, 214, 70) else c(220, 120, 40))
-    return outline(img)
-
-
-def bush() -> Image.Image:
-    img = new(T, T)
-    for y in range(T):
-        for x in range(T):
-            dx, dy = (x - 7) / 5.5, (y - 9) / 4.2
-            if dx * dx + dy * dy <= 1:
-                img.putpixel((x, y), c(56, 148, 62) if dy > 0.2 else c(92, 182, 76))
-    for p in ((5, 8), (9, 10), (8, 7)):
-        img.putpixel(p, c(226, 60, 80))
-    return outline(img)
-
-
-def stone() -> Image.Image:
-    img = new(T, T)
-    for y in range(T):
-        for x in range(T):
-            dx, dy = (x - 7) / 5.2, (y - 9) / 3.8
-            if dx * dx + dy * dy <= 1:
-                col = c(118, 118, 132) if dy > 0.3 else c(158, 158, 172)
-                if dx < -0.2 and dy < -0.2:
-                    col = c(196, 196, 208)
-                img.putpixel((x, y), col)
-    return outline(img)
+def map_objects(lib: Path) -> Image.Image:
+    """Every object standing on its cell, in OBJECTS order: one 48 x 48 frame each, already scaled."""
+    sheet = new(OBJ * len(OBJECTS), OBJ)
+    for i, (_, source, k) in enumerate(OBJECTS):
+        if source == "pine":
+            src = pine()
+        else:
+            with Image.open(lib / f"{source}.png") as f:
+                src = f.convert("RGBA")
+        big = src.resize((src.width * k, src.height * k), Image.Resampling.NEAREST)
+        sheet.alpha_composite(big, (i * OBJ + (OBJ - big.width) // 2, OBJ - big.height))
+    return sheet
 
 
 def map_tiles() -> Image.Image:
@@ -261,7 +248,6 @@ def map_tiles() -> Image.Image:
     tiles += [water(m) for m in range(16)]
     tiles += [wood()]
     tiles += [fence(m) for m in range(16)]
-    tiles += [pine(), round_tree(), flower(), bush(), stone()]
     assert len(tiles) == FRAMES
     sheet = new(T * FRAMES, T)
     for i, t in enumerate(tiles):
@@ -570,6 +556,7 @@ def draw_all(out: Path) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
     pictures: list[tuple[str, str, Image.Image, int, int, int, str]] = [
         ("map-tiles", "map", map_tiles(), T, T, FRAMES, "Ô bản đồ"),
+        ("map-objects", "map", map_objects(LIB), OBJ, OBJ, len(OBJECTS), "Vật trên bản đồ"),
         ("hero-boy", "hero", person("h", "H", "b", "B", girl=False), 16, 16, 8, "Bé trai"),
         ("hero-girl", "hero", person("y", "Y", "r", "R", girl=True), 16, 16, 8, "Bé gái"),
         ("pet-cat", "hero", pet(dog=False), 16, 16, 8, "Mèo cam"),
@@ -589,69 +576,65 @@ def draw_all(out: Path) -> list[dict]:
     return entries
 
 
-def _mask(rows: list[str], r: int, col: int, letter: str, edge_counts: bool) -> int:
-    def same(rr: int, cc: int) -> bool:
-        if rr < 0 or rr >= len(rows) or cc < 0 or cc >= len(rows[rr]):
-            return edge_counts
-        return rows[rr][cc] == letter
-    return (N if same(r - 1, col) else 0) | (E if same(r, col + 1) else 0) | (S if same(r + 1, col) else 0) | \
-        (W if same(r, col - 1) else 0)
+WATERS = "NL"  # a lotus floats on water: it joins the shore like water
 
 
-def preview(out: Path) -> Path:
-    """Every picture x4, and a sample map laid with the tiles x4, to look at before using them."""
-    sheet = Image.open(out / "map-tiles.png")
-    sample = [
-        "TTTTCCCCXXCC",
-        "TCCCCHCCCCCT",
-        "CDDDDDDDDCCC",
-        "CDCCRRRRDCNN",
-        "CDCCCCCCDNNN",
-        "CDDDDGGGDNNN",
-        "CCBCCCCCCNNC",
-        "SCCCHCCCCCCX",
-    ]
-    tile = {"C": None, "D": ROAD, "N": WATER, "G": WOOD, "R": FENCE, "T": PINE, "X": ROUND_TREE, "H": FLOWER,
-            "B": BUSH, "S": STONE}
-    mp = new(T * 12, T * 8)
-    for r, row in enumerate(sample):
+def _same(rows: list[str], r: int, col: int, letter: str) -> bool:
+    if r < 0 or r >= len(rows) or col < 0 or col >= len(rows[r]):
+        return letter in WATERS  # water running off the map has no shore there
+    got = rows[r][col]
+    return got in WATERS if letter in WATERS else got == letter
+
+
+def _mask(rows: list[str], r: int, col: int, letter: str) -> int:
+    return ((N if _same(rows, r - 1, col, letter) else 0) | (E if _same(rows, r, col + 1, letter) else 0)
+            | (S if _same(rows, r + 1, col, letter) else 0) | (W if _same(rows, r, col - 1, letter) else 0))
+
+
+def render_map(rows: list[str], out: Path) -> Image.Image:
+    """A 600 x 600 picture of a map, drawn the way the page draws draw_map (preview only)."""
+    tiles, objs = Image.open(out / "map-tiles.png"), Image.open(out / "map-objects.png")
+    letters = [o[0] for o in OBJECTS]
+    img = new(len(rows[0]) * 30, len(rows) * 30)
+    for r, row in enumerate(rows):
         for col, ch in enumerate(row):
-            ground = GRASS + (col * 7 + r * 13) % 3
-            obj = None
-            if ch in "DNR":
-                base = tile[ch]
-                assert base is not None
-                ground = base + _mask(sample, r, col, ch, ch == "N")
-                if ch == "R":
-                    ground, obj = FENCE + _mask(sample, r, col, ch, False), None
-            elif tile[ch] is not None and ch != "G":
-                obj = tile[ch]
+            if ch in "DNLR":
+                ground = {"D": ROAD, "N": WATER, "L": WATER, "R": FENCE}[ch] + _mask(rows, r, col, ch)
             elif ch == "G":
                 ground = WOOD
-            mp.paste(sheet.crop((ground * T, 0, ground * T + T, T)), (col * T, r * T))
-            if obj is not None:
-                o = sheet.crop((obj * T, 0, obj * T + T, T))
-                mp.alpha_composite(o, (col * T, r * T))
-    house_img = Image.open(out / "farm-house.png")
-    mp.alpha_composite(house_img.crop((0, 0, 48, 48)).resize((30, 30), Image.NEAREST), (T * 4, 0))
-    boy = Image.open(out / "hero-boy.png").crop((0, 0, 16, 16))
-    mp.alpha_composite(boy, (T * 6, T * 4))
-    big = mp.resize((mp.width * 4, mp.height * 4), Image.NEAREST)
+            else:
+                ground = GRASS + (col * 7 + r * 13) % 3
+            img.paste(tiles.crop((ground * T, 0, ground * T + T, T)).resize((30, 30), Image.Resampling.NEAREST),
+                      (col * 30, r * 30))
+    for r, row in enumerate(rows):
+        for col, ch in enumerate(row):
+            if ch in letters:
+                i = letters.index(ch)
+                o = objs.crop((i * OBJ, 0, i * OBJ + OBJ, OBJ))
+                # paste (not alpha_composite) takes a corner above the picture: a tree on the top row is cut there
+                layer = new(img.width, img.height)
+                layer.paste(o, (col * 30 + 15 - OBJ // 2, r * 30 + 30 - OBJ), o)
+                img.alpha_composite(layer)
+    return img
 
-    names = ["hero-boy", "hero-girl", "pet-cat", "pet-dog", "farm-house", "farm-well", "farm-barrel",
-             "farm-mailbox", "farm-scarecrow", "farm-crops", "farm-boat"]
+
+def preview(out: Path, maps: list[list[str]]) -> Path:
+    """The maps given, then every picture x4, to look at before using them."""
+    drawn = [render_map(m, out) for m in maps]
+    names = ["map-objects", "hero-boy", "hero-girl", "pet-cat", "pet-dog", "farm-house", "farm-well",
+             "farm-barrel", "farm-mailbox", "farm-scarecrow", "farm-crops", "farm-boat"]
     rows = [Image.open(out / f"{n}.png") for n in names]
-    width = max(big.width, sheet.width * 3, max(r.width * 4 for r in rows))
-    height = big.height + sheet.height * 3 + sum(r.height * 4 + 8 for r in rows) + 40
+    width = max(sum(d.width + 10 for d in drawn), max(r.width * 2 for r in rows))
+    height = max([d.height for d in drawn] + [0]) + sum(r.height * 2 + 8 for r in rows) + 30
     canvas = Image.new("RGBA", (width + 20, height), c(210, 214, 222))
-    y = 10
-    canvas.alpha_composite(sheet.resize((sheet.width * 3, sheet.height * 3), Image.NEAREST), (10, y))
-    y += sheet.height * 3 + 10
-    canvas.alpha_composite(big, (10, y))
-    y += big.height + 10
+    x = 10
+    for d in drawn:
+        canvas.alpha_composite(d, (x, 10))
+        x += d.width + 10
+    y = max([d.height for d in drawn] + [0]) + 20
     for r in rows:
-        canvas.alpha_composite(r.resize((r.width * 4, r.height * 4), Image.NEAREST), (10, y))
-        y += r.height * 4 + 8
+        canvas.alpha_composite(r.resize((r.width * 2, r.height * 2), Image.Resampling.NEAREST), (10, y))
+        y += r.height * 2 + 8
     PREVIEW.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(PREVIEW)
     return PREVIEW
@@ -664,7 +647,12 @@ def main() -> None:
     clean.register(entries)
     print(f"{len(entries)} pictures drawn into {LIB.relative_to(ROOT)}")
     if "--preview" in sys.argv:
-        print(f"preview: {preview(LIB).relative_to(ROOT)}")
+        import json
+        import re
+
+        starters = json.loads((ROOT / "content/maps/maps.json").read_text())["starters"]
+        maps = [re.findall(r'"([A-Z. ]{4,})"', s["code"]) for s in starters]
+        print(f"preview: {preview(LIB, maps).relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
