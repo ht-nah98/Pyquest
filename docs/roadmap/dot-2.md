@@ -21,7 +21,7 @@
   bản đồ dựng bằng khối kéo thả (`fill_map`, `put_tile`, `fill_row`, `fill_column`) hoặc viết bằng chữ (`draw_map`), nhân vật đi bằng phím / ⬅️⬆️⬇️➡️ trên iPad, quay mặt theo hướng đi (khối `frame=`), 3 mẫu, 5 thử thách; hình pixel
   vẽ bằng script (ô bản đồ, 4 nhân vật đi 4 hướng, đồ nông trại); Kho hình của Xưởng vẽ mở thêm 30 hình. Thẻ đang ẩn với bé
   (`"open": false`). **Chờ HLV xem hình (`assets/previews/map-pixel-preview.png`), đọc lại 3 mẫu và thử thách, dạy thử, rồi
-  mở cho bé.**
+  mở cho bé.** 📖 Bài hướng dẫn khối (khóa nháp `ban-do`, bài `b00`, 5 bài tập chấm `sameMap`): **chờ HLV đọc lại và dạy thử.**
 - ✅ 03/12: 🧪 **Dạy thử** `/coach/review` (chỉ HLV): mọi phần đang nháp trong một danh sách (bài của khóa nháp, bài nháp,
   mẫu 🗺️ khi thẻ còn đóng, mẫu 🎨), nút Mở, ✅ Đã duyệt, góp ý lưu trên máy (`localStorage`), 📋 Chép góp ý để dán cho AI.
 - Phần thưởng (sao / huy hiệu) — hỏi HLV trước.

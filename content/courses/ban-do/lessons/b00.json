@@ -1,0 +1,317 @@
+{
+  "id": "b00",
+  "courseId": "ban-do",
+  "order": 0,
+  "title": "Vẽ bản đồ bằng khối",
+  "summary": "Năm khối, năm bài tập: tô cả bản đồ, tô hàng, tô cột, đặt ô, lặp để đào ao.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "b00-grid",
+          "title": "Bản đồ là lưới ô",
+          "text": "Sân chia thành 20 cột và 20 hàng ô vuông. Cột đếm từ trái sang, hàng đếm từ trên xuống, đều bắt đầu từ 0. Cây sồi trong ô đỏ ở cột 4, hàng 2.",
+          "image": "guide-grid.png",
+          "coachNotes": "Cho bé chỉ tay đếm cột từ 0 tới 4, hàng từ 0 tới 2. Nhấn mạnh: ô đầu tiên là số 0, không phải 1."
+        },
+        {
+          "id": "b00-fill",
+          "title": "Khối tô cả bản đồ",
+          "text": "Mở nhóm 🗺️ Bản đồ. Khối 'tô cả bản đồ' đổi mọi ô thành một loại ô. Khối 'vẽ bản đồ' luôn nằm dưới cùng: dựng xong mới vẽ.",
+          "image": "guide-fill.png",
+          "coachNotes": "Chỉ vào ô chọn có hình 🌱: bấm vào là ra danh sách các loại ô."
+        },
+        {
+          "id": "b00-row",
+          "title": "Khối tô hàng",
+          "text": "Tô một hàng ngang: chọn loại ô, số hàng, rồi từ cột nào tới cột nào. Từ cột 0 tới 19 là kín cả hàng.",
+          "image": "guide-row.png"
+        },
+        {
+          "id": "b00-column",
+          "title": "Khối tô cột",
+          "text": "Giống tô hàng nhưng đi dọc: chọn số cột, rồi từ hàng nào tới hàng nào. Hai con đường gặp nhau thì tự nối.",
+          "image": "guide-column.png"
+        },
+        {
+          "id": "b00-put",
+          "title": "Khối đặt",
+          "text": "Đặt một ô ở đúng cột, hàng: cây sồi ở cột 4 hàng 4, bông hoa ở cột 14 hàng 15.",
+          "image": "guide-put.png"
+        },
+        {
+          "id": "b00-pond",
+          "title": "Lặp để đào ao",
+          "text": "Đặt khối tô hàng vào trong khối lặp. Lặp i từ 3 đến trước 7 tô 4 hàng: 3, 4, 5, 6. Kéo biến i vào ô hàng.",
+          "image": "guide-pond.png",
+          "coachNotes": "'Đến trước 7' nghĩa là dừng trước 7, nên hàng cuối là 6. Đây là ý của range ở Vườn Code."
+        }
+      ]
+    },
+    {
+      "kind": "design",
+      "slides": [
+        {
+          "id": "b00-corner",
+          "quiz": {
+            "question": "Khối đặt ở cột 0, hàng 0 nằm ở đâu trên sân?",
+            "choices": ["Góc trên bên trái", "Góc dưới bên phải", "Giữa sân"],
+            "answer": 0,
+            "explain": "Cột 0 là bên trái nhất, hàng 0 là trên cùng."
+          }
+        },
+        {
+          "id": "b00-order",
+          "quiz": {
+            "question": "Khối 'vẽ bản đồ' đặt ở đâu thì thấy đủ đường, ao, cây?",
+            "choices": ["Trên cùng, trước các khối tô", "Dưới cùng, sau các khối tô"],
+            "answer": 1,
+            "explain": "Máy làm từ trên xuống: tô, đặt xong rồi mới vẽ ra."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "b00-run",
+          "title": "Kéo khối cho giống mẫu",
+          "text": "5 bài tập, mỗi bài một khối mới. Bấm 👀 để xem bản đồ mẫu mờ, kéo khối và sửa số cho giống y từng ô."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "b00-own",
+          "title": "Bản đồ của em",
+          "text": "Mở 🗺️ Bản đồ phiêu lưu → ➕ Bản đồ mới. Dùng các khối vừa học để vẽ khu vườn của em, rồi bấm ▶ cho nhân vật đi dạo.",
+          "coachNotes": "Bé nào xong sớm: thử ⭐⭐ Ao cá để thấy map_tile chặn nhân vật ở bờ ao."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b00-e1",
+      "title": "Cả sân là cỏ",
+      "task": "Bản đồ đang trống. Kéo khối 'tô cả bản đồ' đặt trên khối 'vẽ bản đồ', chọn 🌱 cỏ.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_fill_map",
+        "pq_put_tile",
+        "pq_fill_row",
+        "pq_fill_column",
+        "pq_draw_built_map",
+        "pq_number",
+        "pq_for_range",
+        "pq_var_get"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "b00-e1-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "b00-e1-map",
+          "label": "Bản đồ giống y mẫu 👀",
+          "kind": "sameMap"
+        }
+      ],
+      "walkthrough": [
+        "Mở nhóm 🗺️ Bản đồ ở cột Khối.",
+        "Kéo khối 'tô cả bản đồ' ra, gắn ngay trên khối 'vẽ bản đồ'.",
+        "Ô chọn để 🌱 cỏ (C), rồi bấm ▶."
+      ],
+      "hints": ["fill_map(\"C\")"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\ndraw_map()\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\ndraw_map()\n"
+      }
+    },
+    {
+      "id": "b00-e2",
+      "title": "Con đường ngang",
+      "task": "Kẻ một con đường 🟫 ngang qua hàng 5, từ cột 0 tới cột 19.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_fill_map",
+        "pq_put_tile",
+        "pq_fill_row",
+        "pq_fill_column",
+        "pq_draw_built_map",
+        "pq_number",
+        "pq_for_range",
+        "pq_var_get"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "b00-e2-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "b00-e2-map",
+          "label": "Bản đồ giống y mẫu 👀",
+          "kind": "sameMap"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối 'tô hàng', gắn giữa 'tô cả bản đồ' và 'vẽ bản đồ'.",
+        "Chọn 🟫 đường (D).",
+        "Hàng 5, từ cột 0 tới 19. Bấm ▶."
+      ],
+      "hints": ["fill_row(\"D\", 5, 0, 19)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\ndraw_map()\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\nfill_row(\"D\", 5, 0, 19)\ndraw_map()\n"
+      }
+    },
+    {
+      "id": "b00-e3",
+      "title": "Con đường dọc",
+      "task": "Thêm một con đường 🟫 dọc ở cột 14, từ hàng 0 tới hàng 19, cắt qua con đường ngang.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_fill_map",
+        "pq_put_tile",
+        "pq_fill_row",
+        "pq_fill_column",
+        "pq_draw_built_map",
+        "pq_number",
+        "pq_for_range",
+        "pq_var_get"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "b00-e3-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "b00-e3-map",
+          "label": "Bản đồ giống y mẫu 👀",
+          "kind": "sameMap"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối 'tô cột', gắn trên khối 'vẽ bản đồ'.",
+        "Chọn 🟫 đường, cột 14, từ hàng 0 tới 19.",
+        "Bấm ▶: chỗ hai đường gặp nhau tự nối."
+      ],
+      "hints": ["fill_column(\"D\", 14, 0, 19)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\nfill_row(\"D\", 5, 0, 19)\ndraw_map()\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\nfill_row(\"D\", 5, 0, 19)\nfill_column(\"D\", 14, 0, 19)\ndraw_map()\n"
+      }
+    },
+    {
+      "id": "b00-e4",
+      "title": "Trồng cây và hoa",
+      "task": "Đặt một cây sồi 🌳 ở cột 2 hàng 3, và một bông hoa 🌸 ở cột 10 hàng 10.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_fill_map",
+        "pq_put_tile",
+        "pq_fill_row",
+        "pq_fill_column",
+        "pq_draw_built_map",
+        "pq_number",
+        "pq_for_range",
+        "pq_var_get"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "b00-e4-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "b00-e4-map",
+          "label": "Bản đồ giống y mẫu 👀",
+          "kind": "sameMap"
+        }
+      ],
+      "walkthrough": [
+        "Kéo hai khối 'đặt' vào trên khối 'vẽ bản đồ'.",
+        "Khối thứ nhất: 🌳 sồi, cột 2, hàng 3.",
+        "Khối thứ hai: 🌸 hoa, cột 10, hàng 10. Bấm ▶."
+      ],
+      "hints": ["put_tile(\"X\", 2, 3)"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\ndraw_map()\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\nput_tile(\"X\", 2, 3)\nput_tile(\"H\", 10, 10)\ndraw_map()\n"
+      }
+    },
+    {
+      "id": "b00-e5",
+      "title": "Đào ao bằng vòng lặp",
+      "task": "Đào một cái ao 💧 từ hàng 12 tới hàng 15, mỗi hàng từ cột 3 tới cột 8. Dùng khối lặp.",
+      "input": "blocks",
+      "toolbox": [
+        "pq_import",
+        "pq_fill_map",
+        "pq_put_tile",
+        "pq_fill_row",
+        "pq_fill_column",
+        "pq_draw_built_map",
+        "pq_number",
+        "pq_for_range",
+        "pq_var_get"
+      ],
+      "mode": "script",
+      "goals": [
+        {
+          "id": "b00-e5-run",
+          "label": "Chạy không lỗi",
+          "kind": "noError"
+        },
+        {
+          "id": "b00-e5-map",
+          "label": "Bản đồ giống y mẫu 👀",
+          "kind": "sameMap"
+        }
+      ],
+      "walkthrough": [
+        "Kéo khối 'lặp i từ … đến trước …' (nhóm Lặp), gắn trên 'vẽ bản đồ'.",
+        "Sửa thành từ 12 đến trước 16.",
+        "Đặt khối 'tô hàng' vào trong khối lặp, chọn 💧 nước.",
+        "Kéo biến i vào ô hàng, cột từ 3 tới 8. Bấm ▶."
+      ],
+      "hints": ["for i in range(12, 16):"],
+      "main": "main.py",
+      "starter": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\ndraw_map()\n"
+      },
+      "solution": {
+        "main.py": "from pyquest import *\n\nfill_map(\"C\")\nfor i in range(12, 16):\n    fill_row(\"N\", i, 3, 8)\ndraw_map()\n"
+      }
+    }
+  ],
+  "unlocksRoadmap": ["ban-do"],
+  "docsUnlocked": []
+}

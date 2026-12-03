@@ -206,3 +206,14 @@ khối danh sách dài, không kéo thả được gì. HLV chọn **khối lệ
 - Khối nhóm **🗺️ Bản đồ**: "tô cả bản đồ [ô]", "đặt [ô] ở cột … hàng …", "tô hàng [ô] hàng … từ cột … tới …", "tô cột [ô]
   cột … từ hàng … tới …", "vẽ bản đồ", "ô bản đồ tại x … y …". Ô chọn trong danh sách có hình (🌱 cỏ (C), 💧 nước (N)…).
 - 3 bản đồ mẫu dựng lại bằng các khối này; ao làm bằng vòng lặp tô hàng.
+
+## 10. Màn hướng dẫn dùng khối (HLV chọn 03/12)
+
+HLV: "cần một vài màn hướng dẫn các bé để dùng các khối này, các khối cách đặt". HLV chọn **nút 📖 trong thẻ 🗺️**:
+
+- Khóa nhỏ `ban-do` ("Tập vẽ bản đồ", `draft` như thẻ 🗺️), bài `b00`. Bước Hiểu: 6 slide, mỗi slide một khối, ảnh là
+  **chồng khối thật → bản đồ nó vẽ ra** (`guide-*.png`, chụp bằng `e2e/guide-shots.spec.ts`, ghép bằng
+  `tools/guide/compose.py`; không vào manifest nên chỉ tải khi mở slide), cộng một lưới đánh số cột, hàng. Bước Thiết kế:
+  2 câu đố (ô 0, 0 ở đâu; khối vẽ bản đồ đặt ở đâu). 5 bài tập, mỗi bài một khối, số khác ví dụ trên slide.
+- Chấm mới `sameMap`: bản đồ giống lời giải từng ô (thiếu hay lệch một cây là chưa đạt), có 👀 bản đồ mẫu mờ.
+- `maps.json` có `"guide": "b00"`; trang `/maps` có nút **📖 Học cách vẽ bản đồ**.

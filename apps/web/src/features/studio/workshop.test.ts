@@ -38,6 +38,9 @@ describe('workshops: the 🎨 studio and the 🗺️ maps share one list and one
     expect(w.traces).toEqual([]);
     expect(w.starters).toEqual([tpl]);
     expect(w.freeStarter).toBeNull();
+    expect(w.guide).toBeUndefined();
+    expect(mapsWorkshop({ ...maps, guide: 'b00' }).guide).toBe('/l/b00');
+    expect(studioWorkshop(studio).guide).toBeUndefined();
   });
 
   test('code with a def update() at the left edge runs as a game', () => {

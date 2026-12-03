@@ -43,6 +43,7 @@ Mỗi bài theo `docs/pedagogy/lesson-rhythm.md`: Hiểu → Thiết kế → Ch
 | `varCompare` | biến cấp module so với `value` bằng `op` (`>=`, `<=` với số; `!=` với giá trị bất kỳ); `when: "end"` (mặc định) cuối lượt, `"ever"` sau một khung nào đó. Biến không có thì không đạt; không thấy được ngăn của dict (`hero["hp"]`) |
 | `drew` | có vẽ ảnh thuộc nhóm `sprite` (`bird` khớp `bird-rong`; tùy chọn `at`, `tolerance`; `customImage`: ảnh khác ảnh đầu của nhóm) |
 | `matches` | hình cuối giống hình lời giải ≥ 90% (ADR 0014: lệch ≤ 8 px vẫn trúng, mỗi màu tính riêng, màu trời 15%); có nút 👀 hình mẫu và dòng "Giống mẫu N%" |
+| `sameMap` | bản đồ vẽ cuối (`draw_map`) giống bản đồ của lời giải **từng ô** (ADR 0017); có 👀. Dùng cho bài vẽ bản đồ: `matches` không đủ nhạy, thiếu một cây chỉ lệch 0,2% hình |
 | `drewRects` | một khung có ít nhất `min` ô `draw_rect` (không tính ô phủ cả sân); tùy chọn `at` |
 | `called` | hàm bé tự viết `name` chạy ít nhất `min` lần; `distinct`: với số khác nhau |
 | `sameShape` | mọi lời gọi `name` vẽ ra cùng một hình, chỉ dời chỗ |

@@ -624,6 +624,11 @@ def draw():
       expect(errors).toContain('starter "vuon" fails');
     });
 
+    test('the 📖 guide must be a lesson that exists', async () => {
+      expect(await check(maps(GAME, { guide: 'l00' }))).toEqual([]);
+      expect((await check(maps(GAME, { guide: 'z99' }))).join('\n')).toContain('guide lesson "z99" does not exist');
+    });
+
     test('an unknown picture in the map shelves is reported', async () => {
       const errors = (
         await check(maps(GAME, { pictureGroups: [{ id: 'a', title: 'A', pictures: ['nope'] }] }))

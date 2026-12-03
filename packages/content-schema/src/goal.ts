@@ -90,6 +90,8 @@ export const GoalSchema = z.discriminatedUnion('kind', [
   }),
   /** The last picture looks like the solution's: likeness ≥ MATCH_PASS (90), a few pixels off forgiven. */
   z.object({ ...base, kind: z.literal('matches') }),
+  /** The last draw_map is the solution's, cell for cell (ADR 0017): a tree in the wrong cell does not pass. */
+  z.object({ ...base, kind: z.literal('sameMap') }),
   // Drawing from the smallest pieces (spec 2026-11-04-from-smallest-pieces).
   /** At least min boxes in one picture; a box covering the whole stage (a background) does not count. */
   z.object({

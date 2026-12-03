@@ -31,6 +31,8 @@ export type Workshop = {
   starters: readonly StudioTemplate[];
   /** Children see it; false only for maps the coach has not opened yet. */
   open: boolean;
+  /** 📖 where the lesson that teaches this workshop's blocks is, if there is one. */
+  guide?: string;
 };
 
 export function studioWorkshop(studio: Studio): Workshop {
@@ -64,6 +66,7 @@ export function mapsWorkshop(maps: Maps): Workshop {
     traces: [],
     starters: maps.starters,
     open: maps.open,
+    ...(maps.guide === undefined ? {} : { guide: `/l/${maps.guide}` }),
   };
 }
 

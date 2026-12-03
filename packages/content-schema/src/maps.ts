@@ -22,6 +22,8 @@ export const MapsSchema = z
     challenges: z.array(StudioChallengeSchema),
     starters: z.array(StudioTemplateSchema).min(1),
     pictureGroups: z.array(StudioPictureGroupSchema).default([]),
+    /** 📖 the lesson that teaches the map blocks (spec 2026-12-03 §10), opened from the maps list. */
+    guide: z.string().min(1).optional(),
   })
   .superRefine((m, ctx) => {
     const lists = {

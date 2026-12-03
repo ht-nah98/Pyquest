@@ -903,3 +903,28 @@ describe('pictures of the roguelite: groups by the first part of the id (ADR 001
     expect(one({ ...group, kind: 'drewCount', sprite: 'mob', min: 3 }, run)).toBe(false);
   });
 });
+
+describe('sameMap: the map is the solution’s, cell for cell (spec 2026-12-03 §10)', () => {
+  const g: Goal = { id: 'g', label: 'l', kind: 'sameMap' };
+  const map = (cells: number[]): DrawEvent => ({ t: 'map', x: 0, y: 0, cols: 2, rows: 1, cells });
+  const want = result([map([0, -1, 0, 1])]);
+  const ok = (r: RunResult) => checkGoals([g], r, { expected: want })[0]?.ok;
+
+  test('the same map passes; one tree missing or moved does not', () => {
+    expect(ok(result([map([0, -1, 0, 1])]))).toBe(true);
+    expect(ok(result([map([0, -1, 0, -1])]))).toBe(false);
+    expect(ok(result([map([0, 1, 0, -1])]))).toBe(false);
+  });
+
+  test('the last map drawn counts; no map at all, or no solution map, does not pass', () => {
+    expect(ok(result([map([0, -1, 0, -1]), { t: 'frame' }, map([0, -1, 0, 1])]))).toBe(true);
+    expect(ok(result([]))).toBe(false);
+    expect(checkGoals([g], result([map([0, -1, 0, 1])]), { expected: result([]) })[0]?.ok).toBe(
+      false,
+    );
+  });
+
+  test('it needs the solution run, so 👀 shows the faint map', () => {
+    expect(needsExpected([g])).toBe(true);
+  });
+});

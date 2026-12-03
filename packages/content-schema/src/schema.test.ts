@@ -406,4 +406,6 @@ test('maps.json: starters are required with unique ids, and the card is closed f
   expect(() => MapsSchema.parse({ ...maps, starters: [] })).toThrow();
   expect(() => MapsSchema.parse({ ...maps, starters: [starter, starter] })).toThrow(/duplicate/);
   expect(MapsSchema.parse({ ...maps, open: true }).open).toBe(true);
+  expect(MapsSchema.parse({ ...maps, guide: 'b00' }).guide).toBe('b00');
+  expect(parsed.guide).toBeUndefined();
 });

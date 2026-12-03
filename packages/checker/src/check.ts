@@ -51,9 +51,16 @@ export function checkGoals(
   return goals.map((goal) => ({ id: goal.id, ok: meets(goal, result, extra) }));
 }
 
+/** The last map a run drew, as text to compare; undefined when it drew none. */
+function lastMap(events: readonly DrawEvent[]): string | undefined {
+  const maps = events.filter((e) => e.t === 'map');
+  const m = maps[maps.length - 1];
+  return m === undefined ? undefined : JSON.stringify([m.x, m.y, m.cols, m.rows, m.cells]);
+}
+
 /** True when a goal compares with the solution's picture, so the solution must be run too. */
 export function needsExpected(goals: readonly Goal[]): boolean {
-  return goals.some((g) => g.kind === 'matches');
+  return goals.some((g) => g.kind === 'matches' || g.kind === 'sameMap');
 }
 
 /** Goals that need a second run of the program (see shiftSource). */
@@ -206,6 +213,12 @@ function meets(
   switch (goal.kind) {
     case 'matches':
       return expected !== undefined && matchScore(r, expected, extra) >= MATCH_PASS;
+    case 'sameMap': {
+      if (expected === undefined || r.error !== undefined) return false;
+      const mine = lastMap(r.events);
+      const want = lastMap(expected.events);
+      return mine !== undefined && want !== undefined && mine === want;
+    }
     case 'drewRects': {
       const at = goal.at;
       return framesOf(r.events).some((f) => {

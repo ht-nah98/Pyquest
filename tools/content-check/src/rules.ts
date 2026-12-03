@@ -82,8 +82,12 @@ export async function checkContent(input: ContentInput, py: PyRunner): Promise<s
   if (manifest.success) py.setAssets(manifest.data.assets.map((a) => a.id));
   if (input.studio !== undefined)
     await checkStudio(input.studio, py, err, manifest.success ? manifest.data.assets : []);
-  if (input.maps !== undefined)
+  if (input.maps !== undefined) {
     await checkMaps(input.maps, py, err, manifest.success ? manifest.data.assets : []);
+    const guide = MapsSchema.safeParse(input.maps).data?.guide;
+    if (guide !== undefined && !allLessonIds.has(guide))
+      err('maps/maps.json', `guide lesson "${guide}" does not exist`);
+  }
   const assetIds = new Set<string>();
   // 'matches' compares pictures at their real size on the stage, as the page does.
   const sprites: SpriteSizes = Object.fromEntries(

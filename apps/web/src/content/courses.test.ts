@@ -249,8 +249,14 @@ describe('the real courses', () => {
     );
   });
 
-  test('Vườn Code (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600)', () => {
-    expect(catalog.courses().map((c) => c.id)).toEqual(['vuon-code', 'bay-qua-khe', 'ham-ngoc']);
+  test('Vườn Code (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600), then the 🗺️ guide', () => {
+    expect(catalog.courses().map((c) => c.id)).toEqual([
+      'vuon-code',
+      'bay-qua-khe',
+      'ham-ngoc',
+      'ban-do',
+    ]);
+    expect(catalog.course('ban-do')).toMatchObject({ draft: true, after: 'ham-ngoc' });
     expect(catalog.course('vuon-code')).toMatchObject({ draft: true });
     expect(catalog.course('bay-qua-khe')).toMatchObject({ after: 'vuon-code' });
     expect(catalog.course('ham-ngoc')).toMatchObject({ draft: true, after: 'bay-qua-khe' });

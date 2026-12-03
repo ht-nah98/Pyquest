@@ -1,0 +1,19 @@
+{
+  "id": "ban-do",
+  "title": "Tập vẽ bản đồ",
+  "summary": "Học từng khối 🗺️ Bản đồ: tô cả sân, tô hàng, tô cột, đặt ô, lặp để đào ao. Rồi tự vẽ bản đồ cho nhân vật đi.",
+  "draft": true,
+  "after": "ham-ngoc",
+  "lessonIds": ["b00"],
+  "stage": {
+    "width": 600,
+    "height": 600
+  },
+  "roadmap": [
+    {
+      "id": "ban-do",
+      "label": "Vẽ bản đồ",
+      "icon": "🗺️"
+    }
+  ]
+}

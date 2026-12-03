@@ -146,6 +146,13 @@ function WorkList({ workshop }: { workshop: Workshop }) {
               {drawings?.length ?? 0}/{shelf.max} {words.noun}
             </span>
             <div className="flex flex-wrap gap-2">
+              {workshop.guide !== undefined && (
+                <Link to={workshop.guide} data-testid="maps-guide">
+                  <Button tone="sun" className="min-h-14 px-6 text-2xl">
+                    📖 Học cách vẽ bản đồ
+                  </Button>
+                </Link>
+              )}
               {workshop.freeStarter !== null && (
                 <Button
                   tone="go"
