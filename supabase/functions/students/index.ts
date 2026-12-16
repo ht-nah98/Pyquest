@@ -1,10 +1,12 @@
-// The coach's account tools: add a student, set a new PIN, remove a student.
+// The coach's account tools: add a student, set a new password, remove a student.
 // Runs inside Supabase with the service role key, which never leaves Supabase (spec §2).
 import { createClient } from 'npm:@supabase/supabase-js@2.58.0';
 
 const DOMAIN = 'hs.pyquest.invalid';
 const LOGIN = /^[a-z0-9_]{2,20}$/;
-const PIN = /^\d{6}$/;
+// Same rule as apps/web/src/cloud/password.ts and the student_passwords SQL check.
+const PASSWORD = /^[a-z0-9]{6,20}$/;
+const PASSWORD_MSG = 'Mật khẩu: 6–20 chữ thường không dấu hoặc số';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -20,8 +22,8 @@ function reply(status: number, body: unknown): Response {
 }
 
 type Body =
-  | { action: 'create'; login: string; nickname: string; avatar: string; pin: string }
-  | { action: 'setPin'; userId: string; pin: string }
+  | { action: 'create'; login: string; nickname: string; avatar: string; password: string }
+  | { action: 'setPassword'; userId: string; password: string }
   | { action: 'remove'; userId: string };
 
 Deno.serve(async (req) => {
@@ -40,6 +42,14 @@ Deno.serve(async (req) => {
   if (who.user === null) return reply(401, { error: 'login' });
   const { data: me } = await admin.from('profiles').select('role').eq('id', who.user.id).single();
   if (me?.role !== 'coach') return reply(403, { error: 'coach only' });
+
+  // The readable copy the coach sees on the student's page (coach-only table, ADR 0018).
+  const keepPassword = async (userId: string, password: string): Promise<string | null> => {
+    const { error } = await admin
+      .from('student_passwords')
+      .upsert({ user_id: userId, password, updated_at: new Date().toISOString() });
+    return error === null ? null : error.message;
+  };
 
   let body: Body;
   try {
@@ -61,8 +71,8 @@ Deno.serve(async (req) => {
       });
     if (nickname.length < 1 || nickname.length > 24)
       return reply(400, { error: 'nickname', message: 'Biệt danh 1–24 ký tự' });
-    if (!PIN.test(String(body.pin)))
-      return reply(400, { error: 'pin', message: 'PIN gồm đúng 6 chữ số' });
+    if (!PASSWORD.test(String(body.password)))
+      return reply(400, { error: 'password', message: PASSWORD_MSG });
     const { data: taken } = await admin
       .from('profiles')
       .select('id')
@@ -71,7 +81,7 @@ Deno.serve(async (req) => {
     if (taken !== null) return reply(409, { error: 'taken', message: 'Tên đăng nhập này đã có' });
     const { data, error } = await admin.auth.admin.createUser({
       email: `${login}@${DOMAIN}`,
-      password: body.pin,
+      password: body.password,
       email_confirm: true,
     });
     if (error !== null || data.user === null)
@@ -83,10 +93,12 @@ Deno.serve(async (req) => {
       await admin.auth.admin.deleteUser(data.user.id);
       return reply(400, { error: 'profile', message: e2.message });
     }
+    const e3 = await keepPassword(data.user.id, body.password);
+    if (e3 !== null) return reply(400, { error: 'password', message: e3 });
     return reply(200, { id: data.user.id });
   }
 
-  // setPin and remove only touch student accounts, never the coach.
+  // setPassword and remove only touch student accounts, never the coach.
   const { data: target } = await admin
     .from('profiles')
     .select('role')
@@ -94,13 +106,15 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (target?.role !== 'student') return reply(404, { error: 'student' });
 
-  if (body.action === 'setPin') {
-    if (!PIN.test(String(body.pin)))
-      return reply(400, { error: 'pin', message: 'PIN gồm đúng 6 chữ số' });
-    const { error } = await admin.auth.admin.updateUserById(body.userId, { password: body.pin });
-    return error === null
-      ? reply(200, { ok: true })
-      : reply(400, { error: 'auth', message: error.message });
+  if (body.action === 'setPassword') {
+    if (!PASSWORD.test(String(body.password)))
+      return reply(400, { error: 'password', message: PASSWORD_MSG });
+    const { error } = await admin.auth.admin.updateUserById(body.userId, {
+      password: body.password,
+    });
+    if (error !== null) return reply(400, { error: 'auth', message: error.message });
+    const e3 = await keepPassword(body.userId, body.password);
+    return e3 === null ? reply(200, { ok: true }) : reply(400, { error: 'password', message: e3 });
   }
   if (body.action === 'remove') {
     const { error } = await admin.auth.admin.deleteUser(body.userId);
