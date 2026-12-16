@@ -21,8 +21,10 @@ export function headOf(json: unknown): unknown {
     review: l['review'],
   };
   if (l['hidden'] === true) return { ...base, unlocksRoadmap: [], exercises: [] };
-  const exercises = Array.isArray(l['exercises'])
-    ? (l['exercises'] as (Json | null)[]).map((e) => ({ id: e?.['id'], title: e?.['title'] }))
+  // Block exercises, or a Tư Duy Code lesson's problems (ADR 0019): the grids and maps count both the same way.
+  const list = Array.isArray(l['exercises']) ? l['exercises'] : l['problems'];
+  const exercises = Array.isArray(list)
+    ? (list as (Json | null)[]).map((e) => ({ id: e?.['id'], title: e?.['title'] }))
     : [];
   return {
     ...base,

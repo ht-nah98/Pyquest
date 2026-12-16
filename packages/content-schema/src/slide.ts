@@ -1,7 +1,17 @@
 import { z } from 'zod';
 
 export const WidgetSchema = z.object({
-  kind: z.enum(['sampleGame', 'gravity', 'roadmapBuilder', 'grid', 'flipbook', 'assetPicker']),
+  kind: z.enum([
+    'sampleGame',
+    'gravity',
+    'roadmapBuilder',
+    'grid',
+    'flipbook',
+    'assetPicker',
+    // Tư Duy Code (ADR 0019): a sample solution replayed up to a step, before a quiz; the child's own function.
+    'traceQuiz',
+    'tryOwn',
+  ]),
   props: z.record(z.string(), z.unknown()).optional(),
 });
 

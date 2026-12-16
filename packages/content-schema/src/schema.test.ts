@@ -409,3 +409,74 @@ test('maps.json: starters are required with unique ids, and the card is closed f
   expect(MapsSchema.parse({ ...maps, guide: 'b00' }).guide).toBe('b00');
   expect(parsed.guide).toBeUndefined();
 });
+
+describe('Tư Duy Code problems (ADR 0019)', () => {
+  const problem = (): Record<string, unknown> => ({
+    id: 't01-p1',
+    title: 'Tổng từ 1 tới n',
+    statement: 'Viết hàm sum_to(n) trả về 1 + 2 + … + n.',
+    function: 'sum_to',
+    starter: 'def sum_to(n):\n    return 0\n',
+    solution: 'def sum_to(n):\n    s = 0\n    for i in range(1, n + 1):\n        s = s + i\n    return s\n',
+    tests: [
+      { args: [3], expect: 6, shown: true },
+      { args: [1], expect: 1, shown: true },
+      { args: [5], expect: 15 },
+      { args: [10], expect: 55 },
+      { args: [0], expect: 0 },
+    ],
+    level: 1,
+    view: 'boxes',
+    traceTest: 0,
+  });
+  const lesson = (p: Record<string, unknown> = problem()): Record<string, unknown> => ({
+    id: 't01',
+    courseId: 'tu-duy-code',
+    order: 1,
+    title: 'Vòng lặp đếm',
+    steps: [
+      { kind: 'understand', slides: [{ id: 's1', text: 'Đếm.' }] },
+      { kind: 'code', slides: [{ id: 's2', text: 'Giải bài.' }] },
+      { kind: 'playtest', slides: [{ id: 's3', widget: { kind: 'tryOwn' } }] },
+    ],
+    problems: [p],
+    playtestProblem: 't01-p1',
+    unlocksRoadmap: [],
+    docsUnlocked: [],
+  });
+  const ok = (l: Record<string, unknown>) => {
+    try {
+      parseLesson(l);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  test('a lesson with problems and a code step parses', () => {
+    expect(ok(lesson())).toBe(true);
+  });
+
+  test('exactly two shown tests, at least five tests', () => {
+    const p = problem();
+    (p['tests'] as { shown?: boolean }[])[2] = { ...(p['tests'] as object[])[2], shown: true };
+    expect(ok(lesson(p))).toBe(false);
+    const q = problem();
+    q['tests'] = (q['tests'] as unknown[]).slice(0, 4);
+    expect(ok(lesson(q))).toBe(false);
+  });
+
+  test('starter and solution must define the function; traceTest in range; no twin tests', () => {
+    expect(ok(lesson({ ...problem(), starter: 'def total(n):\n    return 0\n' }))).toBe(false);
+    expect(ok(lesson({ ...problem(), traceTest: 5 }))).toBe(false);
+    const p = problem();
+    (p['tests'] as { args: unknown[] }[])[4] = { args: [10], expect: 55 } as never;
+    expect(ok(lesson(p))).toBe(false);
+  });
+
+  test('problems and block exercises do not mix; playtestProblem must exist', () => {
+    const both = { ...lesson(), exercises: (validLesson()['exercises'] as unknown[]) };
+    expect(ok(both)).toBe(false);
+    expect(ok({ ...lesson(), playtestProblem: 'nope' })).toBe(false);
+  });
+});
