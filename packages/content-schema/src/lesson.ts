@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { GoalSchema } from './goal';
+import { ProblemSchema } from './problem';
 import { SlideSchema } from './slide';
 
 export const STEP_KINDS = ['understand', 'design', 'prepare', 'code', 'playtest'] as const;
@@ -107,6 +108,10 @@ const OpenLessonSchema = z
     summary: z.string().min(1).max(120).optional(),
     steps: z.array(StepSchema).min(1),
     exercises: z.array(ExerciseSchema).min(1).optional(),
+    /** Tư Duy Code (ADR 0019): "write a function" exercises graded by tests, instead of block exercises. */
+    problems: z.array(ProblemSchema).min(1).optional(),
+    /** The problem the playtest step's 🧪 widget runs the child's own function of. */
+    playtestProblem: z.string().min(1).optional(),
     unlocksRoadmap: z.array(z.string()),
     docsUnlocked: z.array(z.string()),
   })
@@ -129,15 +134,34 @@ const OpenLessonSchema = z
         path: ['steps'],
       });
     }
-    if (kinds.includes('code') !== (lesson.exercises !== undefined)) {
+    const hasExercises = lesson.exercises !== undefined;
+    const hasProblems = lesson.problems !== undefined;
+    if (hasExercises && hasProblems) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a lesson has block exercises or problems, not both',
+        path: ['problems'],
+      });
+    }
+    if (kinds.includes('code') !== (hasExercises || hasProblems)) {
       ctx.addIssue({
         code: 'custom',
         message: 'a "code" step and its exercises go together',
         path: ['exercises'],
       });
     }
+    if (
+      lesson.playtestProblem !== undefined &&
+      !(lesson.problems ?? []).some((p) => p.id === lesson.playtestProblem)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `playtestProblem "${lesson.playtestProblem}" is not one of the problems`,
+        path: ['playtestProblem'],
+      });
+    }
     const exerciseIds = new Set<string>();
-    for (const e of lesson.exercises ?? []) {
+    for (const e of [...(lesson.exercises ?? []), ...(lesson.problems ?? [])]) {
       if (exerciseIds.has(e.id)) {
         ctx.addIssue({
           code: 'custom',
