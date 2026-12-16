@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { FakeSupabase } from './fakeSupabase';
 import { codeText, pythonReady, typeCode } from './helpers';
 
@@ -15,8 +15,15 @@ const SOLUTION =
 
 const SHOTS = process.env['PQ_SHOTS'] ?? 'test-results/shots';
 
+// Every device a test opens, closed after it: a left-over page keeps Pyodide running and starves the next test.
+const opened: BrowserContext[] = [];
+test.afterEach(async () => {
+  await Promise.all(opened.splice(0).map((c) => c.close()));
+});
+
 async function device(browser: Browser, fake: FakeSupabase): Promise<Page> {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  opened.push(context);
   await fake.attach(context);
   return context.newPage();
 }
@@ -165,6 +172,7 @@ test('passwords: the coach reads a child’s password, changes it; an old PIN ac
   await coach.getByTestId('new-password').fill('an2016');
   await coach.getByTestId('set-password').click();
   await expect(coach.getByTestId('student-msg')).toContainText('Đã lưu');
+  await expect(coach.getByTestId('student-msg')).not.toContainText('an2016'); // 🙈 must hide it everywhere
   await expect(coach.getByTestId('student-password')).toContainText('an2016');
   await coach.screenshot({ path: `${SHOTS}/cloud-coach-password.png`, fullPage: true });
   await coach.setViewportSize({ width: 1080, height: 730 });

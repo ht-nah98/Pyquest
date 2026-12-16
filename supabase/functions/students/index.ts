@@ -7,6 +7,8 @@ const LOGIN = /^[a-z0-9_]{2,20}$/;
 // Same rule as apps/web/src/cloud/password.ts and the student_passwords SQL check.
 const PASSWORD = /^[a-z0-9]{6,20}$/;
 const PASSWORD_MSG = 'Mật khẩu: 6–20 chữ thường không dấu hoặc số';
+// typeof first: String(undefined) is 'undefined', which the rule would accept.
+const isPassword = (p: unknown): p is string => typeof p === 'string' && PASSWORD.test(p);
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -71,8 +73,7 @@ Deno.serve(async (req) => {
       });
     if (nickname.length < 1 || nickname.length > 24)
       return reply(400, { error: 'nickname', message: 'Biệt danh 1–24 ký tự' });
-    if (!PASSWORD.test(String(body.password)))
-      return reply(400, { error: 'password', message: PASSWORD_MSG });
+    if (!isPassword(body.password)) return reply(400, { error: 'password', message: PASSWORD_MSG });
     const { data: taken } = await admin
       .from('profiles')
       .select('id')
@@ -94,7 +95,11 @@ Deno.serve(async (req) => {
       return reply(400, { error: 'profile', message: e2.message });
     }
     const e3 = await keepPassword(data.user.id, body.password);
-    if (e3 !== null) return reply(400, { error: 'password', message: e3 });
+    if (e3 !== null) {
+      // Undo the whole account (profiles cascade), so the coach can simply try again.
+      await admin.auth.admin.deleteUser(data.user.id);
+      return reply(400, { error: 'password', message: e3 });
+    }
     return reply(200, { id: data.user.id });
   }
 
@@ -107,14 +112,19 @@ Deno.serve(async (req) => {
   if (target?.role !== 'student') return reply(404, { error: 'student' });
 
   if (body.action === 'setPassword') {
-    if (!PASSWORD.test(String(body.password)))
-      return reply(400, { error: 'password', message: PASSWORD_MSG });
+    if (!isPassword(body.password)) return reply(400, { error: 'password', message: PASSWORD_MSG });
     const { error } = await admin.auth.admin.updateUserById(body.userId, {
       password: body.password,
     });
     if (error !== null) return reply(400, { error: 'auth', message: error.message });
     const e3 = await keepPassword(body.userId, body.password);
-    return e3 === null ? reply(200, { ok: true }) : reply(400, { error: 'password', message: e3 });
+    // Auth already has the new password: say so, the coach must not believe the old one still works.
+    return e3 === null
+      ? reply(200, { ok: true })
+      : reply(500, {
+          error: 'kept',
+          message: `Đã đổi mật khẩu đăng nhập thành ${body.password}, nhưng chưa lưu được để xem lại: ${e3}`,
+        });
   }
   if (body.action === 'remove') {
     const { error } = await admin.auth.admin.deleteUser(body.userId);

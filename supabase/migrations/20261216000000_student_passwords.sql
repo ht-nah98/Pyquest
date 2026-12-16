@@ -9,7 +9,9 @@ create table public.student_passwords (
 );
 
 alter table public.student_passwords enable row level security;
-revoke all on public.student_passwords from anon;
+-- RLS does not govern TRUNCATE, so take every default grant away and give back only select.
+revoke all on public.student_passwords from anon, authenticated;
+grant select on public.student_passwords to authenticated;
 
 create policy "coach reads student passwords" on public.student_passwords
   for select to authenticated
