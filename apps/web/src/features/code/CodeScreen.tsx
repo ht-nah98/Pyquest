@@ -33,6 +33,7 @@ import { RunButton } from './RunButton';
 import { TaskCard } from './TaskCard';
 import { AnswerPanel } from './AnswerPanel';
 import { useSession } from '../../app/session';
+import { ProblemLesson } from '../problem/ProblemScreen';
 
 /**
  * The code screen (layout B, spec §8): blocks | Python side by side (~70%), a narrow stage column with
@@ -49,6 +50,8 @@ const SPRITES: SpriteSizes = Object.fromEntries(
 export function CodeScreen() {
   const { lessonId = '' } = useParams();
   const lesson = catalog.openLesson(lessonId);
+  // Tư Duy Code (ADR 0019): "write a function" problems have their own screen, without blocks.
+  if (lesson?.problems !== undefined) return <ProblemLesson key={lessonId} lessonId={lessonId} />;
   if (lesson?.exercises === undefined) return <p className="p-8">Bài này không có phần code.</p>;
   return <CodeLesson key={lessonId} lessonId={lessonId} />;
 }

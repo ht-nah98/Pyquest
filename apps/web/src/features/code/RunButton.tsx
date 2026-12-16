@@ -9,10 +9,13 @@ export function RunButton({
   running,
   onRun,
   onStop,
+  label = '▶ Chạy',
 }: {
   running: boolean;
   onRun: () => void;
   onStop: () => void;
+  /** Tư Duy Code says ▶ Chạy thử: it runs only the examples. */
+  label?: string;
 }) {
   const status = usePyStatus();
   if (running)
@@ -43,7 +46,7 @@ export function RunButton({
       disabled={waiting}
       data-testid="run"
     >
-      {waiting ? 'Đang chuẩn bị Python…' : '▶ Chạy'}
+      {waiting ? 'Đang chuẩn bị Python…' : label}
     </Button>
   );
 }

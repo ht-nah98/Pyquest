@@ -45,7 +45,9 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
           ? await py.startGame(req.files, req.main, { seed: req.seed, stage: req.stage })
           : req.kind === 'step'
             ? py.step(req.input)
-            : py.parseBlocks(req.source);
+            : req.kind === 'problem'
+              ? await py.runProblem(req.files, req.main, req.call)
+              : py.parseBlocks(req.source);
     post({ id: req.id, ok: true, result });
   } catch (e) {
     post({ id: req.id, ok: false, message: e instanceof Error ? e.message : String(e) });
