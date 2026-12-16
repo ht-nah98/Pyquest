@@ -37,9 +37,20 @@ export async function lessonsOf(userId?: string): Promise<StudentLesson[]> {
   }));
 }
 
+/** The password the coach set for a student (coach-only table), or null if it was never kept. */
+export async function passwordOf(userId: string): Promise<string | null> {
+  const { data, error } = await db()
+    .from('student_passwords')
+    .select('password')
+    .eq('user_id', userId)
+    .maybeSingle<{ password: string }>();
+  if (error !== null) throw new Error(error.message);
+  return data?.password ?? null;
+}
+
 type Action =
-  | { action: 'create'; login: string; nickname: string; avatar: string; pin: string }
-  | { action: 'setPin'; userId: string; pin: string }
+  | { action: 'create'; login: string; nickname: string; avatar: string; password: string }
+  | { action: 'setPassword'; userId: string; password: string }
   | { action: 'remove'; userId: string };
 
 /** The coach's account tools, in the students Edge Function. Returns an error in Vietnamese, or null. */

@@ -22,10 +22,10 @@ async function device(browser: Browser, fake: FakeSupabase): Promise<Page> {
   return context.newPage();
 }
 
-async function studentLogin(page: Page, login: string, pin: string) {
+async function studentLogin(page: Page, login: string, password: string) {
   await page.goto('/');
   await page.getByTestId('login-name').fill(login);
-  await page.getByTestId('login-pin').fill(pin);
+  await page.getByTestId('login-password').fill(password);
   await page.getByTestId('login-go').click();
 }
 
@@ -46,22 +46,24 @@ test('accounts: the coach adds a child; the child learns on two devices, offline
   await coach.getByTestId('to-coach').click();
   await coach.getByTestId('new-login').fill('an');
   await coach.getByTestId('new-nickname').fill('An Nhiên');
-  await coach.getByTestId('new-pin').fill('123456');
+  // The password field starts empty: the coach types one the child can remember.
+  await expect(coach.getByTestId('new-password')).toHaveValue('');
+  await coach.getByTestId('new-password').fill('an2015');
   await coach.getByTestId('new-go').click();
-  await expect(coach.getByTestId('new-result')).toContainText('PIN 123456');
+  await expect(coach.getByTestId('new-result')).toContainText('mật khẩu an2015');
   await expect(
     coach.getByTestId('progress-grid-bay-qua-khe').getByTestId('student-an'),
   ).toContainText('An Nhiên');
   await coach.screenshot({ path: `${SHOTS}/cloud-coach-home.png` });
 
-  // A wrong PIN says so in words.
+  // A wrong password says so in words.
   const a = await device(browser, fake);
-  await studentLogin(a, 'an', '000000');
+  await studentLogin(a, 'an', 'an2016');
   await expect(a.getByTestId('login-error')).toContainText('chưa đúng');
   await a.screenshot({ path: `${SHOTS}/cloud-login.png` });
 
-  // Device A: the child finishes exercise 1; it reaches the cloud.
-  await studentLogin(a, 'an', '123456');
+  // Device A: the child finishes exercise 1; it reaches the cloud. Capitals from an iPad keyboard still work.
+  await studentLogin(a, 'an', 'AN2015');
   await a.waitForURL('**/courses');
   await a.goto('/l/l01/code');
   await pythonReady(a);
@@ -81,7 +83,7 @@ test('accounts: the coach adds a child; the child learns on two devices, offline
 
   // Device B: same child, a new browser; the ✓ is there.
   const b = await device(browser, fake);
-  await studentLogin(b, 'an', '123456');
+  await studentLogin(b, 'an', 'an2015');
   await b.waitForURL('**/courses');
   await b.goto('/l/l01/code');
   await pythonReady(b);
@@ -120,4 +122,56 @@ test('accounts: the coach adds a child; the child learns on two devices, offline
   await b.getByTestId('profile-button').click();
   await expect(b.getByTestId('login-name')).toBeVisible();
   expect(await codeText(a)).toContain('viết khi mất mạng');
+});
+
+test('passwords: the coach reads a child’s password, changes it; an old PIN account still signs in', async ({
+  browser,
+}) => {
+  const fake = new FakeSupabase();
+  fake.addCoach('hlv@example.com', 'mat-khau-hlv');
+  fake.addStudent('binh', 'Bình', '482913'); // made before passwords were kept: no readable copy
+
+  const coach = await device(browser, fake);
+  await coach.goto('/');
+  await coach.getByTestId('coach-open').click();
+  await coach.getByTestId('coach-email').fill('hlv@example.com');
+  await coach.getByTestId('coach-password').fill('mat-khau-hlv');
+  await coach.getByTestId('coach-go').click();
+  await coach.getByTestId('to-coach').click();
+  await coach.getByTestId('new-login').fill('an');
+  await coach.getByTestId('new-nickname').fill('An Nhiên');
+  await coach.getByTestId('new-password').fill('an2015');
+  await coach.getByTestId('new-go').click();
+  await expect(coach.getByTestId('new-result')).toContainText('mật khẩu an2015');
+
+  // The old account still signs in with its PIN; its page asks for a new password.
+  const old = await device(browser, fake);
+  await studentLogin(old, 'binh', '482913');
+  await old.waitForURL('**/courses');
+  const binh = fake.profiles.find((p) => p.login === 'binh')?.id ?? '';
+  await coach.goto(`/coach/s/${binh}`);
+  await expect(coach.getByTestId('student-password')).toContainText('Chưa lưu');
+
+  // Hidden until the coach asks: the page may be on the projector.
+  const an = fake.profiles.find((p) => p.login === 'an')?.id ?? '';
+  await coach.goto(`/coach/s/${an}`);
+  await expect(coach.getByTestId('student-password')).not.toContainText('an2015');
+  await coach.getByTestId('show-password').click();
+  await expect(coach.getByTestId('student-password')).toContainText('an2015');
+
+  // A new password: the field starts empty, too short is refused, saving says so.
+  await expect(coach.getByTestId('new-password')).toHaveValue('');
+  await coach.getByTestId('new-password').fill('an20');
+  await expect(coach.getByTestId('set-password')).toBeDisabled();
+  await coach.getByTestId('new-password').fill('an2016');
+  await coach.getByTestId('set-password').click();
+  await expect(coach.getByTestId('student-msg')).toContainText('Đã lưu');
+  await expect(coach.getByTestId('student-password')).toContainText('an2016');
+  await coach.screenshot({ path: `${SHOTS}/cloud-coach-password.png`, fullPage: true });
+
+  const a = await device(browser, fake);
+  await studentLogin(a, 'an', 'an2015');
+  await expect(a.getByTestId('login-error')).toContainText('chưa đúng');
+  await studentLogin(a, 'an', 'an2016');
+  await a.waitForURL('**/courses');
 });

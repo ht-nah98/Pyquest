@@ -10,10 +10,10 @@ async function device(browser: Browser, fake: FakeSupabase): Promise<Page> {
   return context.newPage();
 }
 
-async function studentLogin(page: Page, login: string, pin: string) {
+async function studentLogin(page: Page, login: string, password: string) {
   await page.goto('/');
   await page.getByTestId('login-name').fill(login);
-  await page.getByTestId('login-pin').fill(pin);
+  await page.getByTestId('login-password').fill(password);
   await page.getByTestId('login-go').click();
   await page.waitForURL('**/courses');
 }
@@ -34,13 +34,13 @@ test('studio: a drawing syncs to the child’s other device and the coach sees i
   await coach.getByTestId('to-coach').click();
   await coach.getByTestId('new-login').fill('an');
   await coach.getByTestId('new-nickname').fill('An');
-  await coach.getByTestId('new-pin').fill('123456');
+  await coach.getByTestId('new-password').fill('an2015');
   await coach.getByTestId('new-go').click();
-  await expect(coach.getByTestId('new-result')).toContainText('PIN 123456');
+  await expect(coach.getByTestId('new-result')).toContainText('mật khẩu an2015');
 
   // Device A draws.
   const a = await device(browser, fake);
-  await studentLogin(a, 'an', '123456');
+  await studentLogin(a, 'an', 'an2015');
   await a.getByTestId('to-studio').click();
   await a.getByTestId('new-drawing').click();
   await a.waitForURL(/\/studio\/[a-z0-9]+$/);
@@ -61,7 +61,7 @@ test('studio: a drawing syncs to the child’s other device and the coach sees i
 
   // Device B: same child, the drawing is there with its code.
   const b = await device(browser, fake);
-  await studentLogin(b, 'an', '123456');
+  await studentLogin(b, 'an', 'an2015');
   await expect(b.getByTestId('studio-count')).toHaveText('1 tranh');
   await b.getByTestId('to-studio').click();
   await expect(b.getByTestId(`drawing-${id}`)).toContainText('Mặt trăng');
