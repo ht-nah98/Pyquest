@@ -14,7 +14,7 @@ export type WidgetContext = {
   course: CatalogCourse;
   lesson: OpenLesson;
   state: LessonState;
-  update: (patch: Partial<LessonState>) => void;
+  update: (patch: Partial<LessonState> | ((s: LessonState) => Partial<LessonState>)) => void;
 };
 
 /**

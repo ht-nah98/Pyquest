@@ -1,6 +1,6 @@
 import type { TraceStep } from '@pyquest/runtime';
 import { describe, expect, test } from 'vitest';
-import { boxOrder, callText, changedAt, formatVal, paramsOf, parseArg } from './values';
+import { boxOrder, callText, changedAt, formatVal, paramsOf, parseArg, sameVal } from './values';
 
 describe('values in the replay', () => {
   test('as Python prints them', () => {
@@ -46,5 +46,18 @@ describe('🧪 what the child types', () => {
     expect(parseArg('mèo')).toBeUndefined();
     expect(parseArg('')).toBeUndefined();
     expect(parseArg('[1,')).toBeUndefined();
+  });
+});
+
+describe('the replay compares like the grading', () => {
+  test('numbers within 1e-9, True is not 1, lists item by item, nothing is never right', () => {
+    expect(sameVal(0.1 + 0.2, 0.3)).toBe(true);
+    expect(sameVal(6, 6)).toBe(true);
+    expect(sameVal(true, 1)).toBe(false);
+    expect(sameVal([1, [2, 3]], [1, [2, 3]])).toBe(true);
+    expect(sameVal([1, 2], [1, 3])).toBe(false);
+    expect(sameVal('Giỏi', 'Giỏi')).toBe(true);
+    expect(sameVal(undefined, undefined)).toBe(false);
+    expect(sameVal(null, null)).toBe(true);
   });
 });

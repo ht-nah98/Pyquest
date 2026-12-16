@@ -78,8 +78,14 @@ function ProblemEditor({
   const examples = p.tests.filter((t) => t.shown === true);
   const [graded, setGraded] = useState<Graded | null>(null);
   const [shown, setShown] = useState<Shown | null>(null);
+  /** The code changed since the test dots / the replay on screen were made. */
   const [stale, setStale] = useState(false);
+  const [traceStale, setTraceStale] = useState(false);
   const [running, setRunning] = useState(false);
+  /** Each edit bumps version; each run takes a runId: an older run never overwrites a newer one (review 16/12). */
+  const version = useRef(0);
+  const runId = useRef(0);
+  const [runs, setRuns] = useState(0);
   const [hints, setHints] = useState(0);
   /** The call the replay shows: an example, or a hidden test the child failed. */
   const [traceArgs, setTraceArgs] = useState<unknown[]>(
@@ -93,6 +99,13 @@ function ProblemEditor({
   const done = state.exercisesDone ?? [];
   const status = usePyStatus();
 
+  useEffect(
+    () => () => {
+      runId.current++;
+    },
+    [],
+  );
+
   useEffect(() => {
     void python.warmUp().catch(() => undefined);
     if (state.exercise !== p.id) update({ exercise: p.id });
@@ -101,7 +114,9 @@ function ProblemEditor({
   }, []);
 
   const saveCode = (text: string) => {
+    version.current++;
     setStale(true);
+    setTraceStale(true);
     update((s) => {
       const before = s.exercises?.[p.id];
       return {
@@ -122,6 +137,8 @@ function ProblemEditor({
 
   /** Runs tests (maybe none) and replays args; returns the run, or null when stopped. */
   const go = async (tests: ProblemTest[], args: unknown[]): Promise<ProblemRun | null> => {
+    const id = ++runId.current;
+    const at = version.current;
     setRunning(true);
     pane.current?.highlight(null, 'error');
     try {
@@ -132,7 +149,12 @@ function ProblemEditor({
         trace: args,
         forbid: p.forbid ?? [],
       });
-      setStale(false);
+      if (id !== runId.current) return null; // ■ Dừng, a newer run, or the screen closed meanwhile
+      if (version.current === at) {
+        setTraceStale(false);
+        if (tests.length > 0) setStale(false);
+      }
+      setRuns((n) => n + 1);
       setShown(run.trace === undefined ? null : { args, test: testFor(args), trace: run.trace });
       const line = run.error?.line ?? run.trace?.error?.line ?? null;
       if (line !== null) pane.current?.highlight(line, 'error');
@@ -140,7 +162,7 @@ function ProblemEditor({
     } catch {
       return null; // ■ Dừng, or Python restarted
     } finally {
-      setRunning(false);
+      if (id === runId.current) setRunning(false);
     }
   };
 
@@ -179,6 +201,7 @@ function ProblemEditor({
   };
 
   const stop = () => {
+    runId.current++;
     python.stop();
     setRunning(false);
     void python.warmUp().catch(() => undefined);
@@ -197,7 +220,14 @@ function ProblemEditor({
     graded.run.forbidden.length === 0 &&
     failed === undefined;
   /** Calls the replay can show: the examples, and a hidden test once the child has failed it. */
-  const choices = [...examples, ...(failed !== undefined && failed.shown !== true ? [failed] : [])];
+  const traced = testFor(traceArgs);
+  const choices = [
+    ...examples,
+    ...[failed, traced].filter(
+      (t, i, list): t is ProblemTest =>
+        t !== undefined && t.shown !== true && list.indexOf(t) === i,
+    ),
+  ];
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden" data-testid="problem-screen">
@@ -308,7 +338,7 @@ function ProblemEditor({
                 ))}
               </select>
             )}
-            {stale && shown !== null && (
+            {traceStale && shown !== null && (
               <span className="text-sm text-ink-soft" data-testid="trace-stale">
                 Code đã đổi: bấm Chạy thử lại nhé.
               </span>
@@ -322,6 +352,7 @@ function ProblemEditor({
             next={next}
             lessonId={lessonId}
             onReplay={replay}
+            running={running}
           />
           {shown === null ? (
             <p
@@ -354,7 +385,7 @@ function ProblemEditor({
                 </p>
               )}
               <TraceView
-                key={JSON.stringify([shown.args, shown.trace.steps.length, shown.trace.got])}
+                key={runs}
                 steps={shown.trace.steps}
                 truncated={shown.trace.truncated}
                 ret={shown.trace.got}
@@ -411,7 +442,9 @@ function Verdict({
   next,
   lessonId,
   onReplay,
+  running,
 }: {
+  running: boolean;
   p: Problem;
   graded: Graded | null;
   failed: ProblemTest | undefined;
@@ -489,6 +522,7 @@ function Verdict({
           onClick={() => {
             onReplay(failed.args);
           }}
+          disabled={running}
           data-testid="replay-failed"
         >
           👀 Xem code chạy với bộ này

@@ -40,8 +40,9 @@ export function pickProblem(
   const at = all.findIndex((p) => p.id === requested);
   const want = all[at];
   if (want !== undefined && (isCoach || isProblemOpen(all, done, at))) return want;
-  const last = all.find((p) => p.id === state.exercise);
-  if (last !== undefined) return last;
+  const lastAt = all.findIndex((p) => p.id === state.exercise);
+  const last = all[lastAt];
+  if (last !== undefined && (isCoach || isProblemOpen(all, done, lastAt))) return last;
   const first = all[0];
   if (first === undefined) throw new Error('a lesson with problems has at least one');
   return all.find((p, i) => !done.includes(p.id) && isProblemOpen(all, done, i)) ?? first;
