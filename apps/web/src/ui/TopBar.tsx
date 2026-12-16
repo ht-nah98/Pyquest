@@ -54,7 +54,7 @@ export function TopBar({
             if (
               isCloud &&
               !window.confirm(
-                `Đăng xuất ${profile.nickname}? Lần sau cần gõ lại tên đăng nhập và PIN.`,
+                `Đăng xuất ${profile.nickname}? Lần sau cần gõ lại tên đăng nhập và mật khẩu.`,
               )
             )
               return;

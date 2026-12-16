@@ -36,7 +36,9 @@ export function CourseList() {
           <Link to="/coach" data-testid="to-coach">
             <Panel className="h-full border-dashed bg-brand-soft p-5 hover:bg-sun/30">
               <h2 className="text-3xl text-brand-deep">👥 Lớp của tôi</h2>
-              <p className="mt-2 text-ink-soft">Tiến độ từng bé, xem code, thêm bé, đặt PIN mới.</p>
+              <p className="mt-2 text-ink-soft">
+                Tiến độ từng bé, xem code, thêm bé, xem và đổi mật khẩu.
+              </p>
             </Panel>
           </Link>
         )}
