@@ -132,3 +132,52 @@ export type BlockNode = {
 
 export type BlockTree =
   { ok: true; statements: BlockNode[] } | { ok: false; line: number | null; messageVi: string };
+
+/** A Python value as the page gets it (Tư Duy Code, ADR 0019): JSON as it is; anything else as its short repr. */
+export type Val = number | string | boolean | null | Val[] | { repr: string };
+
+/** One moment of the replay: the line about to run (or the return), and the function's variables then. */
+export type TraceStep = {
+  line: number;
+  fn: string;
+  vars: Record<string, Val>;
+  /** Present on the step where the function returns. */
+  ret?: Val;
+};
+
+/** How one call of the child's function went. */
+export type CaseOutcome = {
+  /** Only when an expected value was given. */
+  ok?: boolean;
+  got?: Val;
+  error?: RunError;
+  /** The line limit stopped it: an endless loop, most likely. */
+  stopped: boolean;
+};
+
+export type ProblemTrace = CaseOutcome & { steps: TraceStep[]; truncated: boolean };
+
+export type ProblemRun = {
+  /** The file itself failed (syntax error, error at the top level, endless loop there). */
+  error?: RunError;
+  /** The file ran but has no function with that name. */
+  missing?: true;
+  /** Forbidden names the code uses. */
+  forbidden: string[];
+  cases: CaseOutcome[];
+  trace?: ProblemTrace;
+};
+
+export type ProblemCall = {
+  /** The function to call. */
+  fn: string;
+  /** One args list per call. */
+  cases: unknown[][];
+  /** One expected value per call; absent = only run them. */
+  expects?: unknown[];
+  /** Args of the call to replay step by step. */
+  trace?: unknown[];
+  forbid?: readonly string[];
+  maxLines?: number;
+  maxSteps?: number;
+};
