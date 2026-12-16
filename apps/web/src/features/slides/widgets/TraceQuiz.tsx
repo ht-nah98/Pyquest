@@ -13,10 +13,13 @@ export function TraceQuiz({
   lesson,
   props,
   big,
+  solved,
 }: {
   lesson: OpenLesson;
   props: Record<string, unknown> | undefined;
   big: boolean;
+  /** The quiz is answered right: the replay may go on to the end. */
+  solved: boolean;
 }) {
   const [line, setLine] = useState<number | null>(null);
   const parsed = TraceQuizPropsSchema.safeParse(props);
@@ -31,7 +34,7 @@ export function TraceQuiz({
       <CodeLines code={problem.solution} line={line} />
       <TraceView
         steps={parsed.data.steps as TraceStep[]}
-        stopAt={parsed.data.stopAt}
+        {...(solved ? {} : { stopAt: parsed.data.stopAt })}
         onLine={setLine}
         big={big}
       />

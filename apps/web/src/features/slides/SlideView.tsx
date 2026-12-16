@@ -87,7 +87,12 @@ export function SlideView({
         )}
         {slide.widget?.kind === 'grid' && <Grid />}
         {slide.widget?.kind === 'traceQuiz' && (
-          <TraceQuiz lesson={ctx.lesson} props={slide.widget.props} big={big} />
+          <TraceQuiz
+            lesson={ctx.lesson}
+            props={slide.widget.props}
+            big={big}
+            solved={slide.quiz !== undefined && answer === slide.quiz.answer}
+          />
         )}
         {slide.widget?.kind === 'tryOwn' && (
           <TryOwn

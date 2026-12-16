@@ -1,0 +1,486 @@
+{
+  "id": "t01",
+  "courseId": "tu-duy-code",
+  "order": 0,
+  "title": "Tính toán và biến",
+  "summary": "Viết hàm nhận số, tính, rồi return. Thêm hai phép chia mới: // lấy phần nguyên, % lấy số dư.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t01-new",
+          "title": "Một kiểu bài mới",
+          "text": "Khóa này không kéo khối. Mỗi bài cho em một việc, em viết một hàm làm việc đó. Máy gọi hàm của em với nhiều bộ số và kiểm từng bộ.",
+          "coachNotes": "Nhắc lại def và return đã học ở Vườn Code: hàm nhận số vào, return trả kết quả ra."
+        },
+        {
+          "id": "t01-tests",
+          "title": "Máy kiểm thế nào",
+          "text": "Máy gọi perimeter(5) và chờ nhận 20. Rồi gọi perimeter(12), chờ 48. Hai bộ em thấy là ví dụ. Các bộ còn lại ẩn đi, để em nghĩ cho mọi số chứ không chỉ cho ví dụ."
+        },
+        {
+          "id": "t01-watch",
+          "title": "Xem code chạy",
+          "text": "Bên phải màn giải bài, em xem hàm của em chạy từng dòng. Mỗi biến là một hộp; hộp vừa đổi số sẽ sáng vàng."
+        },
+        {
+          "id": "t01-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm to_hours(135) đổi 135 phút ra giờ và phút. Bấm ▶| để đi từng bước tới chỗ dừng.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t01-p8",
+              "args": [135],
+              "stopAt": 1,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "to_hours",
+                  "vars": {
+                    "minutes": 135
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "to_hours",
+                  "vars": {
+                    "minutes": 135,
+                    "h": 2
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "to_hours",
+                  "vars": {
+                    "minutes": 135,
+                    "h": 2,
+                    "m": 15
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "to_hours",
+                  "vars": {
+                    "minutes": 135,
+                    "h": 2,
+                    "m": 15
+                  },
+                  "ret": [2, 15]
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 3. Chạy xong dòng đó, hộp m bằng mấy?",
+            "choices": ["30", "15", "16"],
+            "answer": 1,
+            "explain": "Dòng 3 tạo hộp m bằng 15. Giờ em bấm ▶| xem tiếp tới hết."
+          },
+          "coachNotes": "135 // 60 = 2 (2 giờ đủ). 135 % 60 = 15 (phút còn lại). Cho cả lớp đoán trước khi bấm."
+        },
+        {
+          "id": "t01-ops",
+          "title": "Hai phép chia mới",
+          "text": "23 // 10 = 2: chia lấy phần nguyên. 23 % 10 = 3: lấy số dư. 23 quả trứng xếp hộp 10 quả: 2 hộp đầy, dư 3 quả.",
+          "quiz": {
+            "question": "17 // 5 và 17 % 5 bằng mấy?",
+            "choices": ["3 và 2", "3.4 và 0", "2 và 3"],
+            "answer": 0,
+            "explain": "17 = 5 × 3 + 2: phần nguyên 3, dư 2."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t01-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t01-try",
+          "title": "Tự đặt số",
+          "text": "Gõ một số phút của em, đoán xem hàm to_hours trả về gì, rồi bấm chạy. Thử 3 lần với 3 số khác nhau.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Bé gõ số của mình, đoán trước rồi mới chạy. Hỏi: vì sao em đoán vậy? Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t01-p1",
+      "title": "Chu vi hình vuông",
+      "statement": "Hình vuông có cạnh side. Viết hàm perimeter(side) trả về chu vi: cạnh nhân 4.",
+      "function": "perimeter",
+      "starter": "def perimeter(side):\n    return 0\n",
+      "solution": "def perimeter(side):\n    p = side * 4\n    return p\n",
+      "tests": [
+        {
+          "args": [5],
+          "expect": 20,
+          "shown": true
+        },
+        {
+          "args": [12],
+          "expect": 48,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 4
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [250],
+          "expect": 1000
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Chu vi hình vuông = cạnh × 4.", "Dòng cuối: return p"]
+    },
+    {
+      "id": "t01-p2",
+      "title": "Diện tích hình chữ nhật",
+      "statement": "Hình chữ nhật dài w, rộng h. Viết hàm area(w, h) trả về diện tích: dài nhân rộng.",
+      "function": "area",
+      "starter": "def area(w, h):\n    return 0\n",
+      "solution": "def area(w, h):\n    a = w * h\n    return a\n",
+      "tests": [
+        {
+          "args": [3, 4],
+          "expect": 12,
+          "shown": true
+        },
+        {
+          "args": [10, 2],
+          "expect": 20,
+          "shown": true
+        },
+        {
+          "args": [1, 1],
+          "expect": 1
+        },
+        {
+          "args": [7, 0],
+          "expect": 0
+        },
+        {
+          "args": [25, 4],
+          "expect": 100
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Diện tích = w × h."]
+    },
+    {
+      "id": "t01-p3",
+      "title": "Phút ra giây",
+      "statement": "Một phút có 60 giây. Viết hàm to_seconds(minutes) trả về số giây của minutes phút.",
+      "function": "to_seconds",
+      "starter": "def to_seconds(minutes):\n    return 0\n",
+      "solution": "def to_seconds(minutes):\n    s = minutes * 60\n    return s\n",
+      "tests": [
+        {
+          "args": [2],
+          "expect": 120,
+          "shown": true
+        },
+        {
+          "args": [10],
+          "expect": 600,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 60
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [45],
+          "expect": 2700
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["2 phút = 2 × 60 = 120 giây."]
+    },
+    {
+      "id": "t01-p4",
+      "title": "Tiền thối lại",
+      "statement": "Em đưa paid nghìn đồng để mua món giá price nghìn. Viết hàm change(paid, price) trả về số tiền được thối lại.",
+      "function": "change",
+      "starter": "def change(paid, price):\n    return 0\n",
+      "solution": "def change(paid, price):\n    back = paid - price\n    return back\n",
+      "tests": [
+        {
+          "args": [50, 32],
+          "expect": 18,
+          "shown": true
+        },
+        {
+          "args": [20, 20],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [100, 1],
+          "expect": 99
+        },
+        {
+          "args": [10, 7],
+          "expect": 3
+        },
+        {
+          "args": [200, 155],
+          "expect": 45
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Tiền thối = tiền đưa − giá món."]
+    },
+    {
+      "id": "t01-p5",
+      "title": "Trung bình hai số",
+      "statement": "Viết hàm average(a, b) trả về trung bình cộng của a và b: cộng lại rồi chia 2. Phép chia / có thể ra số lẻ như 3.5.",
+      "function": "average",
+      "starter": "def average(a, b):\n    return 0\n",
+      "solution": "def average(a, b):\n    total = a + b\n    avg = total / 2\n    return avg\n",
+      "tests": [
+        {
+          "args": [4, 6],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [3, 4],
+          "expect": 3.5,
+          "shown": true
+        },
+        {
+          "args": [10, 10],
+          "expect": 10
+        },
+        {
+          "args": [0, 7],
+          "expect": 3.5
+        },
+        {
+          "args": [9, 2],
+          "expect": 5.5
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Cộng trước: total = a + b.", "Rồi chia: total / 2."]
+    },
+    {
+      "id": "t01-p6",
+      "title": "Hộp trứng đầy",
+      "statement": "Mỗi hộp đựng 10 quả trứng. Viết hàm full_boxes(eggs) trả về số hộp đựng đầy được. Phép // chia lấy phần nguyên: 23 // 10 = 2.",
+      "function": "full_boxes",
+      "starter": "def full_boxes(eggs):\n    return 0\n",
+      "solution": "def full_boxes(eggs):\n    boxes = eggs // 10\n    return boxes\n",
+      "tests": [
+        {
+          "args": [23],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [40],
+          "expect": 4,
+          "shown": true
+        },
+        {
+          "args": [9],
+          "expect": 0
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [105],
+          "expect": 10
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Dùng // chứ không dùng /: 23 // 10 = 2."]
+    },
+    {
+      "id": "t01-p7",
+      "title": "Trứng còn lẻ",
+      "statement": "Vẫn hộp 10 quả. Viết hàm left_over(eggs) trả về số trứng còn lẻ, không đủ một hộp. Phép % lấy số dư: 23 % 10 = 3.",
+      "function": "left_over",
+      "starter": "def left_over(eggs):\n    return 0\n",
+      "solution": "def left_over(eggs):\n    rest = eggs % 10\n    return rest\n",
+      "tests": [
+        {
+          "args": [23],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [40],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [9],
+          "expect": 9
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [105],
+          "expect": 5
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["23 quả: 2 hộp đầy, dư 3. Số dư là 23 % 10."]
+    },
+    {
+      "id": "t01-p8",
+      "title": "Giờ và phút",
+      "statement": "Viết hàm to_hours(minutes) đổi số phút ra giờ và phút, trả về danh sách [giờ, phút]. Ví dụ 135 phút là [2, 15].",
+      "function": "to_hours",
+      "starter": "def to_hours(minutes):\n    return []\n",
+      "solution": "def to_hours(minutes):\n    h = minutes // 60\n    m = minutes % 60\n    return [h, m]\n",
+      "tests": [
+        {
+          "args": [135],
+          "expect": [2, 15],
+          "shown": true
+        },
+        {
+          "args": [60],
+          "expect": [1, 0],
+          "shown": true
+        },
+        {
+          "args": [59],
+          "expect": [0, 59]
+        },
+        {
+          "args": [0],
+          "expect": [0, 0]
+        },
+        {
+          "args": [600],
+          "expect": [10, 0]
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Số giờ: minutes // 60.", "Số phút còn lại: minutes % 60.", "return [h, m]"]
+    },
+    {
+      "id": "t01-p9",
+      "title": "Đếm chân",
+      "statement": "Trong sân có chickens con gà và cows con bò. Gà 2 chân, bò 4 chân. Viết hàm legs(chickens, cows) trả về tổng số chân.",
+      "function": "legs",
+      "starter": "def legs(chickens, cows):\n    return 0\n",
+      "solution": "def legs(chickens, cows):\n    a = chickens * 2\n    b = cows * 4\n    return a + b\n",
+      "tests": [
+        {
+          "args": [3, 2],
+          "expect": 14,
+          "shown": true
+        },
+        {
+          "args": [0, 5],
+          "expect": 20,
+          "shown": true
+        },
+        {
+          "args": [10, 0],
+          "expect": 20
+        },
+        {
+          "args": [1, 1],
+          "expect": 6
+        },
+        {
+          "args": [7, 3],
+          "expect": 26
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Chân gà: chickens × 2. Chân bò: cows × 4. Cộng lại."]
+    },
+    {
+      "id": "t01-p10",
+      "title": "Đủ xe buýt",
+      "statement": "Mỗi xe buýt chở 30 bạn. Viết hàm buses(students) trả về số xe ít nhất để chở hết students bạn. 31 bạn cần 2 xe.",
+      "function": "buses",
+      "starter": "def buses(students):\n    return 0\n",
+      "solution": "def buses(students):\n    n = students // 30\n    if students % 30 > 0:\n        n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": [31],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [60],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 1
+        },
+        {
+          "args": [30],
+          "expect": 1
+        },
+        {
+          "args": [95],
+          "expect": 4
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Số xe đầy: students // 30.", "Còn dư bạn nào (students % 30 > 0) thì thêm 1 xe."]
+    }
+  ],
+  "playtestProblem": "t01-p8",
+  "unlocksRoadmap": ["tinh-toan"],
+  "docsUnlocked": []
+}

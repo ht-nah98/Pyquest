@@ -1,0 +1,529 @@
+{
+  "id": "t02",
+  "courseId": "tu-duy-code",
+  "order": 1,
+  "title": "Nếu… thì",
+  "summary": "Hàm trả lời Đúng/Sai, chọn số lớn hơn, xếp loại. if, elif và return ở giữa hàm.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t02-idea",
+          "title": "Hàm biết chọn",
+          "text": "if cho hàm rẽ hai đường. return ở giữa hàm thì hàm dừng ngay và trả kết quả, các dòng sau không chạy nữa."
+        },
+        {
+          "id": "t02-bool",
+          "title": "True và False",
+          "text": "Hàm is_even(n) trả lời câu hỏi \"n có chẵn không?\". Nó trả về True (đúng) hoặc False (sai), không phải chữ \"có\" hay \"không\"."
+        },
+        {
+          "id": "t02-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm tìm số lớn nhất trong ba số. Đi từng bước và xem hộp best.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t02-p5",
+              "args": [3, 9, 4],
+              "stopAt": 2,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "biggest",
+                  "vars": {
+                    "a": 3,
+                    "b": 9,
+                    "c": 4
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "biggest",
+                  "vars": {
+                    "a": 3,
+                    "b": 9,
+                    "c": 4,
+                    "best": 3
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "biggest",
+                  "vars": {
+                    "a": 3,
+                    "b": 9,
+                    "c": 4,
+                    "best": 3
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "biggest",
+                  "vars": {
+                    "a": 3,
+                    "b": 9,
+                    "c": 4,
+                    "best": 9
+                  }
+                },
+                {
+                  "line": 7,
+                  "fn": "biggest",
+                  "vars": {
+                    "a": 3,
+                    "b": 9,
+                    "c": 4,
+                    "best": 9
+                  }
+                },
+                {
+                  "line": 7,
+                  "fn": "biggest",
+                  "vars": {
+                    "a": 3,
+                    "b": 9,
+                    "c": 4,
+                    "best": 9
+                  },
+                  "ret": 9
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 4. Chạy xong dòng đó, hộp best bằng mấy?",
+            "choices": ["9", "3", "10"],
+            "answer": 0,
+            "explain": "Dòng 4 làm hộp best đổi từ 3 thành 9. Giờ em bấm ▶| xem tiếp tới hết."
+          },
+          "coachNotes": "best bắt đầu bằng a = 3. Gặp b = 9 lớn hơn nên best = 9. c = 4 không lớn hơn 9."
+        },
+        {
+          "id": "t02-edge",
+          "title": "Số ở ranh giới",
+          "text": "Bộ ẩn hay thử đúng số ở ranh giới: cao đúng 120 cm, điểm đúng 8. Em đọc kỹ: \"từ 120 trở lên\" là >= 120.",
+          "quiz": {
+            "question": "\"Từ 120 trở lên\" viết thế nào?",
+            "choices": ["height > 120", "height >= 120", "height == 120"],
+            "answer": 1,
+            "explain": ">= nghĩa là lớn hơn hoặc bằng, nên 120 cũng được."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t02-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t02-try",
+          "title": "Tự đặt số",
+          "text": "Gõ một tuổi, đoán giá vé, rồi chạy hàm ticket của em. Thử cả tuổi ở ranh giới như 6 và 12.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Bé gõ số của mình, đoán trước rồi mới chạy. Hỏi: vì sao em đoán vậy? Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t02-p1",
+      "title": "Số chẵn",
+      "statement": "Số chẵn chia 2 dư 0. Viết hàm is_even(n) trả về True nếu n chẵn, False nếu n lẻ.",
+      "function": "is_even",
+      "starter": "def is_even(n):\n    return False\n",
+      "solution": "def is_even(n):\n    if n % 2 == 0:\n        return True\n    return False\n",
+      "tests": [
+        {
+          "args": [4],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [7],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [0],
+          "expect": true
+        },
+        {
+          "args": [1],
+          "expect": false
+        },
+        {
+          "args": [100],
+          "expect": true
+        },
+        {
+          "args": [-3],
+          "expect": false
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["n % 2 là số dư khi chia 2.", "if n % 2 == 0: return True"]
+    },
+    {
+      "id": "t02-p2",
+      "title": "Số lớn hơn",
+      "statement": "Viết hàm bigger(a, b) trả về số lớn hơn trong hai số a và b. Bằng nhau thì trả về số đó.",
+      "function": "bigger",
+      "starter": "def bigger(a, b):\n    return 0\n",
+      "solution": "def bigger(a, b):\n    if a > b:\n        return a\n    return b\n",
+      "tests": [
+        {
+          "args": [3, 8],
+          "expect": 8,
+          "shown": true
+        },
+        {
+          "args": [9, 2],
+          "expect": 9,
+          "shown": true
+        },
+        {
+          "args": [5, 5],
+          "expect": 5
+        },
+        {
+          "args": [0, -1],
+          "expect": 0
+        },
+        {
+          "args": [-4, -2],
+          "expect": -2
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["if a > b: return a. Còn lại return b."]
+    },
+    {
+      "id": "t02-p3",
+      "title": "Đủ cao chưa",
+      "statement": "Trò tàu lượn cho bạn cao từ 120 cm trở lên. Viết hàm can_ride(height) trả về True nếu được chơi.",
+      "function": "can_ride",
+      "starter": "def can_ride(height):\n    return False\n",
+      "solution": "def can_ride(height):\n    if height >= 120:\n        return True\n    return False\n",
+      "tests": [
+        {
+          "args": [130],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [110],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [120],
+          "expect": true
+        },
+        {
+          "args": [119],
+          "expect": false
+        },
+        {
+          "args": [150],
+          "expect": true
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Từ 120 trở lên: dùng >=, không dùng >."]
+    },
+    {
+      "id": "t02-p4",
+      "title": "Khoảng cách tới 0",
+      "statement": "Trên trục số, -5 cách 0 năm bước. Viết hàm distance(n) trả về khoảng cách từ n tới 0: số âm thì bỏ dấu trừ.",
+      "function": "distance",
+      "starter": "def distance(n):\n    return 0\n",
+      "solution": "def distance(n):\n    if n < 0:\n        n = -n\n    return n\n",
+      "tests": [
+        {
+          "args": [-5],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [3],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [-12],
+          "expect": 12
+        },
+        {
+          "args": [7],
+          "expect": 7
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Nếu n < 0 thì n = -n."]
+    },
+    {
+      "id": "t02-p5",
+      "title": "Lớn nhất trong ba số",
+      "statement": "Viết hàm biggest(a, b, c) trả về số lớn nhất trong ba số. Không dùng lệnh max nhé.",
+      "function": "biggest",
+      "starter": "def biggest(a, b, c):\n    return 0\n",
+      "solution": "def biggest(a, b, c):\n    best = a\n    if b > best:\n        best = b\n    if c > best:\n        best = c\n    return best\n",
+      "tests": [
+        {
+          "args": [3, 9, 4],
+          "expect": 9,
+          "shown": true
+        },
+        {
+          "args": [7, 2, 1],
+          "expect": 7,
+          "shown": true
+        },
+        {
+          "args": [1, 2, 8],
+          "expect": 8
+        },
+        {
+          "args": [5, 5, 5],
+          "expect": 5
+        },
+        {
+          "args": [-1, -7, -3],
+          "expect": -1
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Cho best = a trước.", "Gặp số nào lớn hơn best thì đổi best."],
+      "forbid": ["max"]
+    },
+    {
+      "id": "t02-p6",
+      "title": "Xếp loại điểm",
+      "statement": "Viết hàm rank(score): từ 8 trở lên trả về \"Giỏi\", từ 6.5 trả về \"Khá\", từ 5 trả về \"Đạt\", còn lại \"Cố lên\".",
+      "function": "rank",
+      "starter": "def rank(score):\n    return \"\"\n",
+      "solution": "def rank(score):\n    if score >= 8:\n        return \"Giỏi\"\n    elif score >= 6.5:\n        return \"Khá\"\n    elif score >= 5:\n        return \"Đạt\"\n    return \"Cố lên\"\n",
+      "tests": [
+        {
+          "args": [9],
+          "expect": "Giỏi",
+          "shown": true
+        },
+        {
+          "args": [7],
+          "expect": "Khá",
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": "Đạt"
+        },
+        {
+          "args": [3],
+          "expect": "Cố lên"
+        },
+        {
+          "args": [8],
+          "expect": "Giỏi"
+        },
+        {
+          "args": [6.5],
+          "expect": "Khá"
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": [
+        "Xét từ mức cao xuống mức thấp: if, elif, elif.",
+        "Chữ phải viết đúng có dấu: \"Giỏi\"."
+      ]
+    },
+    {
+      "id": "t02-p7",
+      "title": "Giá vé",
+      "statement": "Vé xem phim: dưới 6 tuổi 0 đồng, dưới 12 tuổi 30 nghìn, còn lại 50 nghìn. Viết hàm ticket(age) trả về giá vé (số nghìn).",
+      "function": "ticket",
+      "starter": "def ticket(age):\n    return 0\n",
+      "solution": "def ticket(age):\n    if age < 6:\n        return 0\n    elif age < 12:\n        return 30\n    return 50\n",
+      "tests": [
+        {
+          "args": [4],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [9],
+          "expect": 30,
+          "shown": true
+        },
+        {
+          "args": [15],
+          "expect": 50
+        },
+        {
+          "args": [6],
+          "expect": 30
+        },
+        {
+          "args": [12],
+          "expect": 50
+        },
+        {
+          "args": [30],
+          "expect": 50
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Bé nhất xét trước: if age < 6.", "6 tuổi đã phải mua vé 30."]
+    },
+    {
+      "id": "t02-p8",
+      "title": "Chia hết",
+      "statement": "Viết hàm divides(n, k) trả về True nếu n chia hết cho k (chia không dư), False nếu không.",
+      "function": "divides",
+      "starter": "def divides(n, k):\n    return False\n",
+      "solution": "def divides(n, k):\n    if n % k == 0:\n        return True\n    return False\n",
+      "tests": [
+        {
+          "args": [12, 3],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [10, 4],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [7, 7],
+          "expect": true
+        },
+        {
+          "args": [0, 5],
+          "expect": true
+        },
+        {
+          "args": [25, 6],
+          "expect": false
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Chia hết là n % k == 0."]
+    },
+    {
+      "id": "t02-p9",
+      "title": "Năm nhuận",
+      "statement": "Năm nhuận chia hết cho 4 nhưng không chia hết cho 100, hoặc chia hết cho 400. Viết hàm is_leap(year) trả về True nếu là năm nhuận.",
+      "function": "is_leap",
+      "starter": "def is_leap(year):\n    return False\n",
+      "solution": "def is_leap(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0\n",
+      "tests": [
+        {
+          "args": [2024],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [2023],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [1900],
+          "expect": false
+        },
+        {
+          "args": [2000],
+          "expect": true
+        },
+        {
+          "args": [2100],
+          "expect": false
+        },
+        {
+          "args": [2016],
+          "expect": true
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": [
+        "Xét 400 trước, rồi 100, rồi 4.",
+        "1900 chia hết cho 100 mà không chia hết cho 400: không nhuận."
+      ]
+    },
+    {
+      "id": "t02-p10",
+      "title": "Ghép tam giác",
+      "statement": "Ba que dài a, b, c ghép được tam giác khi tổng hai que bất kỳ dài hơn que còn lại. Viết hàm triangle(a, b, c) trả về True nếu ghép được.",
+      "function": "triangle",
+      "starter": "def triangle(a, b, c):\n    return False\n",
+      "solution": "def triangle(a, b, c):\n    if a + b <= c:\n        return False\n    if a + c <= b:\n        return False\n    if b + c <= a:\n        return False\n    return True\n",
+      "tests": [
+        {
+          "args": [3, 4, 5],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [1, 2, 3],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [2, 2, 2],
+          "expect": true
+        },
+        {
+          "args": [10, 1, 1],
+          "expect": false
+        },
+        {
+          "args": [5, 9, 6],
+          "expect": true
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Thử ba cặp: a + b so với c, a + c so với b, b + c so với a."]
+    }
+  ],
+  "playtestProblem": "t02-p7",
+  "unlocksRoadmap": ["neu-thi"],
+  "docsUnlocked": []
+}

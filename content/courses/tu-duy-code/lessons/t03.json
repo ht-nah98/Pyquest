@@ -1,0 +1,561 @@
+{
+  "id": "t03",
+  "courseId": "tu-duy-code",
+  "order": 2,
+  "title": "Vòng lặp đếm",
+  "summary": "Cộng dồn, nhân dồn, đếm: for chạy qua từng số, hộp kết quả lớn dần.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t03-idea",
+          "title": "Hộp cộng dồn",
+          "text": "Muốn cộng 1 + 2 + … + n: hộp s = 0, rồi for đi qua từng số i và s = s + i. Hết vòng lặp, s là tổng."
+        },
+        {
+          "id": "t03-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm sum_to(4). Đi từng bước, nhìn hộp s và hộp i.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t03-p1",
+              "args": [4],
+              "stopAt": 4,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 0
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 0,
+                    "i": 1
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 1,
+                    "i": 1
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 1,
+                    "i": 2
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 3,
+                    "i": 2
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 3,
+                    "i": 3
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 6,
+                    "i": 3
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 6,
+                    "i": 4
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 10,
+                    "i": 4
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 10,
+                    "i": 4
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "sum_to",
+                  "vars": {
+                    "n": 4,
+                    "s": 10,
+                    "i": 4
+                  },
+                  "ret": 10
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 4. Chạy xong dòng đó, hộp s bằng mấy?",
+            "choices": ["1", "4", "3"],
+            "answer": 2,
+            "explain": "Dòng 4 làm hộp s đổi từ 1 thành 3. Giờ em bấm ▶| xem tiếp tới hết."
+          },
+          "coachNotes": "s: 0 → 1 → 3 → 6 → 10. Hỏi lớp: mỗi lần s tăng thêm bao nhiêu?"
+        },
+        {
+          "id": "t03-start",
+          "title": "Bắt đầu từ mấy",
+          "text": "Cộng dồn thì hộp bắt đầu từ 0. Nhân dồn thì bắt đầu từ 1, vì số nào nhân 0 cũng thành 0.",
+          "quiz": {
+            "question": "Tính 1 × 2 × 3 × 4, hộp p nên bắt đầu bằng mấy?",
+            "choices": ["0", "1", "4"],
+            "answer": 1,
+            "explain": "Bắt đầu từ 0 thì nhân gì cũng ra 0. Bắt đầu từ 1 mới đúng."
+          }
+        },
+        {
+          "id": "t03-count",
+          "title": "Hộp đếm",
+          "text": "Đếm số chia hết cho 3: hộp count = 0, gặp số chia hết thì count = count + 1. Đếm là cộng dồn từng 1."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t03-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t03-try",
+          "title": "Tự đặt số",
+          "text": "Gõ một số n, đoán tổng 1 + 2 + … + n, rồi chạy hàm sum_to của em. Thử 3 số khác nhau.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Bé gõ số của mình, đoán trước rồi mới chạy. Hỏi: vì sao em đoán vậy? Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t03-p1",
+      "title": "Tổng từ 1 tới n",
+      "statement": "Viết hàm sum_to(n) trả về 1 + 2 + 3 + … + n. Ví dụ sum_to(4) = 1 + 2 + 3 + 4 = 10.",
+      "function": "sum_to",
+      "starter": "def sum_to(n):\n    return 0\n",
+      "solution": "def sum_to(n):\n    s = 0\n    for i in range(1, n + 1):\n        s = s + i\n    return s\n",
+      "tests": [
+        {
+          "args": [4],
+          "expect": 10,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": [10],
+          "expect": 55
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [100],
+          "expect": 5050
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Hộp s bắt đầu từ 0.", "for i in range(1, n + 1): s = s + i"]
+    },
+    {
+      "id": "t03-p2",
+      "title": "Tổng từ a tới b",
+      "statement": "Viết hàm sum_between(a, b) trả về tổng các số từ a tới b, tính cả a và b. Ví dụ sum_between(3, 5) = 3 + 4 + 5 = 12.",
+      "function": "sum_between",
+      "starter": "def sum_between(a, b):\n    return 0\n",
+      "solution": "def sum_between(a, b):\n    s = 0\n    for i in range(a, b + 1):\n        s = s + i\n    return s\n",
+      "tests": [
+        {
+          "args": [3, 5],
+          "expect": 12,
+          "shown": true
+        },
+        {
+          "args": [1, 4],
+          "expect": 10,
+          "shown": true
+        },
+        {
+          "args": [7, 7],
+          "expect": 7
+        },
+        {
+          "args": [10, 12],
+          "expect": 33
+        },
+        {
+          "args": [0, 20],
+          "expect": 210
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["range(a, b + 1) đi từ a tới b."]
+    },
+    {
+      "id": "t03-p3",
+      "title": "Đếm số chia hết",
+      "statement": "Viết hàm count_multiples(n, k) đếm xem từ 1 tới n có bao nhiêu số chia hết cho k.",
+      "function": "count_multiples",
+      "starter": "def count_multiples(n, k):\n    return 0\n",
+      "solution": "def count_multiples(n, k):\n    count = 0\n    for i in range(1, n + 1):\n        if i % k == 0:\n            count = count + 1\n    return count\n",
+      "tests": [
+        {
+          "args": [10, 3],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [10, 5],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [7, 7],
+          "expect": 1
+        },
+        {
+          "args": [6, 10],
+          "expect": 0
+        },
+        {
+          "args": [100, 7],
+          "expect": 14
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Hộp count bắt đầu từ 0.", "Số i chia hết cho k (i % k == 0) thì count tăng 1."]
+    },
+    {
+      "id": "t03-p4",
+      "title": "Giai thừa",
+      "statement": "n giai thừa là 1 × 2 × 3 × … × n. Viết hàm factorial(n) trả về số đó. Hộp nhân dồn bắt đầu từ 1, không phải 0.",
+      "function": "factorial",
+      "starter": "def factorial(n):\n    return 0\n",
+      "solution": "def factorial(n):\n    p = 1\n    for i in range(1, n + 1):\n        p = p * i\n    return p\n",
+      "tests": [
+        {
+          "args": [4],
+          "expect": 24,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 120
+        },
+        {
+          "args": [0],
+          "expect": 1
+        },
+        {
+          "args": [10],
+          "expect": 3628800
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["p = 1 trước vòng lặp.", "p = p * i trong vòng lặp."]
+    },
+    {
+      "id": "t03-p5",
+      "title": "Tổng số chẵn",
+      "statement": "Viết hàm sum_even(n) trả về tổng các số chẵn từ 1 tới n. Ví dụ sum_even(7) = 2 + 4 + 6 = 12.",
+      "function": "sum_even",
+      "starter": "def sum_even(n):\n    return 0\n",
+      "solution": "def sum_even(n):\n    s = 0\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            s = s + i\n    return s\n",
+      "tests": [
+        {
+          "args": [7],
+          "expect": 12,
+          "shown": true
+        },
+        {
+          "args": [4],
+          "expect": 6,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 0
+        },
+        {
+          "args": [10],
+          "expect": 30
+        },
+        {
+          "args": [100],
+          "expect": 2550
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Chỉ cộng i khi i % 2 == 0."]
+    },
+    {
+      "id": "t03-p6",
+      "title": "Lũy thừa",
+      "statement": "Viết hàm power(base, times) trả về base nhân với chính nó times lần. Ví dụ power(2, 3) = 2 × 2 × 2 = 8. Không dùng ** nhé.",
+      "function": "power",
+      "starter": "def power(base, times):\n    return 0\n",
+      "solution": "def power(base, times):\n    p = 1\n    for i in range(times):\n        p = p * base\n    return p\n",
+      "tests": [
+        {
+          "args": [2, 3],
+          "expect": 8,
+          "shown": true
+        },
+        {
+          "args": [5, 2],
+          "expect": 25,
+          "shown": true
+        },
+        {
+          "args": [7, 1],
+          "expect": 7
+        },
+        {
+          "args": [3, 0],
+          "expect": 1
+        },
+        {
+          "args": [2, 10],
+          "expect": 1024
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Giống giai thừa: p = 1, rồi nhân times lần.", "Mỗi vòng p = p * base."],
+      "forbid": ["pow"]
+    },
+    {
+      "id": "t03-p7",
+      "title": "Bảng cửu chương",
+      "statement": "Viết hàm table(n) trả về danh sách bảng nhân n: [n × 1, n × 2, …, n × 10].",
+      "function": "table",
+      "starter": "def table(n):\n    return []\n",
+      "solution": "def table(n):\n    row = []\n    for i in range(1, 11):\n        row.append(n * i)\n    return row\n",
+      "tests": [
+        {
+          "args": [2],
+          "expect": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        },
+        {
+          "args": [9],
+          "expect": [9, 18, 27, 36, 45, 54, 63, 72, 81, 90]
+        },
+        {
+          "args": [0],
+          "expect": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Danh sách rỗng: row = [].", "Mỗi vòng row.append(n * i)."]
+    },
+    {
+      "id": "t03-p8",
+      "title": "Đếm ước",
+      "statement": "Ước của n là số chia hết n. 6 có 4 ước: 1, 2, 3, 6. Viết hàm count_divisors(n) trả về số ước của n.",
+      "function": "count_divisors",
+      "starter": "def count_divisors(n):\n    return 0\n",
+      "solution": "def count_divisors(n):\n    count = 0\n    for d in range(1, n + 1):\n        if n % d == 0:\n            count = count + 1\n    return count\n",
+      "tests": [
+        {
+          "args": [6],
+          "expect": 4,
+          "shown": true
+        },
+        {
+          "args": [7],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": 1
+        },
+        {
+          "args": [12],
+          "expect": 6
+        },
+        {
+          "args": [36],
+          "expect": 9
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Thử từng d từ 1 tới n.", "n % d == 0 thì d là ước."]
+    },
+    {
+      "id": "t03-p9",
+      "title": "Số nguyên tố",
+      "statement": "Số nguyên tố lớn hơn 1 và chỉ có hai ước: 1 và chính nó. Viết hàm is_prime(n) trả về True nếu n là số nguyên tố.",
+      "function": "is_prime",
+      "starter": "def is_prime(n):\n    return False\n",
+      "solution": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True\n",
+      "tests": [
+        {
+          "args": [7],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [9],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [2],
+          "expect": true
+        },
+        {
+          "args": [1],
+          "expect": false
+        },
+        {
+          "args": [97],
+          "expect": true
+        },
+        {
+          "args": [91],
+          "expect": false
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": [
+        "Thử chia n cho các số từ 2 tới n − 1.",
+        "Chia hết cho số nào là không phải số nguyên tố.",
+        "1 không phải số nguyên tố."
+      ]
+    },
+    {
+      "id": "t03-p10",
+      "title": "Số hoàn hảo",
+      "statement": "Số hoàn hảo bằng tổng các ước nhỏ hơn nó: 6 = 1 + 2 + 3. Viết hàm is_perfect(n) trả về True nếu n là số hoàn hảo.",
+      "function": "is_perfect",
+      "starter": "def is_perfect(n):\n    return False\n",
+      "solution": "def is_perfect(n):\n    s = 0\n    for d in range(1, n):\n        if n % d == 0:\n            s = s + d\n    return s == n\n",
+      "tests": [
+        {
+          "args": [6],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [8],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [28],
+          "expect": true
+        },
+        {
+          "args": [12],
+          "expect": false
+        },
+        {
+          "args": [496],
+          "expect": true
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Cộng các ước d từ 1 tới n − 1.", "Cuối cùng so tổng với n."]
+    }
+  ],
+  "playtestProblem": "t03-p1",
+  "unlocksRoadmap": ["vong-lap"],
+  "docsUnlocked": []
+}

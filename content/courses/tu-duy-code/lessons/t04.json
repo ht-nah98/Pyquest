@@ -1,0 +1,571 @@
+{
+  "id": "t04",
+  "courseId": "tu-duy-code",
+  "order": 3,
+  "title": "Chữ số của một số",
+  "summary": "Tách chữ số bằng toán: % 10 lấy chữ số cuối, // 10 bỏ nó đi. Không đổi số thành chữ.",
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t04-idea",
+          "title": "Bóc từng chữ số",
+          "text": "472 % 10 = 2 là chữ số cuối. 472 // 10 = 47 là phần còn lại. Lặp lại: 47 % 10 = 7, 47 // 10 = 4… tới khi số bằng 0."
+        },
+        {
+          "id": "t04-why",
+          "title": "Vì sao không dùng str",
+          "text": "Đổi số thành chữ thì dễ, nhưng không luyện được tư duy toán. Bài nào trong chủ đề này dùng str, máy sẽ nhắc em làm lại bằng % và //.",
+          "coachNotes": "Đây là quyết định của HLV: chủ đề này bắt dùng % và //."
+        },
+        {
+          "id": "t04-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm digit_sum(472). Đi từng bước, nhìn hộp n nhỏ dần và hộp s lớn dần.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t04-p4",
+              "args": [472],
+              "stopAt": 2,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 472
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 472,
+                    "s": 0
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 472,
+                    "s": 0
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 472,
+                    "s": 2
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 47,
+                    "s": 2
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 47,
+                    "s": 2
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 47,
+                    "s": 9
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 4,
+                    "s": 9
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 4,
+                    "s": 9
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 4,
+                    "s": 13
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 0,
+                    "s": 13
+                  }
+                },
+                {
+                  "line": 6,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 0,
+                    "s": 13
+                  }
+                },
+                {
+                  "line": 6,
+                  "fn": "digit_sum",
+                  "vars": {
+                    "n": 0,
+                    "s": 13
+                  },
+                  "ret": 13
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 4. Chạy xong dòng đó, hộp s bằng mấy?",
+            "choices": ["3", "2", "0"],
+            "answer": 1,
+            "explain": "Dòng 4 làm hộp s đổi từ 0 thành 2. Giờ em bấm ▶| xem tiếp tới hết."
+          },
+          "coachNotes": "s: 0 → 2 → 9 → 13. n: 472 → 47 → 4 → 0."
+        },
+        {
+          "id": "t04-while",
+          "title": "Lặp đến khi hết",
+          "text": "Không biết số có mấy chữ số, nên dùng while n > 0. Mỗi vòng bỏ một chữ số; tới 0 là hết.",
+          "quiz": {
+            "question": "n = 905. Sau 2 lần n = n // 10, n bằng mấy?",
+            "choices": ["90", "9", "5"],
+            "answer": 1,
+            "explain": "905 → 90 → 9."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t04-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t04-try",
+          "title": "Tự đặt số",
+          "text": "Gõ một số, đoán tổng các chữ số, rồi chạy hàm digit_sum của em. Thử cả số có chữ số 0 như 105.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Bé gõ số của mình, đoán trước rồi mới chạy. Hỏi: vì sao em đoán vậy? Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t04-p1",
+      "title": "Chữ số cuối",
+      "statement": "Viết hàm last_digit(n) trả về chữ số hàng đơn vị của n. Ví dụ last_digit(472) = 2. Dùng % 10.",
+      "function": "last_digit",
+      "starter": "def last_digit(n):\n    return 0\n",
+      "solution": "def last_digit(n):\n    d = n % 10\n    return d\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [30],
+          "expect": 0
+        },
+        {
+          "args": [999],
+          "expect": 9
+        },
+        {
+          "args": [1234567],
+          "expect": 7
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["472 % 10 = 2: số dư khi chia 10 là chữ số cuối."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p2",
+      "title": "Bỏ chữ số cuối",
+      "statement": "Viết hàm drop_last(n) trả về n sau khi bỏ chữ số cuối. Ví dụ drop_last(472) = 47. Dùng // 10.",
+      "function": "drop_last",
+      "starter": "def drop_last(n):\n    return 0\n",
+      "solution": "def drop_last(n):\n    rest = n // 10\n    return rest\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": 47,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [30],
+          "expect": 3
+        },
+        {
+          "args": [999],
+          "expect": 99
+        },
+        {
+          "args": [1234567],
+          "expect": 123456
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["472 // 10 = 47."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p3",
+      "title": "Đếm chữ số",
+      "statement": "Viết hàm count_digits(n) trả về số chữ số của n (n từ 1 trở lên). Ví dụ count_digits(472) = 3. Cứ bỏ chữ số cuối tới khi hết.",
+      "function": "count_digits",
+      "starter": "def count_digits(n):\n    return 0\n",
+      "solution": "def count_digits(n):\n    count = 0\n    while n > 0:\n        n = n // 10\n        count = count + 1\n    return count\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": [10],
+          "expect": 2
+        },
+        {
+          "args": [99999],
+          "expect": 5
+        },
+        {
+          "args": [1234567],
+          "expect": 7
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["while n > 0: bỏ chữ số cuối (n = n // 10) và đếm thêm 1."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p4",
+      "title": "Tổng các chữ số",
+      "statement": "Viết hàm digit_sum(n) trả về tổng các chữ số của n. Ví dụ digit_sum(472) = 4 + 7 + 2 = 13.",
+      "function": "digit_sum",
+      "starter": "def digit_sum(n):\n    return 0\n",
+      "solution": "def digit_sum(n):\n    s = 0\n    while n > 0:\n        s = s + n % 10\n        n = n // 10\n    return s\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": 13,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [100],
+          "expect": 1
+        },
+        {
+          "args": [999],
+          "expect": 27
+        },
+        {
+          "args": [0],
+          "expect": 0
+        },
+        {
+          "args": [1234567],
+          "expect": 28
+        }
+      ],
+      "level": 1,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Lấy chữ số cuối (n % 10) cộng vào s.", "Rồi bỏ nó đi: n = n // 10."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p5",
+      "title": "Đảo ngược số",
+      "statement": "Viết hàm reverse(n) trả về số đọc ngược của n. Ví dụ reverse(472) = 274, reverse(120) = 21.",
+      "function": "reverse",
+      "starter": "def reverse(n):\n    return 0\n",
+      "solution": "def reverse(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n = n // 10\n    return r\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": 274,
+          "shown": true
+        },
+        {
+          "args": [120],
+          "expect": 21,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 5
+        },
+        {
+          "args": [1001],
+          "expect": 1001
+        },
+        {
+          "args": [98765],
+          "expect": 56789
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Hộp r bắt đầu từ 0.", "Mỗi vòng: r = r * 10 + chữ số cuối của n."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p6",
+      "title": "Đếm một chữ số",
+      "statement": "Viết hàm count_digit(n, d) đếm xem chữ số d xuất hiện mấy lần trong n. Ví dụ count_digit(1213, 1) = 2.",
+      "function": "count_digit",
+      "starter": "def count_digit(n, d):\n    return 0\n",
+      "solution": "def count_digit(n, d):\n    count = 0\n    while n > 0:\n        if n % 10 == d:\n            count = count + 1\n        n = n // 10\n    return count\n",
+      "tests": [
+        {
+          "args": [1213, 1],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [777, 7],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [500, 5],
+          "expect": 1
+        },
+        {
+          "args": [123, 9],
+          "expect": 0
+        },
+        {
+          "args": [900900, 0],
+          "expect": 4
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Xét từng chữ số cuối: n % 10 == d thì đếm.", "Đừng quên bỏ chữ số cuối mỗi vòng."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p7",
+      "title": "Chữ số lớn nhất",
+      "statement": "Viết hàm biggest_digit(n) trả về chữ số lớn nhất trong n. Ví dụ biggest_digit(472) = 7.",
+      "function": "biggest_digit",
+      "starter": "def biggest_digit(n):\n    return 0\n",
+      "solution": "def biggest_digit(n):\n    best = 0\n    while n > 0:\n        d = n % 10\n        if d > best:\n            best = d\n        n = n // 10\n    return best\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": 7,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [1000],
+          "expect": 1
+        },
+        {
+          "args": [98],
+          "expect": 9
+        },
+        {
+          "args": [314159],
+          "expect": 9
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Giống tìm số lớn nhất: best = 0, gặp chữ số lớn hơn thì đổi."],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p8",
+      "title": "Số đối xứng",
+      "statement": "Số đối xứng đọc xuôi hay ngược đều như nhau, như 121. Viết hàm is_palindrome(n) trả về True nếu n đối xứng.",
+      "function": "is_palindrome",
+      "starter": "def is_palindrome(n):\n    return False\n",
+      "solution": "def is_palindrome(n):\n    r = 0\n    m = n\n    while m > 0:\n        r = r * 10 + m % 10\n        m = m // 10\n    return r == n\n",
+      "tests": [
+        {
+          "args": [121],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [123],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [7],
+          "expect": true
+        },
+        {
+          "args": [1221],
+          "expect": true
+        },
+        {
+          "args": [1210],
+          "expect": false
+        }
+      ],
+      "level": 2,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": [
+        "Đảo ngược n như bài trước.",
+        "Giữ lại n để so: dùng một hộp khác (m) để bỏ chữ số."
+      ],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p9",
+      "title": "Danh sách chữ số",
+      "statement": "Viết hàm digits(n) trả về danh sách các chữ số của n theo thứ tự đọc. Ví dụ digits(472) = [4, 7, 2].",
+      "function": "digits",
+      "starter": "def digits(n):\n    return []\n",
+      "solution": "def digits(n):\n    out = []\n    while n > 0:\n        out.insert(0, n % 10)\n        n = n // 10\n    return out\n",
+      "tests": [
+        {
+          "args": [472],
+          "expect": [4, 7, 2],
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": [5],
+          "shown": true
+        },
+        {
+          "args": [1000],
+          "expect": [1, 0, 0, 0]
+        },
+        {
+          "args": [987654],
+          "expect": [9, 8, 7, 6, 5, 4]
+        },
+        {
+          "args": [10],
+          "expect": [1, 0]
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": [
+        "Chữ số cuối lấy ra trước, nên phải chèn vào đầu danh sách.",
+        "out.insert(0, n % 10)"
+      ],
+      "forbid": ["str"]
+    },
+    {
+      "id": "t04-p10",
+      "title": "Cộng mãi tới một chữ số",
+      "statement": "Cộng các chữ số của n, được số mới; cứ làm tiếp tới khi chỉ còn một chữ số. Viết hàm root(n). Ví dụ 987 → 24 → 6.",
+      "function": "root",
+      "starter": "def root(n):\n    return 0\n",
+      "solution": "def root(n):\n    while n >= 10:\n        s = 0\n        while n > 0:\n            s = s + n % 10\n            n = n // 10\n        n = s\n    return n\n",
+      "tests": [
+        {
+          "args": [987],
+          "expect": 6,
+          "shown": true
+        },
+        {
+          "args": [5],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [10],
+          "expect": 1
+        },
+        {
+          "args": [99999],
+          "expect": 9
+        },
+        {
+          "args": [123456],
+          "expect": 3
+        }
+      ],
+      "level": 3,
+      "view": "boxes",
+      "traceTest": 0,
+      "hints": ["Vòng ngoài: while n >= 10.", "Vòng trong: tính tổng chữ số như bài 4, rồi n = s."],
+      "forbid": ["str"]
+    }
+  ],
+  "playtestProblem": "t04-p4",
+  "unlocksRoadmap": ["chu-so"],
+  "docsUnlocked": []
+}
