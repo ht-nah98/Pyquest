@@ -13,8 +13,7 @@ const SOLUTION =
     ) as { exercises: { id: string; solution: Record<string, string> }[] }
   ).exercises[0]?.solution['main.py'] ?? '';
 
-const SHOTS =
-  '/tmp/claude-1000/-home-user-Desktop-CodeQuest/e375c142-0da2-4bf3-b4a0-8aec7ea13f58/scratchpad';
+const SHOTS = process.env['PQ_SHOTS'] ?? 'test-results/shots';
 
 async function device(browser: Browser, fake: FakeSupabase): Promise<Page> {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
@@ -168,10 +167,14 @@ test('passwords: the coach reads a child’s password, changes it; an old PIN ac
   await expect(coach.getByTestId('student-msg')).toContainText('Đã lưu');
   await expect(coach.getByTestId('student-password')).toContainText('an2016');
   await coach.screenshot({ path: `${SHOTS}/cloud-coach-password.png`, fullPage: true });
+  await coach.setViewportSize({ width: 1080, height: 730 });
+  await coach.screenshot({ path: `${SHOTS}/cloud-coach-password-ipad.png`, fullPage: true });
 
   const a = await device(browser, fake);
   await studentLogin(a, 'an', 'an2015');
   await expect(a.getByTestId('login-error')).toContainText('chưa đúng');
+  await a.setViewportSize({ width: 1080, height: 730 });
+  await a.screenshot({ path: `${SHOTS}/cloud-login-ipad.png` });
   await studentLogin(a, 'an', 'an2016');
   await a.waitForURL('**/courses');
 });

@@ -87,6 +87,62 @@ export function CoachStudent() {
             {msg}
           </p>
         )}
+        <Panel className="flex flex-wrap items-center gap-3 p-4">
+          <span className="font-display text-lg" data-testid="student-password">
+            🔑 Mật khẩu:{' '}
+            {password === undefined ? (
+              '…'
+            ) : password === null ? (
+              <span className="text-ink-soft">Chưa lưu. Đặt mật khẩu mới để xem lại được.</span>
+            ) : (
+              <span className="font-code">{shown ? password : '••••••'}</span>
+            )}
+          </span>
+          {typeof password === 'string' && (
+            <Button
+              title={shown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+              onClick={() => {
+                setShown(!shown);
+              }}
+              data-testid="show-password"
+            >
+              {shown ? '🙈' : '👁'}
+            </Button>
+          )}
+          <span className="flex-1" />
+          <form
+            className="flex items-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void saveNewPassword();
+            }}
+          >
+            <input
+              value={newPassword}
+              onChange={(e) => {
+                setNewPassword(cleanPassword(e.target.value));
+              }}
+              autoCapitalize="none"
+              autoCorrect="off"
+              autoComplete="off"
+              placeholder="Mật khẩu mới"
+              aria-label="Mật khẩu mới (6–20 chữ, số)"
+              className="min-h-11 w-40 rounded-[10px] border-2 border-ink bg-white px-3 font-code"
+              data-testid="new-password"
+            />
+            <Button
+              tone="brand"
+              type="submit"
+              disabled={!isPassword(newPassword)}
+              data-testid="set-password"
+            >
+              Lưu
+            </Button>
+          </form>
+          <Button tone="oops" onClick={() => void remove()} data-testid="remove-student">
+            Xóa tài khoản
+          </Button>
+        </Panel>
         {catalog.courses().map((course) => (
           <Panel key={course.id} className="p-4">
             <h2 className="mb-2 flex items-center gap-2 text-2xl">
@@ -166,62 +222,6 @@ export function CoachStudent() {
             )}
           </Panel>
         )}
-        <Panel className="flex flex-wrap items-center gap-3 p-4">
-          <span className="font-display text-lg" data-testid="student-password">
-            🔑 Mật khẩu:{' '}
-            {password === undefined ? (
-              '…'
-            ) : password === null ? (
-              <span className="text-ink-soft">Chưa lưu. Đặt mật khẩu mới để xem lại được.</span>
-            ) : (
-              <span className="font-code">{shown ? password : '••••••'}</span>
-            )}
-          </span>
-          {typeof password === 'string' && (
-            <Button
-              title={shown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              onClick={() => {
-                setShown(!shown);
-              }}
-              data-testid="show-password"
-            >
-              {shown ? '🙈' : '👁'}
-            </Button>
-          )}
-          <span className="flex-1" />
-          <form
-            className="flex items-center gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void saveNewPassword();
-            }}
-          >
-            <input
-              value={newPassword}
-              onChange={(e) => {
-                setNewPassword(cleanPassword(e.target.value));
-              }}
-              autoCapitalize="none"
-              autoCorrect="off"
-              autoComplete="off"
-              placeholder="Mật khẩu mới"
-              aria-label="Mật khẩu mới (6–20 chữ, số)"
-              className="min-h-11 w-40 rounded-[10px] border-2 border-ink bg-white px-3 font-code"
-              data-testid="new-password"
-            />
-            <Button
-              tone="brand"
-              type="submit"
-              disabled={!isPassword(newPassword)}
-              data-testid="set-password"
-            >
-              Lưu
-            </Button>
-          </form>
-          <Button tone="oops" onClick={() => void remove()} data-testid="remove-student">
-            Xóa tài khoản
-          </Button>
-        </Panel>
       </main>
     </div>
   );
