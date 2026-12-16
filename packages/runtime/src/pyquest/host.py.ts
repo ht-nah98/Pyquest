@@ -282,6 +282,13 @@ def _val(v, depth=0):
 
 def _same(got, exp):
     """got (from the child's function) equals exp (from the test's JSON). True/False is not 1/0."""
+    try:
+        return _same_or_raise(got, exp)
+    except Exception:  # 10 ** 400 against a float, a child's own __eq__ that fails
+        return False
+
+
+def _same_or_raise(got, exp):
     if isinstance(exp, bool) or isinstance(got, bool):
         return type(got) is bool and type(exp) is bool and got == exp
     if isinstance(exp, (int, float)) and isinstance(got, (int, float)):
@@ -290,7 +297,7 @@ def _same(got, exp):
         return got == exp
     if isinstance(exp, list):
         return (isinstance(got, (list, tuple)) and len(got) == len(exp)
-                and all(_same(a, b) for a, b in zip(got, exp)))
+                and all(_same_or_raise(a, b) for a, b in zip(got, exp)))
     return type(got) is type(exp) and got == exp
 
 
@@ -311,27 +318,39 @@ def _forbidden(files, names):
 
 
 def _recorder(user_files, max_lines, steps, max_steps, cut):
-    """A tracer that keeps every line and return inside the child's functions, with their variables."""
+    """A tracer that keeps every line and return inside the child's functions, with their variables.
+    Only the call the page asked about gives "ret": a helper's or a recursive call's return does not, and neither
+    does a function left by an error (Python reports that as a return of None)."""
     count = [0]
+    outer = [None]
+    raising = set()
+    dead = [False]  # the line limit stopped the call: nothing after that is the child's code running
 
-    def rec(frame, event, ret=None):
+    def rec(frame, ret=None, returned=False):
         if len(steps) >= max_steps:
             cut[0] = True
             return
         names = {k: _val(v) for k, v in frame.f_locals.items() if isinstance(k, str) and not k.startswith("_")}
         step = {"line": frame.f_lineno, "fn": frame.f_code.co_name, "vars": names}
-        if event == "return":
+        if returned:
             step["ret"] = _val(ret)
         steps.append(step)
 
     def local(frame, event, arg):
         if event == "line":
+            raising.discard(id(frame))  # an error caught by try/except: the function goes on
             count[0] += 1
             if count[0] > max_lines:
+                dead[0] = True
                 raise _LineLimit()
-            rec(frame, "line")
+            rec(frame)
+        elif event == "exception":
+            raising.add(id(frame))
         elif event == "return":
-            rec(frame, "return", arg)
+            failed = id(frame) in raising
+            raising.discard(id(frame))
+            if not failed and not dead[0] and id(frame) == outer[0]:
+                rec(frame, arg, True)
         return local
 
     def global_(frame, event, arg):
@@ -339,6 +358,8 @@ def _recorder(user_files, max_lines, steps, max_steps, cut):
         # Only the child's own functions (CO_OPTIMIZED): not the module body, not the library.
         if code.co_filename not in user_files or not code.co_flags & 0x1:
             return None
+        if outer[0] is None:
+            outer[0] = id(frame)
         return local
 
     return global_
@@ -367,17 +388,30 @@ def run_problem(files_json, main, fn, cases_json, expects_json, trace_json, max_
     """cases: a list of args lists. expects: one value per case, or null (just run them).
     trace: args to replay step by step, or null. Returns JSON (see ProblemRun in types.ts)."""
     files = json.loads(files_json)
-    g, user_files, err, stopped = _run_module(files, main, 1, 1000, max_lines, 400, 600)
     out = {"forbidden": _forbidden(files, set(json.loads(forbid_json))), "cases": []}
-    if err is not None or stopped:
-        out["error"] = err if err is not None else {"type": "LineLimit", "msg": "", "line": None}
-        return json.dumps(out)
-    func = g.get(fn)
-    if not callable(func):
-        out["missing"] = True
+
+    def fresh():
+        """The file run again: every call starts from the same globals (a child's "global total" must not carry
+        one test's total into the next). Returns (function, user_files) or None after filling out."""
+        g, user_files, err, stopped = _run_module(files, main, 1, 1000, max_lines, 400, 600)
+        if err is not None or stopped:
+            out["error"] = err if err is not None else {"type": "LineLimit", "msg": "", "line": None}
+            return None
+        func = g.get(fn)
+        if not callable(func):
+            out["missing"] = True
+            return None
+        return func, user_files
+
+    first = fresh()
+    if first is None:
         return json.dumps(out)
     expects = json.loads(expects_json)
     for i, args in enumerate(json.loads(cases_json)):
+        made = first if i == 0 else fresh()
+        if made is None:
+            return json.dumps(out)
+        func, user_files = made
         value, err, stopped = _call(func, json.dumps(args), user_files, max_lines)
         case = _outcome(value, err, stopped)
         if expects is not None:
@@ -385,6 +419,10 @@ def run_problem(files_json, main, fn, cases_json, expects_json, trace_json, max_
         out["cases"].append(case)
     trace_args = json.loads(trace_json)
     if trace_args is not None:
+        made = fresh() if out["cases"] else first
+        if made is None:
+            return json.dumps(out)
+        func, user_files = made
         steps, cut = [], [False]
         value, err, stopped = _call(func, json.dumps(trace_args), user_files, max_lines,
                                     _recorder(user_files, max_lines, steps, max_steps, cut))

@@ -1,6 +1,6 @@
 import type { TraceStep, Val } from '@pyquest/runtime';
 import { useEffect, useMemo, useState } from 'react';
-import { boxOrder, changedAt, formatVal } from './values';
+import { boxOrder, changedAt, formatVal, sameVal } from './values';
 
 /** ▶ Phát speeds: milliseconds per step. */
 const SPEEDS = [
@@ -46,6 +46,8 @@ export function TraceView({
   useEffect(() => {
     onLine?.(step?.line ?? null);
   }, [step, onLine]);
+  // Gone (a new run, an error): the editor must not keep a lit line from it.
+  useEffect(() => () => onLine?.(null), [onLine]);
 
   useEffect(() => {
     if (!playing || at >= last) return;
@@ -70,7 +72,7 @@ export function TraceView({
     setAt(Math.max(0, Math.min(last, i)));
   };
   const returned = 'ret' in step;
-  const ok = hasExpect && JSON.stringify(ret) === JSON.stringify(expect);
+  const ok = hasExpect && sameVal(ret, expect);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3" data-testid="trace-view">

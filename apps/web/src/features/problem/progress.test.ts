@@ -27,5 +27,7 @@ describe('problem order (3★ never blocks)', () => {
     expect(pickProblem(ALL, { exercisesDone: ['a'] }, 'd', false).id).toBe('b');
     expect(pickProblem(ALL, { exercisesDone: ['a'] }, 'd', true).id).toBe('d');
     expect(pickProblem(ALL, { exercisesDone: [], exercise: 'a' }, undefined, false).id).toBe('a');
+    // The one open last time is closed now (the coach changed the lesson): the first open one instead.
+    expect(pickProblem(ALL, { exercisesDone: [], exercise: 'd' }, undefined, false).id).toBe('a');
   });
 });

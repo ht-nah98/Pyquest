@@ -67,3 +67,21 @@ export function parseArg(text: string): unknown {
   }
   return undefined;
 }
+
+/**
+ * The same comparison the grading does (runProblem's _same): True/False is not 1/0, numbers equal within 1e-9,
+ * lists item by item. So the replay never says ✗ where ✓ Nộp said ✓.
+ */
+export function sameVal(got: Val | undefined, want: Val | undefined): boolean {
+  if (got === undefined || want === undefined) return false;
+  if (typeof got === 'boolean' || typeof want === 'boolean') return got === want;
+  if (typeof got === 'number' && typeof want === 'number') {
+    const scale = Math.max(Math.abs(got), Math.abs(want));
+    return Math.abs(got - want) <= Math.max(1e-9 * scale, 1e-9);
+  }
+  if (Array.isArray(want))
+    return (
+      Array.isArray(got) && got.length === want.length && got.every((g, i) => sameVal(g, want[i]))
+    );
+  return JSON.stringify(got) === JSON.stringify(want);
+}

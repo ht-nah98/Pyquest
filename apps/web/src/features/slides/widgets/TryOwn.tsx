@@ -7,7 +7,7 @@ import { Button } from '../../../ui/Button';
 import { CodeLines } from '../../problem/CodeLines';
 import { codeOf } from '../../problem/ProblemScreen';
 import { TraceView } from '../../problem/TraceView';
-import { asVal, callText, formatVal, paramsOf, parseArg } from '../../problem/values';
+import { asVal, callText, formatVal, paramsOf, parseArg, sameVal } from '../../problem/values';
 
 /** 🧪 Chơi thử is done after this many tries (spec 2026-12-16 §5.7). */
 export const TRIES_NEEDED = 3;
@@ -31,7 +31,7 @@ export function TryOwn({
   lesson: OpenLesson;
   slideId: string;
   state: LessonState;
-  update: (patch: Partial<LessonState>) => void;
+  update: (patch: Partial<LessonState> | ((s: LessonState) => Partial<LessonState>)) => void;
   big: boolean;
 }) {
   const problem = lesson.problems?.find((p) => p.id === lesson.playtestProblem);
@@ -41,6 +41,7 @@ export function TryOwn({
   const [line, setLine] = useState<number | null>(null);
   const [out, setOut] = useState<Outcome | null>(null);
   const [busy, setBusy] = useState(false);
+  const [runs, setRuns] = useState(0);
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -80,8 +81,15 @@ export function TryOwn({
         setMsg(mine.error?.messageVi ?? `Chưa thấy hàm ${problem.function}(…) trong code của em.`);
         return;
       }
-      setOut({ args, guess: g, mine: mine.trace, right: sol.cases[0]?.got });
-      update({ quizAnswers: { ...state.quizAnswers, [triesKey(slideId)]: tries + 1 } });
+      const right = sol.cases[0];
+      if (right === undefined || right.error !== undefined || right.stopped) {
+        setMsg('Bộ số này không hợp với bài: em thử số khác nhé.');
+        return;
+      }
+      setOut({ args, guess: g, mine: mine.trace, right: right.got });
+      setRuns((n) => n + 1);
+      const key = triesKey(slideId);
+      update((s) => ({ quizAnswers: { ...s.quizAnswers, [key]: (s.quizAnswers[key] ?? 0) + 1 } }));
     } catch {
       setMsg('Python vừa khởi động lại, em bấm chạy lần nữa nhé.');
     } finally {
@@ -89,7 +97,7 @@ export function TryOwn({
     }
   };
 
-  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const mineOk = out !== null && out.mine.error === undefined && !out.mine.stopped;
   const input = 'min-h-11 w-28 rounded-[10px] border-2 border-ink bg-white px-2 font-code text-lg';
 
   return (
@@ -143,13 +151,21 @@ export function TryOwn({
         <>
           <p className="text-lg" data-testid="try-result">
             <span className="font-code">{callText(problem.function, out.args)}</span>: em đoán{' '}
-            <b>{formatVal(asVal(out.guess))}</b> {same(out.guess, out.right) ? '✓' : '✗'} · hàm của
-            em trả về <b>{out.mine.stopped ? 'không dừng' : formatVal(out.mine.got)}</b>{' '}
-            {same(out.mine.got, out.right) ? '✓' : '✗'} · đáp án đúng <b>{formatVal(out.right)}</b>
+            <b>{formatVal(asVal(out.guess))}</b> {sameVal(asVal(out.guess), out.right) ? '✓' : '✗'}{' '}
+            · hàm của em{' '}
+            <b>
+              {out.mine.stopped
+                ? 'chạy mãi không dừng'
+                : out.mine.error !== undefined
+                  ? `báo lỗi: ${out.mine.error.messageVi}`
+                  : `trả về ${formatVal(out.mine.got)}`}
+            </b>{' '}
+            {mineOk && sameVal(out.mine.got, out.right) ? '✓' : '✗'} · đáp án đúng{' '}
+            <b>{formatVal(out.right)}</b>
           </p>
           <CodeLines code={code} line={line} />
           <TraceView
-            key={JSON.stringify([out.args, out.mine.steps.length])}
+            key={runs}
             steps={out.mine.steps}
             truncated={out.mine.truncated}
             ret={out.mine.got}

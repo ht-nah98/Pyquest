@@ -157,3 +157,56 @@ describe('runProblem: the replay', () => {
     expect(r.trace?.got).toEqual({ repr: "{'a': 1}" });
   });
 });
+
+describe('runProblem: review fixes', () => {
+  test('every call starts from fresh globals: a global total does not carry over', async () => {
+    const r = await solve(
+      'total = 0\ndef sum_to(n):\n    global total\n    for i in range(1, n + 1):\n        total = total + i\n    return total\n',
+      { trace: [3] },
+    );
+    expect(r.cases.map((c) => c.ok)).toEqual([true, true]);
+    expect(r.trace?.got).toBe(6);
+  });
+
+  test('a function that fails or never ends does not "return None" in the replay', async () => {
+    const bad = await solve('def sum_to(n):\n    x = 1\n    return x // 0\n', {
+      cases: [],
+      expects: [],
+      trace: [1],
+    });
+    expect(bad.trace?.steps.some((s) => 'ret' in s)).toBe(false);
+    expect(bad.trace?.error?.messageVi).toContain('chia cho 0');
+    const loop = await solve('def sum_to(n):\n    while True:\n        pass\n', {
+      cases: [],
+      expects: [],
+      trace: [1],
+      maxSteps: 100_000,
+      maxLines: 300,
+    });
+    expect(loop.trace?.stopped).toBe(true);
+    expect(loop.trace?.steps.some((s) => 'ret' in s)).toBe(false);
+  });
+
+  test('only the asked call returns in the replay, not a helper or a recursive call', async () => {
+    const r = await py.runProblem(
+      {
+        'main.py':
+          'def double(x):\n    return x * 2\ndef f(n):\n    if n == 0:\n        return 0\n    return double(1) + f(n - 1)\n',
+      },
+      'main.py',
+      { fn: 'f', cases: [], trace: [2] },
+    );
+    const rets = (r.trace?.steps ?? []).filter((s) => 'ret' in s);
+    expect(rets).toHaveLength(1);
+    expect(rets[0]).toMatchObject({ fn: 'f', ret: 4 });
+  });
+
+  test('a huge number against a decimal fails instead of breaking the run', async () => {
+    const r = await py.runProblem({ 'main.py': 'def f(x):\n    return 10 ** 400\n' }, 'main.py', {
+      fn: 'f',
+      cases: [[1]],
+      expects: [1.5],
+    });
+    expect(r.cases[0]?.ok).toBe(false);
+  });
+});
