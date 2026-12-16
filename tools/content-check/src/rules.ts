@@ -24,9 +24,12 @@ import {
   type GameTest,
   type Lesson,
   type OpenLesson,
+  type Problem,
+  TraceQuizPropsSchema,
 } from '@pyquest/content-schema';
 import {
   DEFAULT_STAGE,
+  MAX_TRACE_STEPS,
   type BlockNode,
   type PyRunner,
   type RunResult,
@@ -224,6 +227,84 @@ async function checkOpenLesson(lesson: OpenLesson, where: string, ctx: Ctx): Pro
     }
   }
   for (const ex of lesson.exercises ?? []) await checkExercise(ex, `${where}/${ex.id}`, ctx);
+  for (const p of lesson.problems ?? []) await checkProblem(p, `${where}/${p.id}`, ctx);
+  await checkProblemSlides(lesson, where, ctx);
+}
+
+/** The sample solution of a problem replayed with args, as a 🎞️ traceQuiz slide stores it. */
+export async function solutionTrace(py: PyRunner, p: Problem, args: unknown[]) {
+  const run = await py.runProblem({ 'main.py': p.solution }, 'main.py', {
+    fn: p.function,
+    cases: [],
+    trace: args,
+  });
+  return run.trace;
+}
+
+/**
+ * Rule 14 (ADR 0019): the solution passes every test and uses nothing forbidden; the starter fails at least one;
+ * the replay of the traced test is whole (≤ MAX_TRACE_STEPS steps) and ends.
+ */
+async function checkProblem(p: Problem, where: string, ctx: Ctx): Promise<void> {
+  const call = (code: string, trace?: unknown[]) =>
+    ctx.py.runProblem({ 'main.py': code }, 'main.py', {
+      fn: p.function,
+      cases: p.tests.map((t) => t.args),
+      expects: p.tests.map((t) => t.expect),
+      forbid: p.forbid ?? [],
+      ...(trace === undefined ? {} : { trace }),
+    });
+  const sol = await call(p.solution, p.tests[p.traceTest]?.args ?? []);
+  if (sol.error !== undefined) ctx.err(where, `solution fails to run: ${sol.error.raw}`);
+  if (sol.missing === true) ctx.err(where, `solution has no function ${p.function}`);
+  sol.cases.forEach((c, i) => {
+    if (c.ok !== true)
+      ctx.err(
+        where,
+        `solution fails test ${String(i)} (args ${JSON.stringify(p.tests[i]?.args)}): got ${JSON.stringify(c.got ?? c.error?.raw ?? 'nothing')}`,
+      );
+  });
+  if (sol.forbidden.length > 0)
+    ctx.err(where, `solution uses what it forbids: ${sol.forbidden.join(', ')}`);
+  if (sol.trace !== undefined && (sol.trace.truncated || sol.trace.stopped))
+    ctx.err(where, `the traced test needs more than ${String(MAX_TRACE_STEPS)} steps`);
+  const start = await call(p.starter);
+  if (
+    start.error === undefined &&
+    start.missing !== true &&
+    start.cases.every((c) => c.ok === true)
+  )
+    ctx.err(where, 'the starter already passes every test');
+}
+
+/** 🎞️ traceQuiz slides replay a problem of the lesson exactly as written down, then ask; 🧪 tryOwn needs its problem. */
+async function checkProblemSlides(lesson: OpenLesson, where: string, ctx: Ctx): Promise<void> {
+  for (const slide of lesson.steps.flatMap((s) => s.slides)) {
+    const w = slide.widget;
+    if (w?.kind === 'tryOwn' && lesson.playtestProblem === undefined)
+      ctx.err(where, `slide ${slide.id}: tryOwn needs the lesson's playtestProblem`);
+    if (w?.kind !== 'traceQuiz') continue;
+    const props = TraceQuizPropsSchema.safeParse(w.props);
+    if (!props.success) {
+      ctx.err(where, `slide ${slide.id}: traceQuiz props: ${props.error.message}`);
+      continue;
+    }
+    const p = lesson.problems?.find((x) => x.id === props.data.problem);
+    if (p === undefined) {
+      ctx.err(
+        where,
+        `slide ${slide.id}: traceQuiz problem "${props.data.problem}" is not in this lesson`,
+      );
+      continue;
+    }
+    if (slide.quiz === undefined)
+      ctx.err(where, `slide ${slide.id}: a traceQuiz slide needs its quiz`);
+    const trace = await solutionTrace(ctx.py, p, props.data.args);
+    if (JSON.stringify(trace?.steps) !== JSON.stringify(props.data.steps))
+      ctx.err(where, `slide ${slide.id}: traceQuiz steps are stale, run npm run content:traces`);
+    if (props.data.stopAt >= props.data.steps.length)
+      ctx.err(where, `slide ${slide.id}: traceQuiz stopAt is past the last step`);
+  }
 }
 
 /**

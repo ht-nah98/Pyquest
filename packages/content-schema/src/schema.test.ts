@@ -393,7 +393,13 @@ describe('ADR 0011: draft course, test keys and clicks, varCompare', () => {
 });
 
 test('maps.json: starters are required with unique ids, and the card is closed for children by default', () => {
-  const starter = { id: 'khu-vuon', title: '🌳 Khu vườn nhỏ', level: 1, code: 'x = 1', hint: 'Bấm ▶' };
+  const starter = {
+    id: 'khu-vuon',
+    title: '🌳 Khu vườn nhỏ',
+    level: 1,
+    code: 'x = 1',
+    hint: 'Bấm ▶',
+  };
   const maps = {
     stage: { width: 600, height: 600 },
     toolbox: ['pq_draw_map'],
@@ -417,7 +423,8 @@ describe('Tư Duy Code problems (ADR 0019)', () => {
     statement: 'Viết hàm sum_to(n) trả về 1 + 2 + … + n.',
     function: 'sum_to',
     starter: 'def sum_to(n):\n    return 0\n',
-    solution: 'def sum_to(n):\n    s = 0\n    for i in range(1, n + 1):\n        s = s + i\n    return s\n',
+    solution:
+      'def sum_to(n):\n    s = 0\n    for i in range(1, n + 1):\n        s = s + i\n    return s\n',
     tests: [
       { args: [3], expect: 6, shown: true },
       { args: [1], expect: 1, shown: true },
@@ -475,7 +482,7 @@ describe('Tư Duy Code problems (ADR 0019)', () => {
   });
 
   test('problems and block exercises do not mix; playtestProblem must exist', () => {
-    const both = { ...lesson(), exercises: (validLesson()['exercises'] as unknown[]) };
+    const both = { ...lesson(), exercises: validLesson()['exercises'] as unknown[] };
     expect(ok(both)).toBe(false);
     expect(ok({ ...lesson(), playtestProblem: 'nope' })).toBe(false);
   });
