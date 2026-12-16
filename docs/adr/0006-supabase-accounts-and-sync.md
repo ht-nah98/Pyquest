@@ -8,7 +8,7 @@ Bé không có email. Wi-Fi lớp có lúc chập chờn.
 
 ## Quyết định
 - **Dependency mới: `@supabase/supabase-js` 2.118.0** (MIT), chỉ trong `apps/web` (eslint cấm nó trong `packages/*`).
-- **Đăng nhập:** Supabase Auth email + mật khẩu. Bé: tên đăng nhập + PIN 6 số, email giả `<tên>@hs.pyquest.invalid`
+- **Đăng nhập:** Supabase Auth email + mật khẩu. Bé: tên đăng nhập + PIN 6 số (**thay bởi mật khẩu HLV đặt, ADR 0018**), email giả `<tên>@hs.pyquest.invalid`
   (miền `.invalid` không ai sở hữu, không gửi thư). HLV: email thật. Tự đăng ký tắt; chỉ HLV tạo tài khoản bé qua Edge
   Function `students` (khóa `service_role` chỉ có trong Supabase).
 - **Dữ liệu:** `profiles`, `lesson_states` (jsonb = `LessonState`), RLS: bé đọc/ghi dòng của mình, HLV đọc tất cả

@@ -23,7 +23,7 @@ PQ_HOST=1 tools/coach-dev.sh      # phục vụ bản HEAD ở cổng 5174, in r
 ## Hồ sơ và tiến độ
 
 - **Có Supabase** (`VITE_SUPABASE_URL` + `VITE_SUPABASE_PUBLISHABLE_KEY` trong `.env.local`, hoặc biến của repo trên
-  GitHub): bé đăng nhập bằng tên + PIN, tiến độ đồng bộ mọi máy (ADR 0006). Server LAN cũng dùng chế độ này, nên máy bé
+  GitHub): bé đăng nhập bằng tên + mật khẩu do HLV đặt (ADR 0018), tiến độ đồng bộ mọi máy (ADR 0006). Server LAN cũng dùng chế độ này, nên máy bé
   cần Internet để đăng nhập. Lớp không có Internet: chạy `VITE_SUPABASE_URL= PQ_HOST=1 tools/coach-dev.sh`.
 - **Không có Supabase:** hồ sơ (biệt danh + emoji) và tiến độ lưu trong IndexedDB của từng trình duyệt.
 - Hồ sơ HLV: mở mục "HLV" ở trang đầu, nhập `VITE_COACH_PIN` trong `apps/web/.env.local` (mẫu: `.env.example`). HLV mở
@@ -58,4 +58,5 @@ laptop, còn màn chiếu chỉ hiện slide).
   khoản đầu tiên không phải của bé thành HLV (trigger `on_new_user`); các tài khoản sau không có quyền gì.
 - **Tự đăng ký phải tắt:** Authentication → Sign In / Providers → "Allow new users to sign up" = off.
 - Gói Free tạm dừng project sau 7 ngày không ai dùng: vào Dashboard bấm Restore. App vẫn chạy trên máy (offline) trong lúc đó.
-- Bé quên PIN: HLV vào `/coach` → bấm tên bé → "Đặt PIN mới".
+- Bé quên mật khẩu: HLV vào `/coach` → bấm tên bé → 👁 ở dòng 🔑 Mật khẩu để đọc lại. Dòng đó báo "Chưa lưu" (tài
+  khoản tạo trước 16/12) thì gõ mật khẩu mới → Lưu.
