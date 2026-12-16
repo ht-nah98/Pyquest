@@ -1,4 +1,4 @@
-import type { Slide } from '@pyquest/content-schema';
+import type { OpenLesson, Slide } from '@pyquest/content-schema';
 import { catalog, type CatalogCourse } from '../../content/catalog';
 import type { LessonState } from '../../storage/store';
 import { AssetPicker } from './widgets/AssetPicker';
@@ -6,10 +6,13 @@ import { Flipbook } from './widgets/Flipbook';
 import { Gravity } from './widgets/Gravity';
 import { Grid } from './widgets/Grid';
 import { RoadmapBuilder } from './widgets/RoadmapBuilder';
+import { TraceQuiz } from './widgets/TraceQuiz';
+import { TryOwn } from './widgets/TryOwn';
 import { isWide, SampleGame } from './widgets/SampleGame';
 
 export type WidgetContext = {
   course: CatalogCourse;
+  lesson: OpenLesson;
   state: LessonState;
   update: (patch: Partial<LessonState>) => void;
 };
@@ -83,6 +86,18 @@ export function SlideView({
           />
         )}
         {slide.widget?.kind === 'grid' && <Grid />}
+        {slide.widget?.kind === 'traceQuiz' && (
+          <TraceQuiz lesson={ctx.lesson} props={slide.widget.props} big={big} />
+        )}
+        {slide.widget?.kind === 'tryOwn' && (
+          <TryOwn
+            lesson={ctx.lesson}
+            slideId={slide.id}
+            state={ctx.state}
+            update={ctx.update}
+            big={big}
+          />
+        )}
         {slide.widget?.kind === 'gravity' && <Gravity />}
         {slide.widget?.kind === 'flipbook' && <Flipbook />}
         {slide.widget?.kind === 'assetPicker' && (

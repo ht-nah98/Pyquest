@@ -69,3 +69,22 @@
     outline-offset: 2px;
   }
 }
+
+/* Tư Duy Code: a variable box that just changed flashes yellow (ADR 0019). */
+@keyframes pq-flash {
+  from {
+    background-color: var(--color-sun);
+  }
+  to {
+    background-color: var(--color-white);
+  }
+}
+.pq-flash {
+  animation: pq-flash 0.9s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pq-flash {
+    animation: none;
+    background-color: var(--color-sun);
+  }
+}

@@ -1,0 +1,50 @@
+import type { TraceStep } from '@pyquest/runtime';
+import { describe, expect, test } from 'vitest';
+import { boxOrder, callText, changedAt, formatVal, paramsOf, parseArg } from './values';
+
+describe('values in the replay', () => {
+  test('as Python prints them', () => {
+    expect(formatVal(3)).toBe('3');
+    expect(formatVal(true)).toBe('True');
+    expect(formatVal(null)).toBe('None');
+    expect(formatVal('ab')).toBe('"ab"');
+    expect(formatVal([1, [2, 'x']])).toBe('[1, [2, "x"]]');
+    expect(formatVal({ repr: "{'a': 1}" })).toBe("{'a': 1}");
+    expect(callText('sum_to', [3, false])).toBe('sum_to(3, False)');
+  });
+
+  const steps: TraceStep[] = [
+    { line: 2, fn: 'f', vars: { n: 3 } },
+    { line: 3, fn: 'f', vars: { n: 3, s: 0 } },
+    { line: 4, fn: 'f', vars: { n: 3, s: 0, i: 1 } },
+    { line: 3, fn: 'f', vars: { n: 3, s: 1, i: 1 } },
+  ];
+
+  test('what changed since the step before', () => {
+    expect([...changedAt(steps, 0)]).toEqual(['n']);
+    expect([...changedAt(steps, 1)]).toEqual(['s']);
+    expect([...changedAt(steps, 3)]).toEqual(['s']);
+  });
+
+  test('boxes keep the order the variables first appear in', () => {
+    expect(boxOrder(steps)).toEqual(['n', 's', 'i']);
+  });
+});
+
+describe('🧪 what the child types', () => {
+  test('parameters of the function', () => {
+    expect(paramsOf('def f(a, b=2):\n    pass', 'f')).toEqual(['a', 'b']);
+    expect(paramsOf('def f():\n    pass', 'f')).toEqual([]);
+  });
+
+  test('numbers, True/False, words, lists; anything else is not a value', () => {
+    expect(parseArg(' 12 ')).toBe(12);
+    expect(parseArg('-2.5')).toBe(-2.5);
+    expect(parseArg('True')).toBe(true);
+    expect(parseArg("'mèo'")).toBe('mèo');
+    expect(parseArg('[1, 2, True]')).toEqual([1, 2, true]);
+    expect(parseArg('mèo')).toBeUndefined();
+    expect(parseArg('')).toBeUndefined();
+    expect(parseArg('[1,')).toBeUndefined();
+  });
+});

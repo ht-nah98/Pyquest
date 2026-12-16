@@ -1,4 +1,12 @@
-import type { BlockTree, Files, GameInput, RunResult, StageSize } from '@pyquest/runtime';
+import type {
+  BlockTree,
+  Files,
+  GameInput,
+  ProblemCall,
+  ProblemRun,
+  RunResult,
+  StageSize,
+} from '@pyquest/runtime';
 import { DEFAULT_STAGE } from '@pyquest/runtime';
 import { useSyncExternalStore } from 'react';
 import type { WorkerReply, WorkerRequest } from './protocol';
@@ -8,7 +16,8 @@ export type PyStatus = 'idle' | 'loading' | 'ready' | 'running' | 'failed';
 type RunCall = { stage?: StageSize; seed?: number; maxEvents?: number };
 type GameCall = { stage?: StageSize; seed?: number };
 
-type Pending = { resolve: (v: RunResult | BlockTree) => void; reject: (e: Error) => void };
+type Reply = RunResult | BlockTree | ProblemRun;
+type Pending = { resolve: (v: Reply) => void; reject: (e: Error) => void };
 type Body<K> = K extends WorkerRequest ? Omit<K, 'id'> : never;
 
 /**
@@ -98,7 +107,7 @@ export class PyClient {
     return this.readyPromise;
   }
 
-  private async call(body: Body<WorkerRequest>): Promise<RunResult | BlockTree> {
+  private async call(body: Body<WorkerRequest>): Promise<Reply> {
     await this.warmUp();
     const worker = this.worker;
     if (worker === null) throw new Error('stopped');
@@ -132,6 +141,11 @@ export class PyClient {
     if (this.worker !== this.gameWorker)
       return Promise.reject(new Error('the worker of this game is gone'));
     return this.call({ kind: 'step', input }) as Promise<RunResult>;
+  }
+
+  /** Tư Duy Code (ADR 0019): the child's function, once per test, and one call replayed step by step. */
+  runProblem(files: Files, main: string, call: ProblemCall): Promise<ProblemRun> {
+    return this.call({ kind: 'problem', files, main, call }) as Promise<ProblemRun>;
   }
 
   parse(source: string): Promise<BlockTree> {

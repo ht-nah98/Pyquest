@@ -9,6 +9,7 @@ import { flatten, STEP_ICON, STEP_LABEL, type FlatSlide } from './flatten';
 import { presentChannel } from './presentChannel';
 import { SlideView } from './SlideView';
 import { SlideProgress, StepBar } from './StepBar';
+import { TRIES_NEEDED, triesKey } from './widgets/TryOwn';
 
 /**
  * A lesson's slides in one of two modes (pedagogy/lesson-rhythm.md):
@@ -50,9 +51,15 @@ export function LessonSlides() {
   const quiz = current?.slide.quiz;
   const quizOk = quiz === undefined || state?.quizAnswers[current?.slide.id ?? ''] === quiz.answer;
   const lastOfCode =
-    current?.kind === 'code' && flat[index + 1]?.kind !== 'code' && lesson?.exercises !== undefined;
+    current?.kind === 'code' &&
+    flat[index + 1]?.kind !== 'code' &&
+    (lesson?.exercises !== undefined || lesson?.problems !== undefined);
   const codeOk = !lastOfCode || state?.doneSteps.includes('code') === true;
-  const canNext = present || isCoach || (quizOk && codeOk);
+  // 🧪 Tư Duy Code's playtest: a few tries of the child's own function (ADR 0019).
+  const tryOk =
+    current?.slide.widget?.kind !== 'tryOwn' ||
+    (state?.quizAnswers[triesKey(current.slide.id)] ?? 0) >= TRIES_NEEDED;
+  const canNext = present || isCoach || (quizOk && codeOk && tryOk);
   const isLast = index === flat.length - 1;
 
   useEffect(() => {
@@ -95,6 +102,7 @@ export function LessonSlides() {
   }
   if (state === null || current === undefined) return null;
 
+  const hasCode = lesson.exercises !== undefined || lesson.problems !== undefined;
   const finish = () => {
     update({ done: true, doneSteps: lesson.steps.map((s) => s.kind) });
     void navigate(`/c/${course.id}`);
@@ -148,7 +156,7 @@ export function LessonSlides() {
             key={current.slide.id}
             slide={current.slide}
             big={present}
-            ctx={{ course, state, update }}
+            ctx={{ course, lesson, state, update }}
             answer={state.quizAnswers[current.slide.id]}
             onAnswer={(i) => {
               update((s) => ({ quizAnswers: { ...s.quizAnswers, [current.slide.id]: i } }));
@@ -163,7 +171,7 @@ export function LessonSlides() {
               go(i);
               setMenuOpen(false);
             }}
-            codeHref={lesson.exercises === undefined ? undefined : `/l/${lessonId}/code`}
+            codeHref={hasCode ? `/l/${lessonId}/code` : undefined}
           />
         )}
       </main>
@@ -189,7 +197,7 @@ export function LessonSlides() {
             {index + 1}/{flat.length}
           </span>
         </div>
-        {current.kind === 'code' && lesson.exercises !== undefined && (
+        {current.kind === 'code' && hasCode && (
           <Link to={`/l/${lessonId}/code`} data-testid="to-code">
             <Button tone="sun" className="text-xl">
               🐍 Sang màn code
@@ -221,6 +229,11 @@ export function LessonSlides() {
         )}
         {!codeOk && !isCoach && (
           <span className="text-ink-soft">Làm xong phần code để đi tiếp.</span>
+        )}
+        {!tryOk && !isCoach && (
+          <span className="text-ink-soft" data-testid="try-needed">
+            Thử hàm của em {TRIES_NEEDED} lần để xong bài.
+          </span>
         )}
         {present && (
           <span className="absolute bottom-1 right-3 text-xs text-ink-soft">
