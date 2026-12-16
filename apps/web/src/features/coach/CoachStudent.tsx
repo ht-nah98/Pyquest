@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { cleanPassword, isPassword } from '../../cloud/password';
 import { catalog } from '../../content/catalog';
 import type { LessonState } from '../../storage/store';
 import { Button } from '../../ui/Button';
 import { DraftTag } from '../../ui/DraftTag';
 import { Panel } from '../../ui/Panel';
 import { TopBar } from '../../ui/TopBar';
-import { lessonsOf, listStudents, manage, type Student } from './coachApi';
-import { randomPin } from './CoachHome';
+import { lessonsOf, listStudents, manage, passwordOf, type Student } from './coachApi';
 import { drawingsOf, MAP_SHELF } from '../studio/drawings';
 
 const when = (ms: number) =>
@@ -18,21 +18,25 @@ const when = (ms: number) =>
     minute: '2-digit',
   });
 
-/** One child: every lesson with its exercises (✓ done), new PIN, remove. */
+/** One child: every lesson with its exercises (✓ done), their password (hidden until asked), remove. */
 export function CoachStudent() {
   const { userId = '' } = useParams();
   const navigate = useNavigate();
   const [student, setStudent] = useState<Student | null | undefined>(undefined);
   const [states, setStates] = useState<Map<string, { state: LessonState; at: number }>>(new Map());
-  const [pin, setPin] = useState(randomPin);
+  /** undefined: loading; null: never kept (account made before ADR 0018). */
+  const [password, setPassword] = useState<string | null | undefined>(undefined);
+  const [shown, setShown] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    Promise.all([listStudents(), lessonsOf(userId)])
-      .then(([list, rows]) => {
+    Promise.all([listStudents(), lessonsOf(userId), passwordOf(userId)])
+      .then(([list, rows, kept]) => {
         if (!alive) return;
         setStudent(list.find((s) => s.id === userId) ?? null);
+        setPassword(kept);
         setStates(new Map(rows.map((r) => [r.lessonId, { state: r.state, at: r.at }])));
       })
       .catch(() => {
@@ -50,10 +54,16 @@ export function CoachStudent() {
   const drawings = drawingsOf(rowStates);
   const maps = drawingsOf(rowStates, MAP_SHELF);
 
-  const setNewPin = async () => {
-    const err = await manage({ action: 'setPin', userId, pin });
-    setMsg(err ?? `PIN mới của ${student.nickname}: ${pin}. Ghi lại đưa bé.`);
-    if (err === null) setPin(randomPin());
+  const saveNewPassword = async () => {
+    const err = await manage({ action: 'setPassword', userId, password: newPassword });
+    if (err !== null) {
+      setMsg(err);
+      return;
+    }
+    setMsg(`Đã lưu mật khẩu mới của ${student.nickname}: ${newPassword}.`);
+    setPassword(newPassword);
+    setShown(true);
+    setNewPassword('');
   };
 
   const remove = async () => {
@@ -157,24 +167,57 @@ export function CoachStudent() {
           </Panel>
         )}
         <Panel className="flex flex-wrap items-center gap-3 p-4">
-          <span className="font-display text-lg">🔑 PIN mới</span>
-          <input
-            value={pin}
-            onChange={(e) => {
-              setPin(e.target.value.replace(/\D/g, '').slice(0, 6));
-            }}
-            inputMode="numeric"
-            className="min-h-11 w-28 rounded-[10px] border-2 border-ink bg-white px-3 font-code tracking-widest"
-          />
-          <Button
-            tone="brand"
-            disabled={pin.length !== 6}
-            onClick={() => void setNewPin()}
-            data-testid="set-pin"
-          >
-            Đặt PIN mới
-          </Button>
+          <span className="font-display text-lg" data-testid="student-password">
+            🔑 Mật khẩu:{' '}
+            {password === undefined ? (
+              '…'
+            ) : password === null ? (
+              <span className="text-ink-soft">Chưa lưu. Đặt mật khẩu mới để xem lại được.</span>
+            ) : (
+              <span className="font-code">{shown ? password : '••••••'}</span>
+            )}
+          </span>
+          {typeof password === 'string' && (
+            <Button
+              title={shown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+              onClick={() => {
+                setShown(!shown);
+              }}
+              data-testid="show-password"
+            >
+              {shown ? '🙈' : '👁'}
+            </Button>
+          )}
           <span className="flex-1" />
+          <form
+            className="flex items-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void saveNewPassword();
+            }}
+          >
+            <input
+              value={newPassword}
+              onChange={(e) => {
+                setNewPassword(cleanPassword(e.target.value));
+              }}
+              autoCapitalize="none"
+              autoCorrect="off"
+              autoComplete="off"
+              placeholder="Mật khẩu mới"
+              aria-label="Mật khẩu mới (6–20 chữ, số)"
+              className="min-h-11 w-40 rounded-[10px] border-2 border-ink bg-white px-3 font-code"
+              data-testid="new-password"
+            />
+            <Button
+              tone="brand"
+              type="submit"
+              disabled={!isPassword(newPassword)}
+              data-testid="set-password"
+            >
+              Lưu
+            </Button>
+          </form>
           <Button tone="oops" onClick={() => void remove()} data-testid="remove-student">
             Xóa tài khoản
           </Button>

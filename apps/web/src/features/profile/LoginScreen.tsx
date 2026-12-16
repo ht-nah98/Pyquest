@@ -3,23 +3,24 @@ import { useNavigate } from 'react-router';
 import { useSession } from '../../app/session';
 import { signInCoach, signInStudent, type SignInError } from '../../cloud/auth';
 import { cloud } from '../../cloud/client';
+import { cleanPassword, isPassword } from '../../cloud/password';
 import { Button } from '../../ui/Button';
 import { Panel } from '../../ui/Panel';
 
 const SAY: Record<SignInError, string> = {
-  wrong: 'Tên đăng nhập hoặc PIN chưa đúng. Hỏi thầy nếu em quên.',
+  wrong: 'Tên đăng nhập hoặc mật khẩu chưa đúng. Hỏi thầy nếu em quên.',
   offline: 'Chưa có mạng. Kết nối Wi-Fi rồi thử lại nhé.',
   'no-profile': 'Tài khoản này chưa được cấp quyền vào lớp.',
 };
 
 const input = 'min-h-11 w-full rounded-[10px] border-2 border-ink bg-white px-3 text-lg';
 
-/** Cloud mode: the child signs in with the name and 6-digit PIN the coach gave; the coach with e-mail. */
+/** Cloud mode: the child signs in with the name and password the coach gave; the coach with e-mail. */
 export function LoginScreen() {
   const { setProfile } = useSession();
   const navigate = useNavigate();
   const [login, setLogin] = useState('');
-  const [pin, setPin] = useState('');
+  const [childPassword, setChildPassword] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [coachOpen, setCoachOpen] = useState(false);
@@ -41,7 +42,6 @@ export function LoginScreen() {
 
   if (cloud === null) return null;
   const db = cloud;
-  const pinOk = /^\d{6}$/.test(pin);
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-4 py-10">
@@ -58,7 +58,7 @@ export function LoginScreen() {
           className="flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault();
-            void go(() => signInStudent(db, login, pin));
+            void go(() => signInStudent(db, login, childPassword));
           }}
         >
           <label>
@@ -77,25 +77,25 @@ export function LoginScreen() {
             />
           </label>
           <label>
-            <span className="mb-1 block text-ink-soft">Mã PIN (6 số)</span>
+            <span className="mb-1 block text-ink-soft">Mật khẩu</span>
             <input
               type="password"
-              inputMode="numeric"
+              autoCapitalize="none"
+              autoCorrect="off"
               autoComplete="current-password"
-              maxLength={6}
-              value={pin}
+              value={childPassword}
               onChange={(e) => {
-                setPin(e.target.value.replace(/\D/g, ''));
+                setChildPassword(cleanPassword(e.target.value));
               }}
-              className={`${input} tracking-[0.4em]`}
+              className={`${input} tracking-[0.2em]`}
               placeholder="••••••"
-              data-testid="login-pin"
+              data-testid="login-password"
             />
           </label>
           <Button
             tone="go"
             type="submit"
-            disabled={busy || login.length < 2 || !pinOk}
+            disabled={busy || login.length < 2 || !isPassword(childPassword)}
             className="text-xl"
             data-testid="login-go"
           >

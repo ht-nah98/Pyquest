@@ -3,6 +3,9 @@ import type { BrowserContext, Route } from '@playwright/test';
 /** Must match FAKE_SUPABASE in playwright.config.ts. */
 export const FAKE = 'https://pq-fake.supabase.co';
 const DOMAIN = 'hs.pyquest.invalid';
+/** Same rule as the students Edge Function. */
+const PASSWORD = /^[a-z0-9]{6,20}$/;
+const PASSWORD_MSG = 'Mật khẩu: 6–20 chữ thường không dấu hoặc số';
 
 type User = { id: string; email: string; password: string };
 type ProfileRow = {
@@ -25,6 +28,8 @@ export class FakeSupabase {
   users: User[] = [];
   profiles: ProfileRow[] = [];
   lessons = new Map<string, LessonRow>();
+  /** student_passwords: the coach-only readable copy (ADR 0018). */
+  passwords = new Map<string, string>();
   private n = 0;
 
   private id() {
@@ -41,6 +46,20 @@ export class FakeSupabase {
       nickname: 'HLV',
       avatar: '🧑‍🏫',
       role: 'coach',
+      created_at: new Date().toISOString(),
+    });
+  }
+
+  /** A student made before passwords were kept: signs in, but has no readable copy. */
+  addStudent(login: string, nickname: string, password: string) {
+    const id = this.id();
+    this.users.push({ id, email: `${login}@${DOMAIN}`, password });
+    this.profiles.push({
+      id,
+      login,
+      nickname,
+      avatar: '🐣',
+      role: 'student',
       created_at: new Date().toISOString(),
     });
   }
@@ -171,6 +190,16 @@ export class FakeSupabase {
           : this.json(route, 406, { code: 'PGRST116' })
         : this.json(route, 200, rows);
     }
+    if (table === 'student_passwords' && req.method() === 'GET') {
+      const rows = coach
+        ? [...this.passwords].map(([user_id, password]) => ({ user_id, password })).filter(match)
+        : [];
+      return one
+        ? rows[0]
+          ? this.json(route, 200, rows[0])
+          : this.json(route, 406, { code: 'PGRST116' })
+        : this.json(route, 200, rows);
+    }
     if (table === 'lesson_states' && req.method() === 'POST') {
       const body = req.postDataJSON() as LessonRow | LessonRow[];
       for (const r of Array.isArray(body) ? body : [body]) {
@@ -190,16 +219,17 @@ export class FakeSupabase {
       login?: string;
       nickname?: string;
       avatar?: string;
-      pin?: string;
+      password?: string;
       userId?: string;
     };
     if (b.action === 'create') {
-      if (!/^\d{6}$/.test(b.pin ?? ''))
-        return this.json(route, 400, { error: 'pin', message: 'PIN gồm đúng 6 chữ số' });
+      if (!PASSWORD.test(b.password ?? ''))
+        return this.json(route, 400, { error: 'password', message: PASSWORD_MSG });
       if (this.profiles.some((p) => p.login === b.login))
         return this.json(route, 409, { error: 'taken', message: 'Tên đăng nhập này đã có' });
       const id = this.id();
-      this.users.push({ id, email: `${b.login ?? ''}@${DOMAIN}`, password: b.pin ?? '' });
+      this.users.push({ id, email: `${b.login ?? ''}@${DOMAIN}`, password: b.password ?? '' });
+      this.passwords.set(id, b.password ?? '');
       this.profiles.push({
         id,
         login: b.login ?? '',
@@ -212,8 +242,11 @@ export class FakeSupabase {
     }
     const u = this.users.find((x) => x.id === b.userId);
     if (u === undefined) return this.json(route, 404, { error: 'student' });
-    if (b.action === 'setPin') {
-      u.password = b.pin ?? '';
+    if (b.action === 'setPassword') {
+      if (!PASSWORD.test(b.password ?? ''))
+        return this.json(route, 400, { error: 'password', message: PASSWORD_MSG });
+      u.password = b.password ?? '';
+      this.passwords.set(u.id, u.password);
       return this.json(route, 200, { ok: true });
     }
     return this.json(route, 400, { error: 'action' });

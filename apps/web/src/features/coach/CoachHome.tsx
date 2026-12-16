@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { cleanPassword, isPassword } from '../../cloud/password';
 import { catalog } from '../../content/catalog';
 import type { LessonState } from '../../storage/store';
 import { Button } from '../../ui/Button';
@@ -13,8 +14,6 @@ const AVATARS = ['🦊', '🐼', '🐯', '🦉', '🐸', '🐙', '🦄', '🐲']
 const input = 'min-h-11 rounded-[10px] border-2 border-ink bg-white px-3';
 
 /** getRandomValues works over plain-http LAN too (unlike randomUUID). */
-export const randomPin = () =>
-  Array.from(crypto.getRandomValues(new Uint32Array(6)), (n) => String(n % 10)).join('');
 
 /** 👥 The coach's class: who is where in the course, and the account tools (spec 2026-11-05 §5). */
 export function CoachHome() {
@@ -152,13 +151,13 @@ function AddStudent({ onAdded }: { onAdded: () => void }) {
   const [login, setLogin] = useState('');
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState(AVATARS[0] ?? '🦊');
-  const [pin, setPin] = useState(randomPin);
+  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const add = async () => {
     setBusy(true);
-    const err = await manage({ action: 'create', login, nickname, avatar, pin });
+    const err = await manage({ action: 'create', login, nickname, avatar, password });
     setBusy(false);
     if (err !== null) {
       setMsg({ ok: false, text: err });
@@ -166,11 +165,11 @@ function AddStudent({ onAdded }: { onAdded: () => void }) {
     }
     setMsg({
       ok: true,
-      text: `Đã tạo! Đưa bé: tên đăng nhập "${login}", PIN ${pin}. Ghi lại ngay nhé.`,
+      text: `Đã tạo! Đưa bé: tên đăng nhập "${login}", mật khẩu ${password}. Xem lại được ở trang của bé.`,
     });
     setLogin('');
     setNickname('');
-    setPin(randomPin());
+    setPassword('');
     onAdded();
   };
 
@@ -211,26 +210,19 @@ function AddStudent({ onAdded }: { onAdded: () => void }) {
           />
         </label>
         <label>
-          <span className="mb-1 block text-sm text-ink-soft">PIN</span>
-          <span className="flex gap-1">
-            <input
-              value={pin}
-              onChange={(e) => {
-                setPin(e.target.value.replace(/\D/g, '').slice(0, 6));
-              }}
-              inputMode="numeric"
-              className={`${input} w-28 font-code tracking-widest`}
-              data-testid="new-pin"
-            />
-            <Button
-              title="PIN ngẫu nhiên"
-              onClick={() => {
-                setPin(randomPin());
-              }}
-            >
-              🎲
-            </Button>
-          </span>
+          <span className="mb-1 block text-sm text-ink-soft">Mật khẩu (6–20 chữ, số)</span>
+          <input
+            value={password}
+            onChange={(e) => {
+              setPassword(cleanPassword(e.target.value));
+            }}
+            autoCapitalize="none"
+            autoCorrect="off"
+            autoComplete="off"
+            className={`${input} w-40 font-code`}
+            placeholder="minh2015"
+            data-testid="new-password"
+          />
         </label>
         <div className="flex gap-1" role="radiogroup" aria-label="Hình đại diện">
           {AVATARS.map((a) => (
@@ -251,7 +243,7 @@ function AddStudent({ onAdded }: { onAdded: () => void }) {
         <Button
           tone="go"
           type="submit"
-          disabled={busy || login.length < 2 || nickname.trim() === '' || pin.length !== 6}
+          disabled={busy || login.length < 2 || nickname.trim() === '' || !isPassword(password)}
           data-testid="new-go"
         >
           {busy ? 'Đang tạo…' : 'Tạo tài khoản'}
