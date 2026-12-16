@@ -13,12 +13,21 @@ import { workOf } from '../code/exercises';
 import { liveDrawing, MAIN, MAP_SHELF, rowOf } from '../studio/drawings';
 import { isGameCode } from '../studio/workshop';
 import { lessonsOf } from './coachApi';
+import { CoachProblem } from '../problem/CoachProblem';
 
 /**
  * A child's code for one exercise, or one drawing of the 🎨 Xưởng vẽ (/studio/:drawingId), read-only,
  * with ▶ to see what it draws. The coach cannot change it.
  */
 export function CoachCode() {
+  const { lessonId, drawingId, mapId } = useParams();
+  // Tư Duy Code (ADR 0019): a problem is read and graded, not drawn.
+  if (lessonId !== undefined && drawingId === undefined && mapId === undefined)
+    if (catalog.openLesson(lessonId)?.problems !== undefined) return <CoachProblem />;
+  return <CoachCodeView />;
+}
+
+function CoachCodeView() {
   const { userId = '', lessonId: lessonParam = '', drawingId, mapId } = useParams();
   const [params] = useSearchParams();
   const isMap = mapId !== undefined;
