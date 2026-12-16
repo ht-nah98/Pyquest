@@ -10,6 +10,9 @@
 | Code | `code` | khối ⇄ Python, chấm mục tiêu tự động | khi bài có code |
 | Chơi thử & chỉnh | `playtest` | chạy toàn màn hình, chỉnh số, đánh dấu lộ trình | **có** |
 
+Khóa Tư Duy Code (ADR 0019) giữ nhịp này cho mỗi chủ đề: Hiểu (có slide 🎞️ đoán bước tiếp theo) → Code (bài toán
+chấm bằng test) → Chơi thử (🧪 bé tự đặt dữ liệu, đoán, xem hàm của mình chạy).
+
 Lý do: HLV muốn dạy **tư duy làm sản phẩm**, không chỉ code (spec §1). Schema chặn bài thiếu `understand` hoặc
 `playtest`.
 

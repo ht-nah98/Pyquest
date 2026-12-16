@@ -115,3 +115,5 @@ Chức năng có ở nhiều màn là **một component**. Thêm màn mới thì
 | Chơi toàn màn hình `/l/:id/play` (`PlayFrame`) | không | không | không `coords` | Chơi lại, ✕ Về code |
 | HLV chơi thử game đang làm `/coach/prototype` (`PlayFrame`), **chỉ dev server** | không | không | không `coords`, 600 × 600 | Chơi lại, ✕ Về |
 | HLV xem code `/coach/s/…` | chỉ xem chữ | ▶ Chạy code của bé | `coords` | — |
+| Giải bài (Tư Duy Code) `/l/:id/code` khi bài có `problems` (`ProblemScreen`, ADR 0019) | không khối; chỉ 🐍 code (`PythonPane`) | có, nhãn ▶ Chạy thử | không; thay bằng 👀 Xem code chạy (`TraceView`) | ✓ Nộp, chấm từng bộ, 💡 Gợi ý, chọn bộ dữ liệu, 👀 Xem code chạy với bộ này |
+| HLV xem bài toán `/coach/s/…/l/:id` (`CoachProblem`) | chỉ xem chữ | ▶ Chạy mọi bộ test | không; `TraceView` | — |

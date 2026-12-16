@@ -42,3 +42,9 @@
 | Bản đồ | dòng tiến độ `map:<id>`, `state.studio` | một bản đồ của bé: tên, code, khối |
 | Ô (bản đồ) | một chữ trong `draw_map`, 30 × 30 | nền C D N G R; vật T X H B S L P U F K Y O (ADR 0017) |
 | Thử thách | `studio.challenges` | 💡 ý tưởng để vẽ trong Xưởng vẽ (đề + gợi ý), không có mục tiêu chấm |
+| Bài toán (Tư Duy Code) | `Problem` / `lesson.problems` | bài "viết hàm": đề, ví dụ, test ẩn; không có khối (ADR 0019) |
+| Bộ dữ liệu / test | `Problem.tests[]` (`args`, `expect`, `shown`) | một lần máy gọi hàm của bé và chờ một kết quả; `shown` = ví dụ bé thấy |
+| Chạy thử / Nộp | `ProblemScreen` | ▶ Chạy thử chỉ chạy ví dụ; ✓ Nộp chạy mọi bộ, qua hết là xong bài |
+| Xem code chạy | `TraceView`, `runProblem({ trace })` | phát lại từng bước hàm của bé: hộp biến, dòng sắp chạy, giá trị trả về |
+| Thử thách 🏆 | `Problem.level === 3` | bài khó thêm, không chặn bé đi tiếp |
+| Lệnh bị cấm | `Problem.forbid` | tên bé không được dùng trong bài, ví dụ `str` ở chủ đề chữ số |

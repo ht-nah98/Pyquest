@@ -640,7 +640,7 @@ def draw():
   });
 });
 
-describe('Tư Duy Code problems (rule 14, ADR 0019)', () => {
+describe('Tư Duy Code problems (rule 15, ADR 0019)', () => {
   const SOLUTION = 'def double(n):\n    r = n * 2\n    return r\n';
   const problem = (over: Record<string, unknown> = {}) => ({
     id: 'l00-p1',

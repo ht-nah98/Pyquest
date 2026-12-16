@@ -93,6 +93,9 @@ qua khối rồi về lại code không đổi và chạy không lỗi trên sâ
 14. `content/maps/maps.json` (🗺️ Bản đồ phiêu lưu, ADR 0017) hợp lệ; mỗi mẫu bản đồ có `def update():`, đi qua khối
 rồi về lại code không đổi, chỉ dùng khối thật có trong `toolbox`, và chơi 60 khung đứng yên rồi 60 khung giữ ➡️ không lỗi.
 Hình trong `pictureGroups` có trong kho và có `label`. Bản đồ 3 dòng chữ trở lên, dài bằng nhau, giữ mỗi dòng một hàng.
+15. Bài toán (`problems`, ADR 0019): lời giải qua mọi test và không dùng tên trong `forbid`; code khởi đầu trượt ít nhất
+một test; lần chạy `traceTest` ≤ 500 bước. Slide `traceQuiz` có `quiz`, bài toán của nó nằm trong bài, `steps` khớp lần
+chạy lại (`npm run content:traces` ghi lại), `stopAt` trước bước cuối. Slide `tryOwn` cần `playtestProblem`.
 Thêm tệp mới trong `content/` thì khởi động lại `npm run dev` (AGENTS.md §9.3).
 
 ## Bài tập (ADR 0005)
@@ -106,3 +109,18 @@ nhé", nên `toolbox` phải có **mọi khối** mà code khởi đầu và l�
 `mob["hp"] -= 1`, `abs(a - b)`. Bảng nhiều dòng (`SKILLS = {` …), `mobs[0]["x"]`, so sánh nối `0 <= x < 600` là code chữ, vẫn
 qua luật 9. Muốn bé kéo được thì lấy phần tử ra biến trước: `mob = mobs[0]`.
 
+## Bài toán: khóa Tư Duy Code (ADR 0019)
+
+Bài có `problems` thay cho `exercises`, không có khối. Mỗi chủ đề là một bài: **Hiểu** (slide, một slide 🎞️ `traceQuiz`
+cho bé đoán bước tiếp theo) → **Code** (khoảng 10 bài toán) → **Chơi thử** (slide 🧪 `tryOwn` trên `playtestProblem`).
+
+- `id` dạng `<id bài>-pK` (`t03-p1`), `title` ≤ 60, `statement` ≤ 280: nói rõ tên hàm, nhận gì, trả về gì, kèm một ví dụ.
+- `function` là tên hàm **tiếng Anh** (`sum_to`, `digit_sum`); `starter` chỉ có `def` và một `return` sai (`return 0`).
+- `tests`: ≥ 5 bộ, đúng 2 bộ `"shown": true` (ví dụ trong đề). Bộ ẩn nên thử **ranh giới**: 0, 1, số âm, đúng mốc (120
+  cm, điểm 8), số lớn. `expect` phải là thứ lời giải thật trả về: chạy lời giải để lấy, đừng tính tay.
+- `level`: 1–2 ★ là bài phải làm, mở lần lượt; 3 ★ là 🏆 thử thách, không chặn. Mỗi bài chỉ thêm **một** ý mới.
+- Lời giải viết thành nhiều dòng có biến (`s = 0`, `s = s + i`) để 👀 Xem code chạy có hộp mà nhìn.
+- `forbid`: tên bé không được dùng, ví dụ `["str"]` cả chủ đề chữ số (HLV quyết: tách chữ số bằng `%` và `//`).
+- Slide `traceQuiz`: `props` = `{ problem, args, stopAt, steps }`; viết `steps: []`, chạy `npm run content:traces`, chọn
+  `stopAt` là bước ngay trước chỗ biến đổi, rồi viết quiz hỏi giá trị mới. Chạy prettier trên tệp vừa ghi.
+- Khóa mới để `draft: true` tới khi HLV đọc lại và dạy thử.
