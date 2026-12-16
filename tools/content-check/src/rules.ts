@@ -242,7 +242,7 @@ export async function solutionTrace(py: PyRunner, p: Problem, args: unknown[]) {
 }
 
 /**
- * Rule 14 (ADR 0019): the solution passes every test and uses nothing forbidden; the starter fails at least one;
+ * Rule 15 (ADR 0019): the solution passes every test and uses nothing forbidden; the starter fails at least one;
  * the replay of the traced test is whole (≤ MAX_TRACE_STEPS steps) and ends.
  */
 async function checkProblem(p: Problem, where: string, ctx: Ctx): Promise<void> {
