@@ -11,12 +11,19 @@ import {
   type DrawEvent,
   type Files,
   type GameInput,
+  type ProblemCall,
+  type ProblemRun,
+  type RunError,
   type RunOptions,
   type RunResult,
   type StageSize,
 } from './types';
 
 const DEFAULT_MAX_LINES = 1_000_000;
+/** A problem's function, once per test: far more than any level 1 solution needs, small enough to stop fast. */
+const PROBLEM_MAX_LINES = 200_000;
+/** The replay keeps at most this many steps (spec 2026-12-16 §5.2). */
+export const MAX_TRACE_STEPS = 500;
 const SITE = '/home/pyodide/pqlib';
 
 type RawResult = {
@@ -38,6 +45,7 @@ export class PyRunner {
     private readonly stepFn: HostFn,
     private readonly toBlocksFn: HostFn,
     private readonly setAssetsFn: HostFn,
+    private readonly runProblemFn: HostFn,
   ) {}
 
   /** The picture names in the library, so draw_image can check a path. */
@@ -76,6 +84,7 @@ export class PyRunner {
       pick('step'),
       toBlocks,
       pick('set_assets'),
+      pick('run_problem'),
     );
   }
 
@@ -108,6 +117,25 @@ export class PyRunner {
     return Promise.resolve(toResult(raw));
   }
 
+  /**
+   * Tư Duy Code (ADR 0019): runs the file, then calls call.fn once per case (each with a fresh copy of its args),
+   * comparing with call.expects when given; replays call.trace step by step.
+   */
+  runProblem(files: Files, main: string, call: ProblemCall): Promise<ProblemRun> {
+    const raw = this.runProblemFn(
+      JSON.stringify(files),
+      main,
+      call.fn,
+      JSON.stringify(call.cases),
+      JSON.stringify(call.expects ?? null),
+      JSON.stringify(call.trace ?? null),
+      call.maxLines ?? PROBLEM_MAX_LINES,
+      call.maxSteps ?? MAX_TRACE_STEPS,
+      JSON.stringify(call.forbid ?? []),
+    );
+    return Promise.resolve(toProblemRun(raw));
+  }
+
   /** Parses Python into a block tree (ADR 0003). Syntax errors come back in Vietnamese, not thrown. */
   parseBlocks(source: string): BlockTree {
     const raw = JSON.parse(this.toBlocksFn(source)) as
@@ -127,6 +155,36 @@ export class PyRunner {
 /** WIDTH and HEIGHT for this run's Python (ADR 0009). */
 function stageArgs(stage: StageSize = DEFAULT_STAGE): [number, number] {
   return [stage.width, stage.height];
+}
+
+type RawError = { type: string; msg: string; line: number | null };
+
+function toError(e: RawError): RunError {
+  return {
+    line: e.line,
+    messageVi: translateError(e.type, e.msg, e.line),
+    raw: `${e.type}: ${e.msg}`,
+  };
+}
+
+type RawCase = Omit<ProblemRun['cases'][number], 'error'> & { error?: RawError };
+
+function toCase<T extends RawCase>(c: T): Omit<T, 'error'> & { error?: RunError } {
+  const { error, ...rest } = c;
+  return error === undefined ? rest : { ...rest, error: toError(error) };
+}
+
+function toProblemRun(json: string): ProblemRun {
+  const raw = JSON.parse(json) as Omit<ProblemRun, 'error' | 'cases' | 'trace'> & {
+    error?: RawError;
+    cases: RawCase[];
+    trace?: RawCase & { steps: NonNullable<ProblemRun['trace']>['steps']; truncated: boolean };
+  };
+  const run: ProblemRun = { forbidden: raw.forbidden, cases: raw.cases.map(toCase) };
+  if (raw.error !== undefined) run.error = toError(raw.error);
+  if (raw.missing === true) run.missing = true;
+  if (raw.trace !== undefined) run.trace = toCase(raw.trace);
+  return run;
 }
 
 function toResult(json: string): RunResult {

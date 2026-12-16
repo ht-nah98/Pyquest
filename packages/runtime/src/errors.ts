@@ -57,6 +57,7 @@ export function translateError(type: string, msg: string, line: number | null): 
   }
   if (type === 'ValueError' && /^list\.remove/.test(msg))
     return `${at}danh sách không có thứ cần bỏ.`;
+  if (type === 'LineLimit') return 'Code chạy mãi không dừng: có vòng lặp nào không bao giờ hết?';
   if (type === 'RecursionError') return `${at}lệnh tự gọi chính nó mãi không dừng.`;
   if (type === 'ZeroDivisionError') return `${at}không chia cho 0 được.`;
   if (type === 'TypeError') {

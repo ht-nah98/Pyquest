@@ -1,6 +1,6 @@
 // Python side of the runner: writes the child's files, runs them with limits, and returns JSON.
 export const HOST_SOURCE = String.raw`
-import json, os, shutil, sys, types
+import ast, json, math, os, shutil, sys, types
 import pyquest
 
 PROJECT = "/home/pyodide/project"
@@ -137,9 +137,9 @@ def _tracer(user_files, max_lines):
     return global_
 
 
-def _exec(fn, user_files, max_lines):
-    """Runs fn() under the line limit. Returns (error, stopped_by_limit)."""
-    sys.settrace(_tracer(user_files, max_lines))
+def _exec(fn, user_files, max_lines, tracer=None):
+    """Runs fn() under the line limit (or under tracer, which keeps its own). Returns (error, stopped_by_limit)."""
+    sys.settrace(tracer if tracer is not None else _tracer(user_files, max_lines))
     out, sys.stdout = sys.stdout, _Bubbles()
     try:
         fn()
@@ -250,4 +250,144 @@ def step(keys_json, tapped, mouse_x=0, mouse_y=0, clicked=False):
     if err is not None:
         _game["globals"] = None
     return _result(g, err, stopped)
+
+
+# --- Tư Duy Code (ADR 0019): call the child's function with each test, and replay one call step by step. ---
+
+MAX_ITEMS = 50
+
+
+def _val(v, depth=0):
+    """A value as JSON for the page: numbers, words, True/False, None and lists as they are; else {"repr": …}."""
+    if v is None or isinstance(v, bool):
+        return v
+    if isinstance(v, str):
+        return v if len(v) <= 200 else v[:199] + "…"
+    if isinstance(v, int):
+        # Past 2**52 a JavaScript number is no longer exact.
+        return v if v.bit_length() <= 52 else {"repr": "số rất dài"}
+    if isinstance(v, float):
+        return v if math.isfinite(v) else {"repr": repr(v)}
+    if isinstance(v, (list, tuple)) and depth < 3:
+        items = [_val(x, depth + 1) for x in v[:MAX_ITEMS]]
+        if len(v) > MAX_ITEMS:
+            items.append({"repr": "…"})
+        return items
+    try:
+        text = repr(v)
+    except Exception:  # the child's own __repr__ fails
+        text = type(v).__name__
+    return {"repr": text if len(text) <= 60 else text[:59] + "…"}
+
+
+def _same(got, exp):
+    """got (from the child's function) equals exp (from the test's JSON). True/False is not 1/0."""
+    if isinstance(exp, bool) or isinstance(got, bool):
+        return type(got) is bool and type(exp) is bool and got == exp
+    if isinstance(exp, (int, float)) and isinstance(got, (int, float)):
+        if isinstance(exp, float) or isinstance(got, float):
+            return math.isclose(got, exp, rel_tol=1e-9, abs_tol=1e-9)
+        return got == exp
+    if isinstance(exp, list):
+        return (isinstance(got, (list, tuple)) and len(got) == len(exp)
+                and all(_same(a, b) for a, b in zip(got, exp)))
+    return type(got) is type(exp) and got == exp
+
+
+def _forbidden(files, names):
+    """The forbidden names the child's code uses anywhere (a call or not: map(str, …) counts too)."""
+    if not names:
+        return []
+    found = set()
+    for text in files.values():
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            return []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node.id in names:
+                found.add(node.id)
+    return sorted(found)
+
+
+def _recorder(user_files, max_lines, steps, max_steps, cut):
+    """A tracer that keeps every line and return inside the child's functions, with their variables."""
+    count = [0]
+
+    def rec(frame, event, ret=None):
+        if len(steps) >= max_steps:
+            cut[0] = True
+            return
+        names = {k: _val(v) for k, v in frame.f_locals.items() if isinstance(k, str) and not k.startswith("_")}
+        step = {"line": frame.f_lineno, "fn": frame.f_code.co_name, "vars": names}
+        if event == "return":
+            step["ret"] = _val(ret)
+        steps.append(step)
+
+    def local(frame, event, arg):
+        if event == "line":
+            count[0] += 1
+            if count[0] > max_lines:
+                raise _LineLimit()
+            rec(frame, "line")
+        elif event == "return":
+            rec(frame, "return", arg)
+        return local
+
+    def global_(frame, event, arg):
+        code = frame.f_code
+        # Only the child's own functions (CO_OPTIMIZED): not the module body, not the library.
+        if code.co_filename not in user_files or not code.co_flags & 0x1:
+            return None
+        return local
+
+    return global_
+
+
+def _call(func, args_json, user_files, max_lines, tracer=None):
+    box = {}
+
+    def go():
+        box["value"] = func(*json.loads(args_json))
+
+    err, stopped = _exec(go, user_files, max_lines, tracer)
+    return box.get("value"), err, stopped
+
+
+def _outcome(value, err, stopped):
+    out = {"stopped": stopped}
+    if err is not None:
+        out["error"] = err
+    elif not stopped:
+        out["got"] = _val(value)
+    return out
+
+
+def run_problem(files_json, main, fn, cases_json, expects_json, trace_json, max_lines, max_steps, forbid_json):
+    """cases: a list of args lists. expects: one value per case, or null (just run them).
+    trace: args to replay step by step, or null. Returns JSON (see ProblemRun in types.ts)."""
+    files = json.loads(files_json)
+    g, user_files, err, stopped = _run_module(files, main, 1, 1000, max_lines, 400, 600)
+    out = {"forbidden": _forbidden(files, set(json.loads(forbid_json))), "cases": []}
+    if err is not None or stopped:
+        out["error"] = err if err is not None else {"type": "LineLimit", "msg": "", "line": None}
+        return json.dumps(out)
+    func = g.get(fn)
+    if not callable(func):
+        out["missing"] = True
+        return json.dumps(out)
+    expects = json.loads(expects_json)
+    for i, args in enumerate(json.loads(cases_json)):
+        value, err, stopped = _call(func, json.dumps(args), user_files, max_lines)
+        case = _outcome(value, err, stopped)
+        if expects is not None:
+            case["ok"] = err is None and not stopped and _same(value, expects[i])
+        out["cases"].append(case)
+    trace_args = json.loads(trace_json)
+    if trace_args is not None:
+        steps, cut = [], [False]
+        value, err, stopped = _call(func, json.dumps(trace_args), user_files, max_lines,
+                                    _recorder(user_files, max_lines, steps, max_steps, cut))
+        out["trace"] = {"steps": steps, "truncated": cut[0], **_outcome(value, err, stopped)}
+    return json.dumps(out)
 `;
