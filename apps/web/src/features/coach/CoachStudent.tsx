@@ -21,22 +21,35 @@ const when = (ms: number) =>
 /** One child: every lesson with its exercises (✓ done), their password (hidden until asked), remove. */
 export function CoachStudent() {
   const { userId = '' } = useParams();
+  // A new key per child: nothing (a shown password, a message) carries over from the previous child.
+  return <StudentPage key={userId} userId={userId} />;
+}
+
+function StudentPage({ userId }: { userId: string }) {
   const navigate = useNavigate();
   const [student, setStudent] = useState<Student | null | undefined>(undefined);
   const [states, setStates] = useState<Map<string, { state: LessonState; at: number }>>(new Map());
-  /** undefined: loading; null: never kept (account made before ADR 0018). */
-  const [password, setPassword] = useState<string | null | undefined>(undefined);
+  /** undefined: loading; null: never kept (account made before ADR 0018); false: could not load. */
+  const [password, setPassword] = useState<string | null | undefined | false>(undefined);
+  const [saving, setSaving] = useState(false);
   const [shown, setShown] = useState(false);
   const [newPassword, setNewPassword] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    Promise.all([listStudents(), lessonsOf(userId), passwordOf(userId)])
-      .then(([list, rows, kept]) => {
+    // Apart from the rest: a missing student_passwords table must not hide the child's progress.
+    passwordOf(userId)
+      .then((kept) => {
+        if (alive) setPassword(kept);
+      })
+      .catch(() => {
+        if (alive) setPassword(false);
+      });
+    Promise.all([listStudents(), lessonsOf(userId)])
+      .then(([list, rows]) => {
         if (!alive) return;
         setStudent(list.find((s) => s.id === userId) ?? null);
-        setPassword(kept);
         setStates(new Map(rows.map((r) => [r.lessonId, { state: r.state, at: r.at }])));
       })
       .catch(() => {
@@ -55,12 +68,14 @@ export function CoachStudent() {
   const maps = drawingsOf(rowStates, MAP_SHELF);
 
   const saveNewPassword = async () => {
+    setSaving(true);
     const err = await manage({ action: 'setPassword', userId, password: newPassword });
+    setSaving(false);
     if (err !== null) {
       setMsg(err);
       return;
     }
-    setMsg(`Đã lưu mật khẩu mới của ${student.nickname}: ${newPassword}.`);
+    setMsg(`Đã lưu mật khẩu mới của ${student.nickname}.`);
     setPassword(newPassword);
     setShown(true);
     setNewPassword('');
@@ -92,6 +107,8 @@ export function CoachStudent() {
             🔑 Mật khẩu:{' '}
             {password === undefined ? (
               '…'
+            ) : password === false ? (
+              <span className="text-ink-soft">Chưa tải được.</span>
             ) : password === null ? (
               <span className="text-ink-soft">Chưa lưu. Đặt mật khẩu mới để xem lại được.</span>
             ) : (
@@ -133,7 +150,7 @@ export function CoachStudent() {
             <Button
               tone="brand"
               type="submit"
-              disabled={!isPassword(newPassword)}
+              disabled={saving || !isPassword(newPassword)}
               data-testid="set-password"
             >
               Lưu
