@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
     "content:check": "tsx tools/content-check/src/main.ts",
+    "content:traces": "tsx tools/content-check/src/traces.ts",
     "e2e": "npm -w apps/web run e2e --",
     "assets:clean": "python3 tools/assets/clean.py",
     "assets:placeholders": "python3 tools/assets/placeholders.py",

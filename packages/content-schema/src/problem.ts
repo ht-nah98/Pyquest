@@ -62,7 +62,11 @@ export const ProblemSchema = z
     p.tests.forEach((t, i) => {
       const key = JSON.stringify(t.args);
       if (seen.has(key))
-        ctx.addIssue({ code: 'custom', message: 'two tests with the same args', path: ['tests', i] });
+        ctx.addIssue({
+          code: 'custom',
+          message: 'two tests with the same args',
+          path: ['tests', i],
+        });
       seen.add(key);
     });
     const def = new RegExp(`^def ${p.function}\\(`, 'm');
@@ -77,3 +81,24 @@ export const ProblemSchema = z
   });
 
 export type Problem = z.infer<typeof ProblemSchema>;
+
+/**
+ * Props of a 🎞️ traceQuiz slide: the lesson's problem whose sample solution is replayed with args, stopped at step
+ * stopAt (the quiz then asks what comes next). steps is that replay written down when the lesson is authored
+ * (npm run content:traces), so the slide needs no Python; content:check runs it again and compares.
+ */
+export const TraceQuizPropsSchema = z.object({
+  problem: z.string().min(1),
+  args: z.array(z.json()),
+  stopAt: z.int().nonnegative(),
+  steps: z.array(
+    z.object({
+      line: z.int().positive(),
+      fn: z.string(),
+      vars: z.record(z.string(), z.json()),
+      ret: z.json().optional(),
+    }),
+  ),
+});
+
+export type TraceQuizProps = z.infer<typeof TraceQuizPropsSchema>;

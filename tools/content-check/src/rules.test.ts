@@ -626,7 +626,9 @@ def draw():
 
     test('the 📖 guide must be a lesson that exists', async () => {
       expect(await check(maps(GAME, { guide: 'l00' }))).toEqual([]);
-      expect((await check(maps(GAME, { guide: 'z99' }))).join('\n')).toContain('guide lesson "z99" does not exist');
+      expect((await check(maps(GAME, { guide: 'z99' }))).join('\n')).toContain(
+        'guide lesson "z99" does not exist',
+      );
     });
 
     test('an unknown picture in the map shelves is reported', async () => {
@@ -635,5 +637,92 @@ def draw():
       ).join('\n');
       expect(errors).toContain('picture "nope" is not in the library');
     });
+  });
+});
+
+describe('Tư Duy Code problems (rule 14, ADR 0019)', () => {
+  const SOLUTION = 'def double(n):\n    r = n * 2\n    return r\n';
+  const problem = (over: Record<string, unknown> = {}) => ({
+    id: 'l00-p1',
+    title: 'Gấp đôi',
+    statement: 'Viết hàm double(n) trả về n nhân 2.',
+    function: 'double',
+    starter: 'def double(n):\n    return 0\n',
+    solution: SOLUTION,
+    tests: [
+      { args: [1], expect: 2, shown: true },
+      { args: [3], expect: 6, shown: true },
+      { args: [0], expect: 0 },
+      { args: [10], expect: 20 },
+      { args: [-4], expect: -8 },
+    ],
+    level: 1,
+    view: 'boxes',
+    traceTest: 1,
+    ...over,
+  });
+  const steps = [
+    { line: 2, fn: 'double', vars: { n: 3 } },
+    { line: 3, fn: 'double', vars: { n: 3, r: 6 } },
+    { line: 3, fn: 'double', vars: { n: 3, r: 6 }, ret: 6 },
+  ];
+  const traceSlide = (props: Record<string, unknown> = {}) => ({
+    id: 'q',
+    widget: {
+      kind: 'traceQuiz',
+      props: { problem: 'l00-p1', args: [3], stopAt: 1, steps, ...props },
+    },
+    quiz: { question: 'r bằng mấy?', choices: ['3', '6'], answer: 1, explain: 'n nhân 2.' },
+  });
+  const problemLesson = (p = problem(), slide: Record<string, unknown> = traceSlide()) =>
+    lesson({
+      exercises: undefined,
+      problems: [p],
+      playtestProblem: 'l00-p1',
+      steps: [
+        { kind: 'understand', slides: [slide] },
+        { kind: 'code', slides: slides('b') },
+        { kind: 'playtest', slides: [{ id: 'c', widget: { kind: 'tryOwn' } }] },
+      ],
+    });
+
+  test('a valid problem lesson has no errors', async () => {
+    expect(await checkContent(input(problemLesson()), py)).toEqual([]);
+  });
+
+  test('a solution that fails a test is reported with the test', async () => {
+    const errors = await checkContent(
+      input(problemLesson(problem({ solution: 'def double(n):\n    return n + n + (n == 0)\n' }))),
+      py,
+    );
+    expect(errors.join('\n')).toContain('solution fails test 2');
+  });
+
+  test('a starter that already passes is reported', async () => {
+    const errors = await checkContent(input(problemLesson(problem({ starter: SOLUTION }))), py);
+    expect(errors.join('\n')).toContain('starter already passes');
+  });
+
+  test('a solution using what it forbids is reported', async () => {
+    const p = problem({
+      solution: 'def double(n):\n    return int(str(n * 2))\n',
+      forbid: ['str'],
+    });
+    const errors = await checkContent(input(problemLesson(p)), py);
+    expect(errors.join('\n')).toContain('uses what it forbids: str');
+  });
+
+  test('stale traceQuiz steps, a stopAt past the end, a missing quiz are reported', async () => {
+    const stale = await checkContent(
+      input(problemLesson(problem(), traceSlide({ args: [4] }))),
+      py,
+    );
+    expect(stale.join('\n')).toContain('steps are stale');
+    const far = await checkContent(input(problemLesson(problem(), traceSlide({ stopAt: 3 }))), py);
+    expect(far.join('\n')).toContain('stopAt is past');
+    const noQuiz: Record<string, unknown> = traceSlide();
+    delete noQuiz['quiz'];
+    const bare = await checkContent(input(problemLesson(problem(), noQuiz)), py);
+    expect(bare.join('\n')).toContain('needs its quiz');
   });
 });
