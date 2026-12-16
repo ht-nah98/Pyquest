@@ -229,8 +229,10 @@ describe('the real courses', () => {
         }
         // A broken draft is left out of the body on purpose; content:check reports it.
         if (l === undefined && (head.draft === true || c.draft === true)) continue;
-        expect(l && { ...l, exercises: l.exercises ?? [] }).toMatchObject(head);
-        expect(head.exercises.length).toBe(l?.exercises?.length ?? 0);
+        // Tư Duy Code lessons list their problems as the head's exercises (ADR 0019).
+        const list = l?.exercises ?? l?.problems ?? [];
+        expect(l && { ...l, exercises: list }).toMatchObject(head);
+        expect(head.exercises.length).toBe(list.length);
         expect(Object.keys(head)).not.toContain('steps');
       }
     }
@@ -249,13 +251,15 @@ describe('the real courses', () => {
     );
   });
 
-  test('Vườn Code (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600), then the 🗺️ guide', () => {
+  test('Vườn Code (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600) and Tư Duy Code (a draft), then the 🗺️ guide', () => {
     expect(catalog.courses().map((c) => c.id)).toEqual([
       'vuon-code',
       'bay-qua-khe',
       'ham-ngoc',
+      'tu-duy-code',
       'ban-do',
     ]);
+    expect(catalog.course('tu-duy-code')).toMatchObject({ draft: true, after: 'bay-qua-khe' });
     expect(catalog.course('ban-do')).toMatchObject({ draft: true, after: 'ham-ngoc' });
     expect(catalog.course('vuon-code')).toMatchObject({ draft: true });
     expect(catalog.course('bay-qua-khe')).toMatchObject({ after: 'vuon-code' });
