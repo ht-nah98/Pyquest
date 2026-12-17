@@ -38,7 +38,7 @@ giọng lớp 4; không thêm dependency; §9.15: không thêm cơ chế mới k
   finale ≤200 (chữ của bước "Đổi theo ý em"), draft? (chỉ HLV thấy, AGENTS.md §9.5) }
 ```
 
-Tám tranh đầu để `draft: true` cho tới khi HLV đọc lại và dạy thử.
+Tám tranh đầu: HLV cho mở ngay để dạy tối 17/12 (chưa qua dạy thử, sửa sau buổi học nếu cần).
 
 `content:check` (luật 16):
 - `start` và mọi `code` chạy được trên sân của Xưởng vẽ, qua được khối ⇄ code (như 📐).

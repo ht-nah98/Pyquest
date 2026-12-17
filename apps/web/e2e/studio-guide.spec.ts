@@ -21,18 +21,11 @@ async function runAndWait(page: Page) {
 test('🪜 Vẽ từng bước: look, draw a step, see it match, keep the step after a reload, end free', async ({
   page,
 }) => {
-  // Draft guides are the coach's: a child does not see them yet.
   await newStudent(page);
   await page.getByTestId('to-studio').click();
   await page.waitForURL('**/studio');
-  await expect(page.getByTestId('new-drawing')).toBeVisible();
-  await expect(page.getByTestId('guide-mode')).toHaveCount(0);
-
-  await asCoach(page);
-  await page.getByTestId('to-studio').click();
-  await page.waitForURL('**/studio');
   await page.getByTestId('guide-mode').click();
-  await expect(page.getByTestId('guide-con-meo')).toContainText('Bản nháp');
+  await expect(page.getByTestId('guide-con-meo')).not.toContainText('Bản nháp');
   await expect(page.getByTestId('guide-con-meo')).toContainText('Vẽ sau thì nằm trên');
   await expect(page.locator('[data-testid="template-thumb"][data-drawn="true"]')).toHaveCount(
     GUIDES.length,
