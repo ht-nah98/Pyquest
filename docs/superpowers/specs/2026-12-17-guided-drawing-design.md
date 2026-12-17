@@ -60,6 +60,12 @@ Tám tranh đầu: HLV cho mở ngay để dạy tối 17/12 (chưa qua dạy th
 - Bước đang làm được lưu theo tranh (`studio.guide`, `studio.step`), mở lại thì về đúng bước.
 - Trang 🧪 Dạy thử của HLV có nhóm "🪜 Vẽ từng bước", mỗi tranh một dòng.
 
+### 5.5. 🖼️ Ảnh gốc / 🧩 Hướng dẫn (17/12, HLV yêu cầu)
+
+Thẻ bước có 2 tab. 🖼️ Ảnh gốc: cả tranh mẫu như thật, có nền, không viền, không tên. 🧩 Hướng dẫn: như §5.2. Bước
+Nhìn mở ở Ảnh gốc (bé nhìn tranh trước rồi mới xem tách hình), các bước khác mở ở Hướng dẫn; bé đổi tab lúc nào cũng
+được, kể cả ở bước cuối.
+
 ### 5.4. 🧰 Cách dùng (17/12, HLV yêu cầu)
 
 - Mục `params` trong `content/reference/pyquest.json`: mỗi lệnh vẽ ghi từng số trong ngoặc là gì (x, y, rộng, cao,

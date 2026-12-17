@@ -20,7 +20,7 @@ import { ErrorBubble } from '../code/RunPanel';
 import { useLessonState } from '../lesson/useLessonState';
 import { Challenges } from './Challenges';
 import { clampStep, modelCode, stageOf } from './guide';
-import { GuideCard } from './GuideCard';
+import { GuideCard, type GuideView } from './GuideCard';
 import { SHAPE_OF } from './tool';
 import { cleanTitle, liveDrawing, MAIN, MAX_TITLE, pngName, rowOf } from './drawings';
 import { likeness } from './likeness';
@@ -143,6 +143,12 @@ function DrawingEditor({
   const guide: StudioGuide | undefined =
     meta.guide === undefined ? undefined : workshop.guides.find((g) => g.id === meta.guide);
   const [place, setPlace] = useState(guide === undefined ? 0 : clampStep(guide, meta.step));
+  /** 🖼️ Ảnh gốc or 🧩 Hướng dẫn on the stage: the look step opens on the picture itself, the other steps on the guide. */
+  const [view, setView] = useState<GuideView>(
+    guide !== undefined && stageOf(guide, clampStep(guide, meta.step)).kind === 'look'
+      ? 'original'
+      : 'guide',
+  );
   /** 🧰 the command whose values the stage marks; null when Cách dùng is closed. */
   const [tool, setTool] = useState<string | null>(null);
   const [ghostOn, setGhostOn] = useState(template !== undefined || guide !== undefined);
@@ -179,6 +185,7 @@ function DrawingEditor({
     const next = clampStep(guide, to);
     setPlace(next);
     setTool(null);
+    setView(stageOf(guide, next).kind === 'look' ? 'original' : 'guide');
     update((s) => touched(s, { step: next }));
   };
 
@@ -210,11 +217,21 @@ function DrawingEditor({
   useEffect(() => {
     if (guide === undefined) return;
     const p = stageOf(guide, place);
+    let live = true;
+    if (view === 'original') {
+      void Promise.all([runModel(modelCode(guide, 0).now), preloadSprites()])
+        .then(([events]) => {
+          if (live) stage.current?.parts({ events, from: 0, labels: false, original: true });
+        })
+        .catch(() => undefined);
+      return () => {
+        live = false;
+      };
+    }
     if (!ghostOn || p.kind === 'finale') {
       stage.current?.parts(null);
       return;
     }
-    let live = true;
     const { now, before } = modelCode(guide, place);
     void Promise.all([runModel(now), runModel(before), preloadSprites()])
       .then(([events, done]) => {
@@ -232,7 +249,7 @@ function DrawingEditor({
     };
     // runModel is stable for this drawing (one stage); the guide never changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ghostOn, guide, place, tool]);
+  }, [ghostOn, guide, place, tool, view]);
 
   const saveCode = useCallback(
     (file: string, text: string) => {
@@ -454,6 +471,8 @@ function DrawingEditor({
               score={score?.place === place ? score.value : null}
               onGo={goTo}
               onTool={setTool}
+              view={view}
+              onView={setView}
             />
           ) : template === undefined ? (
             <Challenges challenges={workshop.challenges} />

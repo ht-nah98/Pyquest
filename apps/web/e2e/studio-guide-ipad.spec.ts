@@ -17,6 +17,10 @@ test('iPad: 🪜 pick a guide by finger; the step card and the stage fit the scr
   await page.getByTestId('guide-nha-nho').tap();
   await page.waitForURL(/\/studio\/[a-z0-9]+$/);
   await pythonReady(page);
+  // The look step opens on the picture itself; 🧩 shows it in named shapes.
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'original');
+  await expect(page.getByTestId('guide-view-original')).toHaveAttribute('aria-selected', 'true');
+  await page.getByTestId('guide-view-guide').tap();
   await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'look');
   await page.getByTestId('guide-next').tap();
   await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'step:0');
