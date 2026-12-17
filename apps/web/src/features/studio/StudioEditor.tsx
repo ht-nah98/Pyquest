@@ -1,4 +1,4 @@
-import type { StudioTemplate } from '@pyquest/content-schema';
+import type { StudioGuide, StudioTemplate } from '@pyquest/content-schema';
 import type { DrawEvent, RunResult } from '@pyquest/runtime';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
@@ -7,6 +7,7 @@ import { python } from '../../runtime/client';
 import { ArrowPad } from '../../stage/ArrowPad';
 import { preloadSprites } from '../../stage/render';
 import { uiSound, unlock } from '../../stage/sound';
+import { isShape } from '../../stage/parts';
 import { Stage, type StageHandle } from '../../stage/Stage';
 import { useGameKeys } from '../../stage/useGameKeys';
 import { useGameLoop } from '../../stage/useGameLoop';
@@ -18,6 +19,8 @@ import { RunButton } from '../code/RunButton';
 import { ErrorBubble } from '../code/RunPanel';
 import { useLessonState } from '../lesson/useLessonState';
 import { Challenges } from './Challenges';
+import { clampStep, modelCode, stageOf } from './guide';
+import { GuideCard } from './GuideCard';
 import { cleanTitle, liveDrawing, MAIN, MAX_TITLE, pngName, rowOf } from './drawings';
 import { likeness } from './likeness';
 import { renderPicture } from './renderPicture';
@@ -135,21 +138,44 @@ function DrawingEditor({
   /** 📐 the template this drawing traces; a template gone from studio.json makes it a free drawing. */
   const template: StudioTemplate | undefined =
     meta.template === undefined ? undefined : workshop.traces.find((t) => t.id === meta.template);
-  const [ghostOn, setGhostOn] = useState(template !== undefined);
-  const [score, setScore] = useState<number | null>(null);
-  const modelRun = useRef<Promise<readonly DrawEvent[]> | null>(null);
-  /** The template's picture, run once. */
-  const modelEvents = (): Promise<readonly DrawEvent[]> => {
-    if (template === undefined) return Promise.resolve([]);
-    modelRun.current ??= python
-      .run({ [MAIN]: template.code }, MAIN, { stage: size })
+  /** 🪜 the guide this drawing follows; a guide gone from studio.json makes it a free drawing. */
+  const guide: StudioGuide | undefined =
+    meta.guide === undefined ? undefined : workshop.guides.find((g) => g.id === meta.guide);
+  const [place, setPlace] = useState(guide === undefined ? 0 : clampStep(guide, meta.step));
+  const [ghostOn, setGhostOn] = useState(template !== undefined || guide !== undefined);
+  /** The last score, with the 🪜 place it was made for (a score never shows on another step). */
+  const [score, setScore] = useState<{ value: number; place: number } | null>(null);
+  const modelRuns = useRef(new Map<string, Promise<readonly DrawEvent[]>>());
+  /** A model picture (📐 template, 🪜 step), each code run once. */
+  const runModel = (code: string): Promise<readonly DrawEvent[]> => {
+    const known = modelRuns.current.get(code);
+    if (known !== undefined) return known;
+    const run = python
+      .run({ [MAIN]: code }, MAIN, { stage: size })
       .then((r) => r.events)
       .catch((e: unknown) => {
         // Python was stopped or broke mid-run: try again next time instead of keeping the failure.
-        modelRun.current = null;
+        modelRuns.current.delete(code);
         throw e;
       });
-    return modelRun.current;
+    modelRuns.current.set(code, run);
+    return run;
+  };
+  /** The picture ▶ is compared with: the template, or the 🪜 step's model; null when there is none. */
+  const modelFor = (at: number): string | null => {
+    if (template !== undefined) return template.code;
+    if (guide === undefined || stageOf(guide, at).kind !== 'step') return null;
+    return modelCode(guide, at).now;
+  };
+  const modelEvents = (): Promise<readonly DrawEvent[]> =>
+    template === undefined ? Promise.resolve([]) : runModel(template.code);
+
+  /** 🪜 move to another step; the drawing remembers it. */
+  const goTo = (to: number) => {
+    if (guide === undefined) return;
+    const next = clampStep(guide, to);
+    setPlace(next);
+    update((s) => touched(s, { step: next }));
   };
 
   useEffect(() => {
@@ -175,6 +201,33 @@ function DrawingEditor({
     // modelEvents is stable for this drawing (one template, one stage).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ghostOn, template]);
+
+  // 🪜 the model in parts: every shape named on the look step, this step's shapes outlined, nothing at the end.
+  useEffect(() => {
+    if (guide === undefined) return;
+    const p = stageOf(guide, place);
+    if (!ghostOn || p.kind === 'finale') {
+      stage.current?.parts(null);
+      return;
+    }
+    let live = true;
+    const { now, before } = modelCode(guide, place);
+    void Promise.all([runModel(now), runModel(before), preloadSprites()])
+      .then(([events, done]) => {
+        if (!live) return;
+        stage.current?.parts({
+          events,
+          from: p.kind === 'look' ? 0 : done.filter(isShape).length,
+          labels: p.kind === 'look',
+        });
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+    // runModel is stable for this drawing (one stage); the guide never changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ghostOn, guide, place]);
 
   const saveCode = useCallback(
     (file: string, text: string) => {
@@ -227,14 +280,19 @@ function DrawingEditor({
       panes.current?.highlight(r.error?.line ?? null, 'error');
       await stage.current?.replay(r.events);
       if (r.error !== undefined) uiSound('oops');
-      if (template !== undefined && mine === runToken.current) {
-        // The score is extra: if the template cannot run now, the child's run is still fine.
-        const model = await Promise.all([modelEvents(), preloadSprites()]).then(
+      const at = place;
+      const code = modelFor(at);
+      if (code !== null && mine === runToken.current) {
+        // The score is extra: if the model cannot run now, the child's run is still fine.
+        const model = await Promise.all([runModel(code), preloadSprites()]).then(
           ([events]) => events,
           () => null,
         );
         if (model !== null && mine === runToken.current)
-          setScore(likeness(renderPicture(r.events, size), renderPicture(model, size)));
+          setScore({
+            value: likeness(renderPicture(r.events, size), renderPicture(model, size)),
+            place: at,
+          });
       }
     } catch (e) {
       // Not ■ Dừng (that bumps the token): Python broke.
@@ -352,7 +410,8 @@ function DrawingEditor({
             >
               ⬇️ Tải tranh
             </Button>
-            {template !== undefined && (
+            {(template !== undefined ||
+              (guide !== undefined && stageOf(guide, place).kind !== 'finale')) && (
               <Button
                 title="Hiện mờ tranh mẫu để vẽ theo"
                 onClick={() => {
@@ -379,11 +438,18 @@ function DrawingEditor({
               role="status"
               data-testid="likeness"
             >
-              <b className="font-display">Giống mẫu {score}%</b> · {cheer(score)}
+              <b className="font-display">Giống mẫu {score.value}%</b> · {cheer(score.value)}
             </p>
           )}
           <ErrorBubble result={result} />
-          {template === undefined ? (
+          {guide !== undefined ? (
+            <GuideCard
+              guide={guide}
+              place={place}
+              score={score?.place === place ? score.value : null}
+              onGo={goTo}
+            />
+          ) : template === undefined ? (
             <Challenges challenges={workshop.challenges} />
           ) : (
             <TemplateHint template={template} />

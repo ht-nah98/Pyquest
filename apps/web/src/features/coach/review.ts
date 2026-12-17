@@ -17,7 +17,9 @@ export const REVIEW_KEY = 'pq-review-notes';
 export function reviewGroups(
   courses: readonly CatalogCourse[],
   maps: { open: boolean; starters: readonly StudioTemplate[] } | undefined,
-  studio: { templates: readonly StudioTemplate[] } | undefined,
+  studio:
+    | { templates: readonly StudioTemplate[]; guides?: readonly { id: string; title: string }[] }
+    | undefined,
 ): ReviewGroup[] {
   const groups: ReviewGroup[] = [];
   for (const c of courses) {
@@ -43,6 +45,11 @@ export function reviewGroups(
         title: t.title,
         to: '/studio',
       })),
+    });
+  if (studio?.guides !== undefined && studio.guides.length > 0)
+    groups.push({
+      title: '🪜 Vẽ từng bước',
+      items: studio.guides.map((g) => ({ id: `guide:${g.id}`, title: g.title, to: '/studio' })),
     });
   return groups;
 }
