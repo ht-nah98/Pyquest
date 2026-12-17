@@ -35,8 +35,10 @@ giọng lớp 4; không thêm dependency; §9.15: không thêm cơ chế mới k
 { id, title ≤40, level 1–3, idea ≤60 (cách nghĩ, hiện trên thẻ chọn),
   start (code bé bắt đầu), look ≤200 (chữ của bước "Nhìn và tách hình"),
   steps: [ { text ≤200, hint ≤120 (một dòng code mẫu), code (cả tranh tới hết bước này) } ] 2–6 bước,
-  finale ≤200 (chữ của bước "Đổi theo ý em") }
+  finale ≤200 (chữ của bước "Đổi theo ý em"), draft? (chỉ HLV thấy, AGENTS.md §9.5) }
 ```
+
+Tám tranh đầu để `draft: true` cho tới khi HLV đọc lại và dạy thử.
 
 `content:check` (luật 16):
 - `start` và mọi `code` chạy được trên sân của Xưởng vẽ, qua được khối ⇄ code (như 📐).
