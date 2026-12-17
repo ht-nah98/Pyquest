@@ -63,7 +63,7 @@ export function TemplatePicker<T extends PickCard>({
   return (
     <section className="flex flex-col gap-3" data-testid="template-picker">
       <p className="text-lg text-ink-soft">{intro}</p>
-      <ul className="grid grid-cols-6 gap-3 max-[1100px]:grid-cols-3">
+      <ul className="grid grid-cols-6 gap-3 max-[1100px]:grid-cols-4">
         {templates.map((t) => (
           <li key={t.id}>
             <button
