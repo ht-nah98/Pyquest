@@ -35,8 +35,8 @@ export function GuideCard({
         <span data-testid="guide-step">
           Bước {place + 1}/{last + 1}
         </span>
-        {name !== null && <span className="text-brand-deep"> · {name}</span>}
       </h3>
+      {name !== null && <p className="font-display font-extrabold text-brand-deep">{name}</p>}
       <p className="text-[15px] leading-snug" data-testid="guide-text">
         {text}
       </p>
@@ -59,7 +59,7 @@ export function GuideCard({
           disabled={place <= 0}
           data-testid="guide-prev"
         >
-          ← Bước trước
+          ← Trước
         </Button>
         <Button
           tone="go"

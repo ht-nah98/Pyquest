@@ -5,7 +5,8 @@ import { drawEvent } from './render';
 /**
  * 🪜 Vẽ từng bước (spec 2026-12-17): the model picture over the stage, in parts. Shapes before `from` are done and
  * faint; the rest are this step's and get a dashed gold outline. With `labels`, every shape is outlined in the colour
- * of its kind and named ("tròn", "tam giác"…), so the child sees which shapes make the picture.
+ * of its kind and named ("tròn", "tam giác"…) over the whole model, sky included, so the child sees which shapes
+ * make the picture.
  */
 export type Parts = { events: readonly DrawEvent[]; from: number; labels: boolean };
 
@@ -130,15 +131,17 @@ const KIND_COLOR: Record<string, string> = {
   ảnh: '#7f8c8d',
 };
 
+/** A dark line under a coloured one, so the outline shows on any colour; `dash` makes the coloured one dashed. */
 function stroke(c: CanvasRenderingContext2D, color: string, dash: number[]) {
   c.save();
   c.globalAlpha = 1;
-  c.setLineDash(dash);
-  c.lineWidth = 4;
   c.lineJoin = 'round';
+  c.lineCap = 'round';
+  c.lineWidth = 8;
   c.strokeStyle = '#1b2233';
   c.stroke();
-  c.lineWidth = 2.5;
+  c.setLineDash(dash);
+  c.lineWidth = 5;
   c.strokeStyle = color;
   c.stroke();
   c.restore();
@@ -163,14 +166,19 @@ function label(c: CanvasRenderingContext2D, text: string, x: number, y: number, 
 /** Paints the parts over what is already on the canvas (the child's picture). */
 export function paintParts(c: CanvasRenderingContext2D, p: Parts, size: StageSize): void {
   const shapes = p.events.filter(isShape);
-  shapes.forEach((e, i) => {
-    c.globalAlpha = i < p.from ? DONE : FOCUS;
-    drawEvent(c, e, size);
-  });
-  c.globalAlpha = 1;
+  if (p.labels) {
+    // The look step shows the whole model, its sky too: the child looks before drawing.
+    for (const e of p.events) drawEvent(c, e, size);
+  } else {
+    shapes.forEach((e, i) => {
+      c.globalAlpha = i < p.from ? DONE : FOCUS;
+      drawEvent(c, e, size);
+    });
+    c.globalAlpha = 1;
+  }
   if (!p.labels) {
     shapes.forEach((e, i) => {
-      if (i >= p.from && outlinePath(c, e)) stroke(c, '#ffc928', [10, 6]);
+      if (i >= p.from && outlinePath(c, e)) stroke(c, '#ffd23f', [14, 8]);
     });
     return;
   }

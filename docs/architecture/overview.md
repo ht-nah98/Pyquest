@@ -74,7 +74,12 @@ Bài của mỗi khóa là **một gói tải riêng** (ADR 0012): trong gói ch
   với 📘, mỗi lần một ngăn, `z-[85]`): bấm hình thấy tên, cỡ thật, dòng `draw_image(...)` (`pictures.ts`: hình pixel
   `scale=4` đặt giữa sân, ảnh nền 600 × 600 ở (0, 0)); ➕ thêm dòng đó vào cuối code, ảnh nền thì ngay sau `clear()`
   đầu tiên, khối đi theo như khi gõ.
-- **Route:** `/studio` (danh sách tranh: ✏️ Vẽ sáng tạo, 📐 Vẽ theo mẫu (lưới mẫu), mở, ✏️ đổi tên, 🗑️ xóa có hỏi lại), `/studio/:drawingId` (màn vẽ:
+- **🪜 Vẽ từng bước (17/12, spec `2026-12-17-guided-drawing-design.md`, ADR 0020):** `guides` trong `studio.json`
+  (`id`, `title`, `level`, `idea`, `start`, `look`, 2–6 `steps` {`text`, `hint`, `code`}, `finale`). Tranh nhớ `studio.guide`
+  và `studio.step`. Sân vẽ có lớp `parts` (`stage/parts.ts`): bước Nhìn hiện cả tranh mẫu, viền và tên từng hình (≤ 24
+  hình); bước giữa: hình đã xong mờ, hình của bước viền vàng nét đứt; bước cuối tắt mẫu. ▶ chấm "Giống bước này" với
+  code của bước (✓ từ 70%), không khóa bước. `content:check` luật 16.
+- **Route:** `/studio` (danh sách tranh: ✏️ Vẽ sáng tạo, 🪜 Vẽ từng bước, 📐 Vẽ theo mẫu (lưới mẫu), mở, ✏️ đổi tên, 🗑️ xóa có hỏi lại), `/studio/:drawingId` (màn vẽ:
   🧩 khối | 🐍 Python | cột phải ▶ Chạy / ■ Dừng, ⬇️ Tải tranh, sân 600 × 600 có trợ giúp tọa độ, 💡 Thử thách). Chạy
   kiểu kịch bản, trừ code có `def update():` thì chạy như game (từ 03/12). Thẻ "🎨 Xưởng vẽ" ở `/courses` đếm số tranh. HLV: `/coach/s/:userId` liệt kê tranh của bé,
   `/coach/s/:userId/studio/:drawingId` xem code (chỉ xem) và chạy.
@@ -111,6 +116,7 @@ Chức năng có ở nhiều màn là **một component**. Thêm màn mới thì
 | Màn code `/l/:id/code` | có | có | `coords` | ⛶ toàn màn hình, 👀 hình mẫu, Giống mẫu N%, 🔑 Đáp án (sau 5 lần ▶ chưa qua), 🎯 Nhiệm vụ / 📞 Cuộc gọi |
 | Xưởng vẽ `/studio/:id` | có, cả 🖼️ Kho hình | có | `coords`, 600 × 600 | ⬇️ Tải tranh, 💡 Thử thách, ✏️ tên tranh |
 | Xưởng vẽ, tranh theo mẫu `/studio/:id` | có, cả 🖼️ Kho hình | có | `coords`, 600 × 600, mẫu mờ | ⬇️ Tải tranh, 👀 Mẫu, Giống mẫu N%, 📐 💡 Gợi ý (thay 💡 Thử thách), ✏️ tên tranh |
+| Xưởng vẽ, vẽ từng bước `/studio/:id` | có, cả 🖼️ Kho hình | có | `coords`, 600 × 600, mẫu từng phần (`parts`) | ⬇️ Tải tranh, 👀 Mẫu, 🪜 thẻ bước (← Trước, Bước sau →, 💡 Gợi ý, Giống bước này N%) thay 💡 Thử thách, ✏️ tên tranh |
 | Bản đồ phiêu lưu `/maps/:id` | có, cả 🖼️ Kho hình | có; code có `def update():` thì chạy như game tới khi ■ | `coords`, 600 × 600 | ⬅️⬆️⬇️➡️ (`ArrowPad`, khi game chạy), ⬇️ Tải tranh (cả khi đang chạy), 💡 Thử thách, ✏️ tên bản đồ |
 | Chơi toàn màn hình `/l/:id/play` (`PlayFrame`) | không | không | không `coords` | Chơi lại, ✕ Về code |
 | HLV chơi thử game đang làm `/coach/prototype` (`PlayFrame`), **chỉ dev server** | không | không | không `coords`, 600 × 600 | Chơi lại, ✕ Về |
