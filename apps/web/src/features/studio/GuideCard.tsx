@@ -1,7 +1,9 @@
 import type { StudioGuide } from '@pyquest/content-schema';
 import { useState } from 'react';
+import { catalog } from '../../content/catalog';
 import { Button } from '../../ui/Button';
 import { guideLength, passed, stageOf } from './guide';
+import { parseCall } from './tool';
 
 /**
  * 🪜 Vẽ từng bước, in place of 💡 Thử thách (spec 2026-12-17 §5.2): where the child is, what to look at or draw,
@@ -12,12 +14,15 @@ export function GuideCard({
   place,
   score,
   onGo,
+  onTool,
 }: {
   guide: StudioGuide;
   place: number;
   /** "Giống bước này" of the last ▶ on this step; null before one. */
   score: number | null;
   onGo: (place: number) => void;
+  /** 🧰 opened (with the command) or closed: the stage marks where each value lies. */
+  onTool: (command: string | null) => void;
 }) {
   const p = stageOf(guide, place);
   const last = guideLength(guide) - 1;
@@ -40,7 +45,12 @@ export function GuideCard({
       <p className="text-[15px] leading-snug" data-testid="guide-text">
         {text}
       </p>
-      {step !== undefined && <Hint key={place} hint={step.hint} />}
+      {step !== undefined && (
+        <div className="flex flex-wrap gap-2">
+          <Hint key={`h${String(place)}`} hint={step.hint} />
+          <ToolHelp key={`t${String(place)}`} hint={step.hint} onTool={onTool} />
+        </div>
+      )}
       {score !== null && (
         <p
           className={`rounded-[8px] px-2 py-1 text-[15px] font-bold ${passed(score) ? 'bg-go/25' : 'bg-white'}`}
@@ -98,5 +108,51 @@ function Hint({ hint }: { hint: string }) {
     >
       💡 Gợi ý
     </button>
+  );
+}
+
+/**
+ * 🧰 Cách dùng: the command of this step's hint, each value next to what it stands for (📘 `params`). The stage
+ * marks the same values on the shape.
+ */
+function ToolHelp({ hint, onTool }: { hint: string; onTool: (command: string | null) => void }) {
+  const [open, setOpen] = useState(false);
+  const entries = catalog.library();
+  const call = parseCall(hint, (n) => entries.some((e) => e.name === n && e.params !== undefined));
+  const entry = entries.find((e) => e.name === call?.name);
+  if (call === null || entry?.params === undefined) return null;
+  const params = entry.params;
+  const toggle = () => {
+    setOpen(!open);
+    onTool(open ? null : call.name);
+  };
+  return (
+    <>
+      <button
+        type="button"
+        className="min-h-11 self-start rounded-full border-2 border-ink bg-white px-3 text-[15px] font-bold"
+        onClick={toggle}
+        aria-expanded={open}
+        data-testid="guide-tool"
+      >
+        🧰 Cách dùng
+      </button>
+      {open && (
+        <div
+          className="max-h-24 basis-full overflow-y-auto rounded-[8px] bg-white px-2 py-1"
+          data-testid="guide-tool-help"
+        >
+          <p className="font-mono text-[14px] font-bold text-brand-deep">{entry.signature}</p>
+          <ul className="text-[14px] leading-snug">
+            {call.args.map((value, i) => (
+              <li key={i}>
+                <code className="rounded bg-sun/40 px-1 font-mono">{value}</code> →{' '}
+                <b>{params[i]?.name ?? '…'}</b>: {params[i]?.vi ?? ''}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   );
 }

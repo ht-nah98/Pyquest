@@ -71,12 +71,24 @@ test('🪜 Vẽ từng bước: look, draw a step, see it match, keep the step a
   await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'step:2');
   // A score belongs to its step.
   await expect(page.getByTestId('guide-likeness')).toHaveCount(0);
+  // 🧰 Cách dùng: each value of the hint's command, and where it lies on the shape.
+  await page.getByTestId('guide-tool').click();
+  await expect(page.getByTestId('guide-tool-help')).toContainText('draw_circle(x, y, bán_kính');
+  await expect(page.getByTestId('guide-tool-help')).toContainText('100 → bán_kính');
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-mark', 'circle');
+  await expectNoPageScroll(page);
+  await page.screenshot({ path: `${SHOTS}/guide-tool-1280.png` });
   await expectNoPageScroll(page);
   await page.screenshot({ path: `${SHOTS}/guide-step-1280.png` });
   await page.setViewportSize({ width: 1866, height: 966 });
   await expectNoPageScroll(page);
   await page.screenshot({ path: `${SHOTS}/guide-step-1866.png` });
   await page.setViewportSize({ width: 1280, height: 720 });
+
+  // Another step closes 🧰 and its marks.
+  await page.getByTestId('guide-next').click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-mark', '');
+  await page.getByTestId('guide-prev').click();
 
   // The drawing remembers its step.
   await page.waitForTimeout(500);

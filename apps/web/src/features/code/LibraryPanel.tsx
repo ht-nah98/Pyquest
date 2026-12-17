@@ -43,6 +43,15 @@ export function LibraryPanel({
           <li key={e.name} className="rounded-[10px] border border-ink/20 bg-white p-3">
             <p className="font-code font-bold text-brand-deep">{e.signature}</p>
             <p className="mt-1 text-[15px]">{e.vi}</p>
+            {e.params !== undefined && (
+              <ul className="mt-1 text-[14px] leading-snug" data-testid="library-params">
+                {e.params.map((p) => (
+                  <li key={p.name}>
+                    🧰 <b className="font-code">{p.name}</b>: {p.vi}
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="mt-1 text-[15px]" data-testid="library-why">
               <b>Vì sao có?</b> {e.why}
             </p>

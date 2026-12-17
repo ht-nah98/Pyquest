@@ -21,6 +21,7 @@ import { useLessonState } from '../lesson/useLessonState';
 import { Challenges } from './Challenges';
 import { clampStep, modelCode, stageOf } from './guide';
 import { GuideCard } from './GuideCard';
+import { SHAPE_OF } from './tool';
 import { cleanTitle, liveDrawing, MAIN, MAX_TITLE, pngName, rowOf } from './drawings';
 import { likeness } from './likeness';
 import { renderPicture } from './renderPicture';
@@ -142,6 +143,8 @@ function DrawingEditor({
   const guide: StudioGuide | undefined =
     meta.guide === undefined ? undefined : workshop.guides.find((g) => g.id === meta.guide);
   const [place, setPlace] = useState(guide === undefined ? 0 : clampStep(guide, meta.step));
+  /** 🧰 the command whose values the stage marks; null when Cách dùng is closed. */
+  const [tool, setTool] = useState<string | null>(null);
   const [ghostOn, setGhostOn] = useState(template !== undefined || guide !== undefined);
   /** The last score, with the 🪜 place it was made for (a score never shows on another step). */
   const [score, setScore] = useState<{ value: number; place: number } | null>(null);
@@ -175,6 +178,7 @@ function DrawingEditor({
     if (guide === undefined) return;
     const next = clampStep(guide, to);
     setPlace(next);
+    setTool(null);
     update((s) => touched(s, { step: next }));
   };
 
@@ -219,6 +223,7 @@ function DrawingEditor({
           events,
           from: p.kind === 'look' ? 0 : done.filter(isShape).length,
           labels: p.kind === 'look',
+          ...(tool === null || SHAPE_OF[tool] === undefined ? {} : { mark: SHAPE_OF[tool] }),
         });
       })
       .catch(() => undefined);
@@ -227,7 +232,7 @@ function DrawingEditor({
     };
     // runModel is stable for this drawing (one stage); the guide never changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ghostOn, guide, place]);
+  }, [ghostOn, guide, place, tool]);
 
   const saveCode = useCallback(
     (file: string, text: string) => {
@@ -448,6 +453,7 @@ function DrawingEditor({
               place={place}
               score={score?.place === place ? score.value : null}
               onGo={goTo}
+              onTool={setTool}
             />
           ) : template === undefined ? (
             <Challenges challenges={workshop.challenges} />
