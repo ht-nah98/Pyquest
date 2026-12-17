@@ -13,19 +13,12 @@ py.setAssets(
     JSON.parse(read('content/assets/library/manifest.json')) as { assets: { id: string }[] }
   ).assets.map((a) => a.id),
 );
-const maps = JSON.parse(read('content/maps/maps.json')) as { starters: { code: string }[] };
 const games: [string, string, { width: number; height: number }][] = [
-  [
-    'Hầm Ngọc sample',
-    read('content/courses/ham-ngoc/sample-game/main.py'),
-    { width: 1600, height: 900 },
-  ],
   [
     'Bay Qua Khe sample',
     read('content/courses/bay-qua-khe/sample-game/main.py'),
     { width: 400, height: 600 },
   ],
-  ['map farm starter', maps.starters[2]?.code ?? '', { width: 600, height: 600 }],
 ];
 const STEPS = 600;
 for (const [name, code, stage] of games) {

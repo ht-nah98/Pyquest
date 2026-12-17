@@ -46,7 +46,7 @@ test('a failed download says so, with ways out; the page itself does not show', 
 test('↻ while the site does not answer stays on the page, and opens it once the download works', async () => {
   const load = vi.spyOn(catalog, 'load').mockRejectedValue(new Error('offline'));
   vi.mocked(siteAnswers).mockResolvedValue(false);
-  render(page('ham-ngoc'));
+  render(page('tu-duy-code'));
   await retry();
   expect(await screen.findByTestId('course-failed')).toBeTruthy();
   expect(reloadPage).not.toHaveBeenCalled();
@@ -58,7 +58,7 @@ test('↻ while the site does not answer stays on the page, and opens it once th
 test('↻ with the site answering but the file gone (a new version was deployed) reloads the page', async () => {
   vi.spyOn(catalog, 'load').mockRejectedValue(new Error('404'));
   vi.mocked(siteAnswers).mockResolvedValue(true);
-  render(page('ham-ngoc'));
+  render(page('tu-duy-code'));
   await retry();
   await waitFor(() => {
     expect(reloadPage).toHaveBeenCalledTimes(1);
@@ -73,7 +73,7 @@ test('a child who left while ↻ was working keeps the page they went to', async
       answer = resolve;
     }),
   );
-  const view = render(page('ham-ngoc'));
+  const view = render(page('tu-duy-code'));
   await retry();
   await waitFor(() => {
     expect(siteAnswers).toHaveBeenCalled();

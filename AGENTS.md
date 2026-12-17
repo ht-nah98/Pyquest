@@ -189,6 +189,10 @@ mật khẩu** của bé vào chat.
 ### 9.15. Hỏi người học là ai trước khi soạn khóa (02/12/2026)
 "Bay Qua Khe" được soạn cho học sinh cấp 2, nhưng các bé thật ra học lớp 4 và chưa học biến, hàm, góc. HLV thấy bé
 làm không nổi. **Luật:** trước khi soạn khóa mới, hỏi HLV các bé lớp mấy và đã học tới đâu (CodeQuest tới thế giới
-nào). Mỗi bài chỉ dạy một ý mới, bằng một hình đơn giản (Đoán → Chạy → Hiểu → Sửa → Tự làm). Khóa nền cho lớp 4 là
-"Vườn Code". Khóa "Rùa Họa Sĩ" (rùa đi từng bước, ô 👣) đã bị HLV đánh giá là quá cầu kỳ và đã gỡ (ADR 0015):
+nào). Mỗi bài chỉ dạy một ý mới, bằng một hình đơn giản (Đoán → Chạy → Hiểu → Sửa → Tự làm). Khóa "Rùa Họa Sĩ" (rùa đi từng bước, ô 👣) đã bị HLV đánh giá là quá cầu kỳ và đã gỡ (ADR 0015):
 **đừng thêm cơ chế mới khi màn code sẵn có đã đủ dạy ý đó.**
+
+### 9.16. Gỡ thứ không hiệu quả, đừng giữ bản nháp mãi (17/12/2026)
+HLV gỡ "Vườn Code", "Hầm Ngọc", "Tập vẽ bản đồ" và 🗺️ "Bản đồ phiêu lưu": đều là bản nháp, không hiệu quả với lớp. Nội
+dung còn trong lịch sử git (trước commit gỡ). Code của màn bản đồ vẫn còn nhưng không còn lối vào vì không có
+`content/maps/maps.json`. **Luật:** khóa mới phải dạy thử sớm; nháp không ai dạy thì hỏi HLV giữ hay gỡ.

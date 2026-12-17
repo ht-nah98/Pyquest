@@ -12,7 +12,7 @@ test('a run with many variables does not squeeze the task card or the stage', as
     [1080, 730],
   ] as const) {
     await page.setViewportSize({ width: w, height: h });
-    await page.goto('/l/h14/code?ex=h14-e3');
+    await page.goto('/l/l22/code?ex=l22-e2');
     await pythonReady(page);
     await page.getByTestId('run').click();
     await expect(page.getByTestId('var-watch')).toBeVisible();

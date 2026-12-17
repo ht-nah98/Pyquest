@@ -13,11 +13,11 @@ test('a child downloads the open course, and never the draft one', async ({ page
   await page.getByTestId('course-bay-qua-khe').click();
   await expect(page.getByTestId('lesson-l25')).toBeVisible();
   await expect.poll(() => new Set(bodies).size).toBe(26);
-  await page.goto('/c/ham-ngoc');
+  await page.goto('/c/tu-duy-code');
   await page.waitForURL((u) => u.pathname === '/courses');
   await page.goto('/l/l01/code');
   await pythonReady(page);
-  expect(bodies.filter((id) => id.startsWith('h'))).toEqual([]);
+  expect(bodies.filter((id) => id.startsWith('t'))).toEqual([]);
 });
 
 test('the network is down: the page says so, and ↻ opens the lesson once it is back', async ({
