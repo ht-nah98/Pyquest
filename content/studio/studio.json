@@ -128,6 +128,266 @@
       "hint": "Dùng vòng for: đèn thứ i có x = 60 + i * 120. Viết một đèn trong vòng lặp là được cả năm đèn."
     }
   ],
+  "guides": [
+    {
+      "id": "nha-nho",
+      "title": "🏠 Ngôi nhà",
+      "level": 1,
+      "idea": "Tách vật thành hình khối",
+      "start": "from pyquest import *\n\nclear(\"skyblue\")\n",
+      "look": "Ngôi nhà chỉ có 3 loại hình: chữ nhật, tam giác, tròn. Em đếm xem có mấy hình nhé! Rồi bấm Bước sau.",
+      "steps": [
+        {
+          "text": "Nền cỏ và thân nhà là 2 hình chữ nhật. Nền cỏ vẽ trước. Thân nhà: góc trên bên trái ở (150, 300), rộng 300, cao 220.",
+          "hint": "draw_rect(150, 300, 300, 220, \"wheat\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 500, 600, 100, \"yellowgreen\")\ndraw_rect(150, 300, 300, 220, \"wheat\")\n"
+        },
+        {
+          "text": "Mái nhà là một tam giác. Hai góc dưới nằm ngay mép trên thân nhà, nên y của chúng đều là 300.",
+          "hint": "draw_triangle(120, 300, 300, 160, 480, 300, \"firebrick\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 500, 600, 100, \"yellowgreen\")\ndraw_rect(150, 300, 300, 220, \"wheat\")\ndraw_triangle(120, 300, 300, 160, 480, 300, \"firebrick\")\n"
+        },
+        {
+          "text": "Cửa và 2 cửa sổ cũng là chữ nhật, nhưng nhỏ hơn và nằm bên trong thân nhà.",
+          "hint": "draw_rect(270, 420, 60, 100, \"saddlebrown\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 500, 600, 100, \"yellowgreen\")\ndraw_rect(150, 300, 300, 220, \"wheat\")\ndraw_triangle(120, 300, 300, 160, 480, 300, \"firebrick\")\ndraw_rect(270, 420, 60, 100, \"saddlebrown\")\ndraw_rect(180, 340, 60, 60, \"lightblue\")\ndraw_rect(360, 340, 60, 60, \"lightblue\")\n"
+        },
+        {
+          "text": "Mặt trời là hình tròn: chỉ cần chỗ tâm và bán kính.",
+          "hint": "draw_circle(500, 90, 50, \"gold\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 500, 600, 100, \"yellowgreen\")\ndraw_rect(150, 300, 300, 220, \"wheat\")\ndraw_triangle(120, 300, 300, 160, 480, 300, \"firebrick\")\ndraw_rect(270, 420, 60, 100, \"saddlebrown\")\ndraw_rect(180, 340, 60, 60, \"lightblue\")\ndraw_rect(360, 340, 60, 60, \"lightblue\")\ndraw_circle(500, 90, 50, \"gold\")\n"
+        }
+      ],
+      "finale": "Xong rồi! Giờ em đổi màu mái, thêm ống khói (một chữ nhật nhỏ trên mái) hay vẽ thêm cái cây nhé."
+    },
+    {
+      "id": "may-troi",
+      "title": "☁️ Mặt trời và mây",
+      "level": 1,
+      "idea": "Ghép nhiều hình chồng lên nhau",
+      "start": "from pyquest import *\n\nclear(\"skyblue\")\n",
+      "look": "Không có lệnh vẽ mây! Đám mây là nhiều hình tròn trắng chồng lên nhau. Tia nắng là các nét thẳng.",
+      "steps": [
+        {
+          "text": "Mặt trời là một hình tròn vàng ở góc trên bên trái.",
+          "hint": "draw_circle(120, 120, 60, \"gold\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_circle(120, 120, 60, \"gold\")\n"
+        },
+        {
+          "text": "Tia nắng là 4 nét: trên, dưới, trái, phải. Mỗi nét bắt đầu cách tâm mặt trời 75.",
+          "hint": "draw_line(120, 20, 120, 45, \"orange\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_circle(120, 120, 60, \"gold\")\ndraw_line(120, 20, 120, 45, \"orange\")\ndraw_line(120, 195, 120, 220, \"orange\")\ndraw_line(20, 120, 45, 120, \"orange\")\ndraw_line(195, 120, 220, 120, \"orange\")\n"
+        },
+        {
+          "text": "Đám mây 1: 3 hình tròn trắng chồng lên nhau, hình giữa to nhất. Thêm một elip dẹt ở dưới cho đáy mây phẳng.",
+          "hint": "draw_circle(380, 125, 55, \"white\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_circle(120, 120, 60, \"gold\")\ndraw_line(120, 20, 120, 45, \"orange\")\ndraw_line(120, 195, 120, 220, \"orange\")\ndraw_line(20, 120, 45, 120, \"orange\")\ndraw_line(195, 120, 220, 120, \"orange\")\ndraw_circle(330, 150, 40, \"white\")\ndraw_circle(380, 125, 55, \"white\")\ndraw_circle(430, 150, 40, \"white\")\ndraw_ellipse(380, 165, 180, 50, \"white\")\n"
+        },
+        {
+          "text": "Đám mây 2 giống đám 1 nhưng nhỏ hơn: bán kính nhỏ lại, các tâm gần nhau hơn.",
+          "hint": "draw_circle(235, 285, 40, \"white\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_circle(120, 120, 60, \"gold\")\ndraw_line(120, 20, 120, 45, \"orange\")\ndraw_line(120, 195, 120, 220, \"orange\")\ndraw_line(20, 120, 45, 120, \"orange\")\ndraw_line(195, 120, 220, 120, \"orange\")\ndraw_circle(330, 150, 40, \"white\")\ndraw_circle(380, 125, 55, \"white\")\ndraw_circle(430, 150, 40, \"white\")\ndraw_ellipse(380, 165, 180, 50, \"white\")\ndraw_circle(200, 300, 30, \"white\")\ndraw_circle(235, 285, 40, \"white\")\ndraw_circle(270, 300, 30, \"white\")\ndraw_ellipse(235, 312, 130, 36, \"white\")\n"
+        },
+        {
+          "text": "Đồi cỏ là một elip rất to. Nửa dưới của nó ra ngoài sân nên chỉ thấy nửa trên.",
+          "hint": "draw_ellipse(300, 600, 800, 300, \"yellowgreen\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_circle(120, 120, 60, \"gold\")\ndraw_line(120, 20, 120, 45, \"orange\")\ndraw_line(120, 195, 120, 220, \"orange\")\ndraw_line(20, 120, 45, 120, \"orange\")\ndraw_line(195, 120, 220, 120, \"orange\")\ndraw_circle(330, 150, 40, \"white\")\ndraw_circle(380, 125, 55, \"white\")\ndraw_circle(430, 150, 40, \"white\")\ndraw_ellipse(380, 165, 180, 50, \"white\")\ndraw_circle(200, 300, 30, \"white\")\ndraw_circle(235, 285, 40, \"white\")\ndraw_circle(270, 300, 30, \"white\")\ndraw_ellipse(235, 312, 130, 36, \"white\")\ndraw_ellipse(300, 600, 800, 300, \"yellowgreen\")\n"
+        }
+      ],
+      "finale": "Đẹp quá! Thêm đám mây thứ 3, hay đổi trời xanh thành trời hoàng hôn màu cam xem sao."
+    },
+    {
+      "id": "con-meo",
+      "title": "🐱 Con mèo",
+      "level": 2,
+      "idea": "Vẽ sau thì nằm trên",
+      "start": "from pyquest import *\n\nclear(\"lavender\")\n",
+      "look": "Con mèo có: thân elip, đầu tròn, 2 tai tam giác, mắt, mũi, ria. Hình vẽ sau sẽ đè lên hình vẽ trước, nên thứ tự rất quan trọng!",
+      "steps": [
+        {
+          "text": "Đuôi vẽ TRƯỚC thân, để thân đè lên gốc đuôi. Đuôi là elip dài đứng, thân là elip to nằm ngang.",
+          "hint": "draw_ellipse(300, 450, 260, 200, \"orange\")",
+          "code": "from pyquest import *\n\nclear(\"lavender\")\ndraw_ellipse(440, 430, 50, 180, \"darkorange\")\ndraw_ellipse(300, 450, 260, 200, \"orange\")\n"
+        },
+        {
+          "text": "Tai vẽ trước đầu. Đầu tròn đè lên chân tai, nên tai trông như mọc ra từ đầu.",
+          "hint": "draw_circle(300, 260, 100, \"orange\")",
+          "code": "from pyquest import *\n\nclear(\"lavender\")\ndraw_ellipse(440, 430, 50, 180, \"darkorange\")\ndraw_ellipse(300, 450, 260, 200, \"orange\")\ndraw_triangle(215, 210, 240, 120, 290, 190, \"darkorange\")\ndraw_triangle(310, 190, 360, 120, 385, 210, \"darkorange\")\ndraw_circle(300, 260, 100, \"orange\")\n"
+        },
+        {
+          "text": "Mắt: tròn trắng trước, tròn đen nhỏ sau. Thử đổi thứ tự xem, con ngươi sẽ biến mất!",
+          "hint": "draw_circle(260, 248, 9, \"black\")",
+          "code": "from pyquest import *\n\nclear(\"lavender\")\ndraw_ellipse(440, 430, 50, 180, \"darkorange\")\ndraw_ellipse(300, 450, 260, 200, \"orange\")\ndraw_triangle(215, 210, 240, 120, 290, 190, \"darkorange\")\ndraw_triangle(310, 190, 360, 120, 385, 210, \"darkorange\")\ndraw_circle(300, 260, 100, \"orange\")\ndraw_circle(260, 245, 18, \"white\")\ndraw_circle(340, 245, 18, \"white\")\ndraw_circle(260, 248, 9, \"black\")\ndraw_circle(340, 248, 9, \"black\")\n"
+        },
+        {
+          "text": "Mũi là tam giác nhỏ màu hồng. Ria là 4 nét: 2 bên trái, 2 bên phải.",
+          "hint": "draw_line(240, 295, 180, 285, \"black\")",
+          "code": "from pyquest import *\n\nclear(\"lavender\")\ndraw_ellipse(440, 430, 50, 180, \"darkorange\")\ndraw_ellipse(300, 450, 260, 200, \"orange\")\ndraw_triangle(215, 210, 240, 120, 290, 190, \"darkorange\")\ndraw_triangle(310, 190, 360, 120, 385, 210, \"darkorange\")\ndraw_circle(300, 260, 100, \"orange\")\ndraw_circle(260, 245, 18, \"white\")\ndraw_circle(340, 245, 18, \"white\")\ndraw_circle(260, 248, 9, \"black\")\ndraw_circle(340, 248, 9, \"black\")\ndraw_triangle(290, 280, 310, 280, 300, 295, \"pink\")\ndraw_line(240, 295, 180, 285, \"black\")\ndraw_line(240, 305, 180, 315, \"black\")\ndraw_line(360, 295, 420, 285, \"black\")\ndraw_line(360, 305, 420, 315, \"black\")\n"
+        }
+      ],
+      "finale": "Mèo xong rồi! Thêm cái miệng bằng draw_arc, thêm 4 cái chân, hay đổi thành mèo đen nhé."
+    },
+    {
+      "id": "cai-cay",
+      "title": "🌳 Cái cây",
+      "level": 2,
+      "idea": "Đối xứng hai bên",
+      "start": "from pyquest import *\n\nclear(\"lightcyan\")\n",
+      "look": "Cây này đối xứng: bên trái và bên phải giống nhau như soi gương. Đường ở giữa là x = 300.",
+      "steps": [
+        {
+          "text": "Nền cỏ trước. Thân cây ở giữa: x = 270, rộng 60, nên giữa thân đúng x = 300.",
+          "hint": "draw_rect(270, 330, 60, 200, \"saddlebrown\")",
+          "code": "from pyquest import *\n\nclear(\"lightcyan\")\ndraw_rect(0, 520, 600, 80, \"olivedrab\")\ndraw_rect(270, 330, 60, 200, \"saddlebrown\")\n"
+        },
+        {
+          "text": "Tán lá giữa là hình tròn to, tâm ở x = 300.",
+          "hint": "draw_circle(300, 230, 110, \"forestgreen\")",
+          "code": "from pyquest import *\n\nclear(\"lightcyan\")\ndraw_rect(0, 520, 600, 80, \"olivedrab\")\ndraw_rect(270, 330, 60, 200, \"saddlebrown\")\ndraw_circle(300, 230, 110, \"forestgreen\")\n"
+        },
+        {
+          "text": "Tán trái ở x = 200, cách giữa 100. Tán phải cũng cách giữa 100: x = 300 + 100 = 400.",
+          "hint": "draw_circle(400, 290, 75, \"forestgreen\")",
+          "code": "from pyquest import *\n\nclear(\"lightcyan\")\ndraw_rect(0, 520, 600, 80, \"olivedrab\")\ndraw_rect(270, 330, 60, 200, \"saddlebrown\")\ndraw_circle(300, 230, 110, \"forestgreen\")\ndraw_circle(200, 290, 75, \"forestgreen\")\ndraw_circle(400, 290, 75, \"forestgreen\")\n"
+        },
+        {
+          "text": "Quả cũng đối xứng: quả bên trái ở x thì quả bên phải ở 600 - x. Ví dụ 240 và 360.",
+          "hint": "draw_circle(360, 220, 14, \"red\")",
+          "code": "from pyquest import *\n\nclear(\"lightcyan\")\ndraw_rect(0, 520, 600, 80, \"olivedrab\")\ndraw_rect(270, 330, 60, 200, \"saddlebrown\")\ndraw_circle(300, 230, 110, \"forestgreen\")\ndraw_circle(200, 290, 75, \"forestgreen\")\ndraw_circle(400, 290, 75, \"forestgreen\")\ndraw_circle(240, 220, 14, \"red\")\ndraw_circle(360, 220, 14, \"red\")\ndraw_circle(180, 300, 14, \"red\")\ndraw_circle(420, 300, 14, \"red\")\n"
+        }
+      ],
+      "finale": "Thêm quả nữa, nhớ đặt từng cặp đối xứng. Hay vẽ 2 cây nhỏ ở hai bên, cách giữa bằng nhau."
+    },
+    {
+      "id": "con-ca",
+      "title": "🐟 Con cá",
+      "level": 2,
+      "idea": "Phần giống nhau thì chép rồi đổi số",
+      "start": "from pyquest import *\n\nclear(\"deepskyblue\")\n",
+      "look": "Hai con cá giống hệt nhau, chỉ khác chỗ bơi. Vẽ xong con thứ nhất, chép code rồi đổi số là có con thứ hai!",
+      "steps": [
+        {
+          "text": "Đáy biển: cát là chữ nhật nằm ngang, rong là elip dài đứng.",
+          "hint": "draw_rect(0, 530, 600, 70, \"khaki\")",
+          "code": "from pyquest import *\n\nclear(\"deepskyblue\")\ndraw_rect(0, 530, 600, 70, \"khaki\")\ndraw_ellipse(80, 480, 30, 120, \"seagreen\")\ndraw_ellipse(520, 470, 30, 140, \"seagreen\")\n"
+        },
+        {
+          "text": "Cá 1: đuôi tam giác, thân elip, mắt tròn. Thân có tâm ở (200, 200).",
+          "hint": "draw_ellipse(200, 200, 140, 80, \"orange\")",
+          "code": "from pyquest import *\n\nclear(\"deepskyblue\")\ndraw_rect(0, 530, 600, 70, \"khaki\")\ndraw_ellipse(80, 480, 30, 120, \"seagreen\")\ndraw_ellipse(520, 470, 30, 140, \"seagreen\")\ndraw_triangle(140, 200, 100, 160, 100, 240, \"orange\")\ndraw_ellipse(200, 200, 140, 80, \"orange\")\ndraw_circle(240, 190, 8, \"black\")\n"
+        },
+        {
+          "text": "Cá 2: chép 3 dòng của cá 1, cộng 200 vào mọi số x và cộng 150 vào mọi số y.",
+          "hint": "draw_ellipse(400, 350, 140, 80, \"orange\")",
+          "code": "from pyquest import *\n\nclear(\"deepskyblue\")\ndraw_rect(0, 530, 600, 70, \"khaki\")\ndraw_ellipse(80, 480, 30, 120, \"seagreen\")\ndraw_ellipse(520, 470, 30, 140, \"seagreen\")\ndraw_triangle(140, 200, 100, 160, 100, 240, \"orange\")\ndraw_ellipse(200, 200, 140, 80, \"orange\")\ndraw_circle(240, 190, 8, \"black\")\ndraw_triangle(340, 350, 300, 310, 300, 390, \"orange\")\ndraw_ellipse(400, 350, 140, 80, \"orange\")\ndraw_circle(440, 340, 8, \"black\")\n"
+        },
+        {
+          "text": "Bong bóng là các hình tròn trắng nhỏ, bay lên phía trước mỗi con cá.",
+          "hint": "draw_circle(270, 160, 10, \"white\")",
+          "code": "from pyquest import *\n\nclear(\"deepskyblue\")\ndraw_rect(0, 530, 600, 70, \"khaki\")\ndraw_ellipse(80, 480, 30, 120, \"seagreen\")\ndraw_ellipse(520, 470, 30, 140, \"seagreen\")\ndraw_triangle(140, 200, 100, 160, 100, 240, \"orange\")\ndraw_ellipse(200, 200, 140, 80, \"orange\")\ndraw_circle(240, 190, 8, \"black\")\ndraw_triangle(340, 350, 300, 310, 300, 390, \"orange\")\ndraw_ellipse(400, 350, 140, 80, \"orange\")\ndraw_circle(440, 340, 8, \"black\")\ndraw_circle(270, 160, 10, \"white\")\ndraw_circle(285, 130, 7, \"white\")\ndraw_circle(470, 310, 10, \"white\")\ndraw_circle(485, 280, 7, \"white\")\n"
+        }
+      ],
+      "finale": "Thêm cá thứ 3 ở chỗ khác, đổi màu cho nó. Chép nhiều thấy mỏi? Bài đèn lồng sẽ chỉ cách vẽ bằng một lệnh!"
+    },
+    {
+      "id": "hang-rao-go",
+      "title": "🪵 Hàng rào",
+      "level": 2,
+      "idea": "Lặp bằng for",
+      "start": "from pyquest import *\n\nclear(\"skyblue\")\n",
+      "look": "Hàng rào có 8 cọc giống hệt nhau, cách đều nhau. Vẽ tay 8 lần thì mỏi! Một vòng for vẽ hết.",
+      "steps": [
+        {
+          "text": "Bãi cỏ trước: một chữ nhật rộng hết sân.",
+          "hint": "draw_rect(0, 450, 600, 150, \"limegreen\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 450, 600, 150, \"limegreen\")\n"
+        },
+        {
+          "text": "Hai thanh ngang chạy dài hết sân.",
+          "hint": "draw_rect(0, 340, 600, 20, \"peru\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 450, 600, 150, \"limegreen\")\ndraw_rect(0, 340, 600, 20, \"peru\")\ndraw_rect(0, 400, 600, 20, \"peru\")\n"
+        },
+        {
+          "text": "Cọc đầu ở x = 20, mỗi cọc sau cách 75. Trong vòng for, x của cọc là 20 + i * 75.",
+          "hint": "draw_rect(20 + i * 75, 300, 40, 180, \"burlywood\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 450, 600, 150, \"limegreen\")\ndraw_rect(0, 340, 600, 20, \"peru\")\ndraw_rect(0, 400, 600, 20, \"peru\")\nfor i in range(8):\n    draw_rect(20 + i * 75, 300, 40, 180, \"burlywood\")\n"
+        },
+        {
+          "text": "Đầu cọc nhọn là tam giác. Thêm một vòng for nữa, tính x giống hệt vòng trước.",
+          "hint": "draw_triangle(20 + i * 75, 300, 40 + i * 75, 270, 60 + i * 75, 300, \"burlywood\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 450, 600, 150, \"limegreen\")\ndraw_rect(0, 340, 600, 20, \"peru\")\ndraw_rect(0, 400, 600, 20, \"peru\")\nfor i in range(8):\n    draw_rect(20 + i * 75, 300, 40, 180, \"burlywood\")\nfor i in range(8):\n    draw_triangle(20 + i * 75, 300, 40 + i * 75, 270, 60 + i * 75, 300, \"burlywood\")\n"
+        },
+        {
+          "text": "Hàng hoa dưới chân rào: 10 bông vàng, mỗi bông cách nhau 60.",
+          "hint": "draw_circle(30 + i * 60, 540, 10, \"yellow\")",
+          "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 450, 600, 150, \"limegreen\")\ndraw_rect(0, 340, 600, 20, \"peru\")\ndraw_rect(0, 400, 600, 20, \"peru\")\nfor i in range(8):\n    draw_rect(20 + i * 75, 300, 40, 180, \"burlywood\")\nfor i in range(8):\n    draw_triangle(20 + i * 75, 300, 40 + i * 75, 270, 60 + i * 75, 300, \"burlywood\")\nfor i in range(10):\n    draw_circle(30 + i * 60, 540, 10, \"yellow\")\n"
+        }
+      ],
+      "finale": "Đổi 8 thành 12 xem hàng rào thế nào? Đổi 75 thành số khác cho rào thưa hay dày nhé."
+    },
+    {
+      "id": "troi-sao",
+      "title": "✨ Bầu trời sao",
+      "level": 3,
+      "idea": "Ngẫu nhiên",
+      "start": "from pyquest import *\n\nclear(\"midnightblue\")\n",
+      "look": "Không ai đặt từng ngôi sao! Máy chọn chỗ ngẫu nhiên bằng random_int, mỗi vòng lặp một sao.",
+      "steps": [
+        {
+          "text": "Trăng khuyết: một tròn vàng nhạt, rồi một tròn màu trời đè lệch lên. Hình vẽ sau che hình vẽ trước!",
+          "hint": "draw_circle(495, 95, 55, \"midnightblue\")",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_circle(470, 110, 60, \"lightyellow\")\ndraw_circle(495, 95, 55, \"midnightblue\")\n"
+        },
+        {
+          "text": "60 ngôi sao: mỗi vòng lấy x, y ngẫu nhiên rồi vẽ một tròn nhỏ. Sao ở trên trời nên y chỉ từ 0 tới 400.",
+          "hint": "x = random_int(0, 600)",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_circle(470, 110, 60, \"lightyellow\")\ndraw_circle(495, 95, 55, \"midnightblue\")\nfor i in range(60):\n    x = random_int(0, 600)\n    y = random_int(0, 400)\n    draw_circle(x, y, 2, \"white\")\n"
+        },
+        {
+          "text": "Hai ngọn đồi tối là 2 elip to, đè lên các sao ở thấp.",
+          "hint": "draw_ellipse(150, 600, 500, 260, \"darkslateblue\")",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_circle(470, 110, 60, \"lightyellow\")\ndraw_circle(495, 95, 55, \"midnightblue\")\nfor i in range(60):\n    x = random_int(0, 600)\n    y = random_int(0, 400)\n    draw_circle(x, y, 2, \"white\")\ndraw_ellipse(150, 600, 500, 260, \"darkslateblue\")\ndraw_ellipse(480, 620, 500, 240, \"indigo\")\n"
+        },
+        {
+          "text": "Thêm 5 sao to màu vàng, cũng ở chỗ ngẫu nhiên.",
+          "hint": "draw_circle(x, y, 5, \"gold\")",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_circle(470, 110, 60, \"lightyellow\")\ndraw_circle(495, 95, 55, \"midnightblue\")\nfor i in range(60):\n    x = random_int(0, 600)\n    y = random_int(0, 400)\n    draw_circle(x, y, 2, \"white\")\ndraw_ellipse(150, 600, 500, 260, \"darkslateblue\")\ndraw_ellipse(480, 620, 500, 240, \"indigo\")\nfor i in range(5):\n    x = random_int(20, 580)\n    y = random_int(20, 300)\n    draw_circle(x, y, 5, \"gold\")\n"
+        }
+      ],
+      "finale": "Đổi 60 thành 200 xem trời dày sao cỡ nào. Thêm sao băng là một nét chéo màu trắng nhé."
+    },
+    {
+      "id": "den-long-hoi-an",
+      "title": "🏮 Đèn lồng",
+      "level": 3,
+      "idea": "Tự đặt lệnh (def) cho vật vẽ nhiều lần",
+      "start": "from pyquest import *\n\nclear(\"midnightblue\")\n",
+      "look": "Mỗi đèn lồng có dây treo, thân elip, nắp trên, nắp dưới. 4 đèn giống nhau, chỉ khác chỗ và màu: tự đặt một lệnh vẽ đèn!",
+      "steps": [
+        {
+          "text": "Một sợi dây vàng căng ngang trời.",
+          "hint": "draw_line(0, 80, 600, 80, \"goldenrod\")",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_line(0, 80, 600, 80, \"goldenrod\")\n"
+        },
+        {
+          "text": "Đặt lệnh den_long(x, mau): dây treo, thân elip, nắp trên, nắp dưới. Rồi gọi nó một lần ở x = 100.",
+          "hint": "def den_long(x, mau):",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_line(0, 80, 600, 80, \"goldenrod\")\n\ndef den_long(x, mau):\n    draw_line(x, 80, x, 130, \"goldenrod\")\n    draw_ellipse(x, 190, 90, 110, mau)\n    draw_rect(x - 25, 130, 50, 12, \"gold\")\n    draw_rect(x - 25, 238, 50, 12, \"gold\")\n\nden_long(100, \"red\")\n"
+        },
+        {
+          "text": "Gọi den_long thêm 3 lần, mỗi lần một x và một màu khác. Một dòng là thêm một đèn!",
+          "hint": "den_long(250, \"orange\")",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_line(0, 80, 600, 80, \"goldenrod\")\n\ndef den_long(x, mau):\n    draw_line(x, 80, x, 130, \"goldenrod\")\n    draw_ellipse(x, 190, 90, 110, mau)\n    draw_rect(x - 25, 130, 50, 12, \"gold\")\n    draw_rect(x - 25, 238, 50, 12, \"gold\")\n\nden_long(100, \"red\")\nden_long(250, \"orange\")\nden_long(400, \"crimson\")\nden_long(530, \"deeppink\")\n"
+        },
+        {
+          "text": "Mặt sông: chữ nhật xanh đậm, và vài nét sóng vẽ bằng vòng for.",
+          "hint": "draw_rect(0, 460, 600, 140, \"navy\")",
+          "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_line(0, 80, 600, 80, \"goldenrod\")\n\ndef den_long(x, mau):\n    draw_line(x, 80, x, 130, \"goldenrod\")\n    draw_ellipse(x, 190, 90, 110, mau)\n    draw_rect(x - 25, 130, 50, 12, \"gold\")\n    draw_rect(x - 25, 238, 50, 12, \"gold\")\n\nden_long(100, \"red\")\nden_long(250, \"orange\")\nden_long(400, \"crimson\")\nden_long(530, \"deeppink\")\ndraw_rect(0, 460, 600, 140, \"navy\")\nfor i in range(4):\n    draw_line(60 + i * 150, 510, 120 + i * 150, 510, \"lightblue\")\n"
+        }
+      ],
+      "finale": "Thêm tua cho đèn: viết thêm một dòng draw_line trong def. Một dòng thôi mà đèn nào cũng có tua!"
+    }
+  ],
   "pictureGroups": [
     {
       "id": "chim",
