@@ -18,7 +18,7 @@ test('Tư Duy Code: the coach reads a child’s problem code and runs every test
   await page.getByTestId('to-coach').click();
   await page.getByTestId('new-login').fill('an');
   await page.getByTestId('new-nickname').fill('An');
-  await page.getByTestId('new-pin').fill('123456');
+  await page.getByTestId('new-password').fill('an2015');
   await page.getByTestId('new-go').click();
   await expect(page.getByTestId('new-result')).toBeVisible();
 
