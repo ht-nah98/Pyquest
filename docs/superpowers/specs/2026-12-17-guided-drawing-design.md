@@ -52,7 +52,7 @@ Tám tranh đầu: HLV cho mở ngay để dạy tối 17/12 (chưa qua dạy th
   thẻ thì tạo một tranh mới, đặt tên theo tranh hướng dẫn, code là `start`.
 - Màn vẽ: ô 💡 Thử thách đổi thành **thẻ bước** "🪜 Con mèo · Bước 2/5": chữ của bước, nút 💡 Gợi ý (hiện `hint`),
   ← Bước trước, Bước sau →.
-  - **Bước Nhìn:** cả tranh hiện mờ trên sân, mỗi hình có viền màu và tên ("tròn", "tam giác"…). Quá 24 hình thì
+  - **Bước Nhìn:** cả tranh hiện mờ trên sân, mỗi hình có viền màu và tên ("tròn", "tam giác"…). Quá 32 hình thì
     chỉ có viền, không có tên.
   - **Bước giữa:** hình của các bước trước hiện mờ; hình của bước này có viền vàng nét đứt. Bấm ▶: "Giống bước này
     N%". Từ 70% hiện ✓. Bước sau luôn bấm được.
@@ -72,6 +72,9 @@ Tám tranh đầu: HLV cho mở ngay để dạy tối 17/12 (chưa qua dạy th
 | Hàng rào | lặp bằng `for` |
 | Bầu trời sao | ngẫu nhiên |
 | Đèn lồng | tự đặt lệnh (`def`) cho vật vẽ nhiều lần |
+| 🐶 Chó ngồi (17/12, theo tranh HLV gửi) | hình to trước, chi tiết sau |
+| 🐕 Chó đứng | con vật đứng = thân + 4 chân + đầu; chân vẽ trước thân |
+| 🌭 Chó lạp xưởng | hình dài: tròn ở hai đầu, chữ nhật ở giữa |
 
 ## 6. Để người làm tự quyết
 

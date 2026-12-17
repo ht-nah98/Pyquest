@@ -9,7 +9,7 @@ test('iPad: 🪜 pick a guide by finger; the step card and the stage fit the scr
   await asCoach(page);
   await page.getByTestId('to-studio').tap();
   await page.getByTestId('guide-mode').tap();
-  await expect(page.locator('[data-testid="template-thumb"][data-drawn="true"]')).toHaveCount(8, {
+  await expect(page.locator('[data-testid="template-thumb"][data-drawn="true"]')).toHaveCount(11, {
     timeout: 30_000,
   });
   await expectNoPageScroll(page);

@@ -11,7 +11,7 @@ import { drawEvent } from './render';
 export type Parts = { events: readonly DrawEvent[]; from: number; labels: boolean };
 
 /** Labels only when they stay readable; a sky of stars gets outlines alone. */
-export const MAX_LABELS = 24;
+export const MAX_LABELS = 32;
 
 /** How strong done shapes are, and this step's. */
 const DONE = 0.3;
@@ -147,16 +147,28 @@ function stroke(c: CanvasRenderingContext2D, color: string, dash: number[]) {
   c.restore();
 }
 
+const LABEL_FONT = 'bold 20px Nunito, sans-serif';
+const LABEL_HEIGHT = 26;
+
+/** How wide a label's pill is, in stage units. */
+function labelWidth(c: CanvasRenderingContext2D, text: string): number {
+  c.save();
+  c.font = LABEL_FONT;
+  const w = c.measureText(text).width + 12;
+  c.restore();
+  return w;
+}
+
 function label(c: CanvasRenderingContext2D, text: string, x: number, y: number, color: string) {
   c.save();
   c.globalAlpha = 1;
-  c.font = 'bold 20px Nunito, sans-serif';
+  c.font = LABEL_FONT;
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  const w = c.measureText(text).width + 12;
+  const w = labelWidth(c, text);
   c.fillStyle = color;
   c.beginPath();
-  c.roundRect(x - w / 2, y - 13, w, 26, 13);
+  c.roundRect(x - w / 2, y - LABEL_HEIGHT / 2, w, LABEL_HEIGHT, LABEL_HEIGHT / 2);
   c.fill();
   c.fillStyle = 'white';
   c.fillText(text, x, y + 1);
@@ -185,12 +197,18 @@ export function paintParts(c: CanvasRenderingContext2D, p: Parts, size: StageSiz
   const colorOf = (e: DrawEvent) => KIND_COLOR[shapeLabel(e) ?? ''] ?? '#1b2233';
   for (const e of shapes) if (outlinePath(c, e)) stroke(c, colorOf(e), []);
   if (shapes.length > MAX_LABELS) return;
-  // Labels last, above every outline; two labels on one spot hide each other, so the first one stays.
-  const placed: { x: number; y: number }[] = [];
+  // Labels last, above every outline. Two pills that would overlap hide each other, so the first one stays.
+  const placed: { x: number; y: number; w: number }[] = [];
   for (const e of shapes) {
     const at = shapeCenter(e);
-    if (at === null || placed.some((q) => Math.hypot(q.x - at.x, q.y - at.y) < 30)) continue;
-    placed.push(at);
-    label(c, shapeLabel(e) ?? '', at.x, at.y, colorOf(e));
+    const text = shapeLabel(e) ?? '';
+    if (at === null) continue;
+    const w = labelWidth(c, text);
+    const hits = placed.some(
+      (q) => Math.abs(q.x - at.x) < (q.w + w) / 2 + 2 && Math.abs(q.y - at.y) < LABEL_HEIGHT + 2,
+    );
+    if (hits) continue;
+    placed.push({ ...at, w });
+    label(c, text, at.x, at.y, colorOf(e));
   }
 }
