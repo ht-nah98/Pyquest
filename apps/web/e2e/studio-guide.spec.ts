@@ -59,7 +59,9 @@ test('🪜 Vẽ từng bước: look, draw a step, see it match, keep the step a
   await expect(page.getByTestId('guide-likeness')).toContainText('Giống bước này 100%');
   // The blocks follow the typed code.
   await expect(
-    page.locator('.blocklyWorkspace > .blocklyBlockCanvas .blocklyText', { hasText: 'darkorange' }).first(),
+    page
+      .locator('.blocklyWorkspace > .blocklyBlockCanvas .blocklyText', { hasText: 'darkorange' })
+      .first(),
   ).toBeVisible();
   await expect(page.getByTestId('guide-likeness')).toContainText('✓');
 
