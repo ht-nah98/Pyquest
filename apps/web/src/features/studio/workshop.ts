@@ -2,6 +2,7 @@ import type {
   Maps,
   Studio,
   StudioChallenge,
+  StudioGuide,
   StudioPictureGroup,
   StudioTemplate,
 } from '@pyquest/content-schema';
@@ -27,6 +28,8 @@ export type Workshop = {
   freeStarter: string | null;
   /** 📐 templates shown faintly to trace over. */
   traces: readonly StudioTemplate[];
+  /** 🪜 step-by-step pictures (spec 2026-12-17). */
+  guides: readonly StudioGuide[];
   /** Programs copied into a new piece of work (🗺️ map starters). */
   starters: readonly StudioTemplate[];
   /** Children see it; false only for maps the coach has not opened yet. */
@@ -47,6 +50,7 @@ export function studioWorkshop(studio: Studio): Workshop {
     pictureGroups: studio.pictureGroups,
     freeStarter: studio.starter,
     traces: studio.templates,
+    guides: studio.guides,
     starters: [],
     open: true,
   };
@@ -64,6 +68,7 @@ export function mapsWorkshop(maps: Maps): Workshop {
     pictureGroups: maps.pictureGroups,
     freeStarter: null,
     traces: [],
+    guides: [],
     starters: maps.starters,
     open: maps.open,
     ...(maps.guide === undefined ? {} : { guide: `/l/${maps.guide}` }),

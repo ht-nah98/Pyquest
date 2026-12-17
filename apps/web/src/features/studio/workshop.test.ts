@@ -11,6 +11,7 @@ const studio: Studio = {
   toolbox: ['pq_import'],
   challenges: [],
   templates: [tpl],
+  guides: [],
   pictureGroups: [],
 };
 const maps: Maps = {
