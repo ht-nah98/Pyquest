@@ -24,7 +24,29 @@
       "why": "Màn hình là hàng nghìn điểm màu. Tô từng điểm thì quá lâu, nên có lệnh tô cả một khối một lần.",
       "inside": "_num kiểm tra em đưa vào số thật. _paint gửi một lệnh vẽ cho trang web, trang web tô màu lên sân.",
       "example": "draw_rect(100, 300, 40, 40, \"gold\")",
-      "lesson": "l01"
+      "lesson": "l01",
+      "params": [
+        {
+          "name": "x",
+          "vi": "góc trên bên TRÁI của hình cách mép trái của sân bao nhiêu"
+        },
+        {
+          "name": "y",
+          "vi": "góc trên bên trái cách mép TRÊN bao nhiêu (số lớn là xuống dưới)"
+        },
+        {
+          "name": "rộng",
+          "vi": "chiều ngang của hình, tính sang phải từ x"
+        },
+        {
+          "name": "cao",
+          "vi": "chiều dọc của hình, tính xuống dưới từ y"
+        },
+        {
+          "name": "màu",
+          "vi": "màu tô, viết tên tiếng Anh trong ngoặc kép: \"red\", \"gold\", \"skyblue\"…"
+        }
+      ]
     },
     {
       "name": "clear",
@@ -33,7 +55,13 @@
       "why": "Mỗi khung hình phải xóa tranh cũ rồi vẽ lại, không thì nhân vật để lại một vệt dài phía sau.",
       "inside": "_emit gửi lệnh \"tô kín\" cho trang web.",
       "example": "clear(\"skyblue\")",
-      "lesson": "l01"
+      "lesson": "l01",
+      "params": [
+        {
+          "name": "màu",
+          "vi": "màu của cả sân (màu nền). Lệnh này xóa hết hình cũ."
+        }
+      ]
     },
     {
       "name": "WIDTH",
@@ -84,7 +112,17 @@
       "why": "Máy tính làm đúng từng bước, không tự \"đoán\" được. Thư viện dùng một công thức tạo ra dãy số trông như ngẫu nhiên.",
       "inside": "_state[\"rng\"] là máy tạo số của Python (thư viện random). Cùng một hạt giống thì ra cùng một dãy số, nên bài kiểm tra luôn giống nhau.",
       "example": "gap_y = random_int(80, 300)",
-      "lesson": "l14"
+      "lesson": "l14",
+      "params": [
+        {
+          "name": "nhỏ_nhất",
+          "vi": "số nhỏ nhất có thể ra"
+        },
+        {
+          "name": "lớn_nhất",
+          "vi": "số lớn nhất có thể ra. Mỗi lần chạy máy chọn một số ở giữa"
+        }
+      ]
     },
     {
       "name": "draw_text",
@@ -93,7 +131,29 @@
       "why": "Mỗi chữ cái là một hình nhỏ. Có lệnh vẽ sẵn để em khỏi tự vẽ từng chữ bằng ô vuông.",
       "inside": "_emit gửi chữ, chỗ đặt và cỡ chữ cho trang web; trang web dùng phông chữ có sẵn để vẽ.",
       "example": "draw_text(str(score), 200, 60, 56)",
-      "lesson": "l16"
+      "lesson": "l16",
+      "params": [
+        {
+          "name": "chữ",
+          "vi": "chữ muốn viết, trong ngoặc kép"
+        },
+        {
+          "name": "x",
+          "vi": "GIỮA dòng chữ cách mép trái"
+        },
+        {
+          "name": "y",
+          "vi": "giữa dòng chữ cách mép trên"
+        },
+        {
+          "name": "cỡ",
+          "vi": "chữ to bao nhiêu, không ghi thì là 24"
+        },
+        {
+          "name": "màu",
+          "vi": "màu tô, viết tên tiếng Anh trong ngoặc kép: \"red\", \"gold\", \"skyblue\"…"
+        }
+      ]
     },
     {
       "name": "str",
@@ -135,7 +195,25 @@
       "vi": "Tô một hình tròn, (x, y) là tâm, bán kính là khoảng cách từ tâm ra mép. Bán kính không được âm. Thêm border=\"black\" để có viền; màu None là hình rỗng, chỉ có viền.",
       "why": "Ghép hình tròn từ ô vuông thì mép răng cưa và rất lâu. Lệnh này để máy tính tính giúp mọi điểm trên đường tròn.",
       "inside": "_num kiểm tra em đưa vào số thật. _paint gửi tâm, bán kính và màu cho trang web, trang web tô hình tròn.",
-      "example": "draw_circle(300, 150, 80, \"gold\")"
+      "example": "draw_circle(300, 150, 80, \"gold\")",
+      "params": [
+        {
+          "name": "x",
+          "vi": "TÂM hình tròn cách mép trái bao nhiêu"
+        },
+        {
+          "name": "y",
+          "vi": "TÂM hình tròn cách mép trên bao nhiêu"
+        },
+        {
+          "name": "bán_kính",
+          "vi": "từ tâm ra tới mép. Bán kính 50 thì hình rộng 100"
+        },
+        {
+          "name": "màu",
+          "vi": "màu tô, viết tên tiếng Anh trong ngoặc kép: \"red\", \"gold\", \"skyblue\"…"
+        }
+      ]
     },
     {
       "name": "draw_ellipse",
@@ -143,7 +221,29 @@
       "vi": "Tô một hình elip (hình tròn dẹt), (x, y) là tâm. Hợp để vẽ mặt, thân người, đám mây, bụi cây.",
       "why": "Mặt người, quả trứng, đám mây không tròn đều. Hình elip co giãn được theo chiều ngang và chiều dọc.",
       "inside": "_num kiểm tra em đưa vào số thật. _paint gửi màu tô và màu viền cho trang web.",
-      "example": "draw_ellipse(300, 200, 120, 160, \"peachpuff\")"
+      "example": "draw_ellipse(300, 200, 120, 160, \"peachpuff\")",
+      "params": [
+        {
+          "name": "x",
+          "vi": "TÂM elip cách mép trái bao nhiêu"
+        },
+        {
+          "name": "y",
+          "vi": "TÂM elip cách mép trên bao nhiêu"
+        },
+        {
+          "name": "rộng",
+          "vi": "cả chiều ngang của elip. Rộng hơn cao thì elip nằm"
+        },
+        {
+          "name": "cao",
+          "vi": "cả chiều dọc của elip. Cao hơn rộng thì elip đứng"
+        },
+        {
+          "name": "màu",
+          "vi": "màu tô, viết tên tiếng Anh trong ngoặc kép: \"red\", \"gold\", \"skyblue\"…"
+        }
+      ]
     },
     {
       "name": "draw_arc",
@@ -151,7 +251,37 @@
       "vi": "Vẽ một phần đường tròn, tâm (x, y). Góc tính bằng độ: 0 là bên phải, góc tăng theo chiều kim đồng hồ. Từ 0 tới 180 là nửa dưới: một nụ cười.",
       "why": "Nụ cười, cầu vồng, cánh chim là những đường cong. Đường thẳng không vẽ được đường cong mềm.",
       "inside": "_radius kiểm tra bán kính không âm. _emit gửi tâm, bán kính và hai góc cho trang web.",
-      "example": "draw_arc(300, 320, 40, 0, 180, \"red\", 4)"
+      "example": "draw_arc(300, 320, 40, 0, 180, \"red\", 4)",
+      "params": [
+        {
+          "name": "x",
+          "vi": "TÂM của đường tròn chứa cung, cách mép trái"
+        },
+        {
+          "name": "y",
+          "vi": "TÂM của đường tròn chứa cung, cách mép trên"
+        },
+        {
+          "name": "bán_kính",
+          "vi": "từ tâm ra tới cung"
+        },
+        {
+          "name": "góc_đầu",
+          "vi": "cung bắt đầu ở góc này. 0 là bên phải, 90 là dưới, 180 là trái"
+        },
+        {
+          "name": "góc_cuối",
+          "vi": "cung dừng ở góc này. 0 tới 180 là nửa dưới: miệng cười"
+        },
+        {
+          "name": "màu",
+          "vi": "màu của nét cung"
+        },
+        {
+          "name": "dày",
+          "vi": "độ dày nét, không ghi thì là 3"
+        }
+      ]
     },
     {
       "name": "fill_map",
@@ -207,7 +337,33 @@
       "vi": "Kẻ một đường thẳng từ điểm (x1, y1) tới điểm (x2, y2). Số cuối là độ dày, thường là 3.",
       "why": "Đường xiên đi qua rất nhiều điểm lẻ. Tự tô từng điểm thì khó và lâu, nên có lệnh nối hai điểm một lần.",
       "inside": "_num kiểm tra bốn tọa độ và độ dày là số. _emit gửi hai đầu đường thẳng cho trang web.",
-      "example": "draw_line(0, 500, 600, 500, \"brown\", 6)"
+      "example": "draw_line(0, 500, 600, 500, \"brown\", 6)",
+      "params": [
+        {
+          "name": "x1",
+          "vi": "đầu thứ NHẤT của nét: cách mép trái"
+        },
+        {
+          "name": "y1",
+          "vi": "đầu thứ nhất của nét: cách mép trên"
+        },
+        {
+          "name": "x2",
+          "vi": "đầu thứ HAI của nét: cách mép trái"
+        },
+        {
+          "name": "y2",
+          "vi": "đầu thứ hai của nét: cách mép trên"
+        },
+        {
+          "name": "màu",
+          "vi": "màu của nét"
+        },
+        {
+          "name": "dày",
+          "vi": "độ dày nét, không ghi thì là 3. Số càng to nét càng đậm"
+        }
+      ]
     },
     {
       "name": "draw_triangle",
@@ -215,7 +371,37 @@
       "vi": "Tô một tam giác qua ba góc (x1, y1), (x2, y2), (x3, y3). Hợp để vẽ mái nhà, ngọn núi, cây thông.",
       "why": "Tam giác có cạnh xiên, ghép bằng hình chữ nhật thì không khít. Lệnh này tô kín phần bên trong ba góc.",
       "inside": "draw_triangle chỉ gom ba góc thành một danh sách rồi nhờ draw_polygon vẽ.",
-      "example": "draw_triangle(150, 300, 300, 150, 450, 300, \"red\")"
+      "example": "draw_triangle(150, 300, 300, 150, 450, 300, \"red\")",
+      "params": [
+        {
+          "name": "x1",
+          "vi": "góc thứ NHẤT: cách mép trái"
+        },
+        {
+          "name": "y1",
+          "vi": "góc thứ nhất: cách mép trên"
+        },
+        {
+          "name": "x2",
+          "vi": "góc thứ HAI: cách mép trái"
+        },
+        {
+          "name": "y2",
+          "vi": "góc thứ hai: cách mép trên"
+        },
+        {
+          "name": "x3",
+          "vi": "góc thứ BA: cách mép trái"
+        },
+        {
+          "name": "y3",
+          "vi": "góc thứ ba: cách mép trên"
+        },
+        {
+          "name": "màu",
+          "vi": "màu tô, viết tên tiếng Anh trong ngoặc kép: \"red\", \"gold\", \"skyblue\"…"
+        }
+      ]
     },
     {
       "name": "draw_polygon",

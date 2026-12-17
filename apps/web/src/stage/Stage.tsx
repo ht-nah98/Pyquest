@@ -244,6 +244,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         'data-parts',
         p === null ? 'off' : p.labels ? 'look' : `step:${String(p.from)}`,
       );
+      canvas.current?.setAttribute('data-mark', p?.mark ?? '');
       const c = ctx();
       if (c !== null) repaint(c);
     },

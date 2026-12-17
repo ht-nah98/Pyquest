@@ -60,6 +60,17 @@ Tám tranh đầu: HLV cho mở ngay để dạy tối 17/12 (chưa qua dạy th
 - Bước đang làm được lưu theo tranh (`studio.guide`, `studio.step`), mở lại thì về đúng bước.
 - Trang 🧪 Dạy thử của HLV có nhóm "🪜 Vẽ từng bước", mỗi tranh một dòng.
 
+### 5.4. 🧰 Cách dùng (17/12, HLV yêu cầu)
+
+- Mục `params` trong `content/reference/pyquest.json`: mỗi lệnh vẽ ghi từng số trong ngoặc là gì (x, y, rộng, cao,
+  bán kính, góc, màu…). 📘 Thư viện hiện phần này dưới mỗi lệnh.
+- Thẻ bước có nút **🧰 Cách dùng**: lấy lệnh trong 💡 gợi ý, đặt từng số cạnh ý nghĩa của nó
+  (`300 → x: TÂM hình tròn cách mép trái bao nhiêu`). Trên sân, hình đầu tiên cùng loại của bước được đánh dấu: chấm
+  ở (x, y), mũi tên rộng / cao / bán kính, chấm số 1 2 3 ở các góc tam giác.
+- Unit test: mọi gợi ý gọi lệnh vẽ đều có đủ giải thích cho từng số. 2 gợi ý của đèn lồng là lệnh bé tự đặt
+  (`def den_long`), không có 🧰.
+- Đủ công cụ: `content:check` luật 16 bắt mọi dòng code của mọi bước chỉ dùng khối có trong hộp khối của Xưởng vẽ.
+
 ### 5.3. Tám tranh đầu
 
 | Tranh | Cách nghĩ |

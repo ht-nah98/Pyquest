@@ -8,7 +8,13 @@ import { drawEvent } from './render';
  * of its kind and named ("tròn", "tam giác"…) over the whole model, sky included, so the child sees which shapes
  * make the picture.
  */
-export type Parts = { events: readonly DrawEvent[]; from: number; labels: boolean };
+export type Parts = {
+  events: readonly DrawEvent[];
+  from: number;
+  labels: boolean;
+  /** 🧰 Cách dùng is open: mark where each value of this step's first shape of this kind lies (`DrawEvent['t']`). */
+  mark?: string;
+};
 
 /** Labels only when they stay readable; a sky of stars gets outlines alone. */
 export const MAX_LABELS = 32;
@@ -147,28 +153,37 @@ function stroke(c: CanvasRenderingContext2D, color: string, dash: number[]) {
   c.restore();
 }
 
-const LABEL_FONT = 'bold 20px Nunito, sans-serif';
+const LABEL_SIZE = 20;
 const LABEL_HEIGHT = 26;
+const fontOf = (size: number) => `bold ${String(size)}px Nunito, sans-serif`;
 
 /** How wide a label's pill is, in stage units. */
-function labelWidth(c: CanvasRenderingContext2D, text: string): number {
+function labelWidth(c: CanvasRenderingContext2D, text: string, size = LABEL_SIZE): number {
   c.save();
-  c.font = LABEL_FONT;
+  c.font = fontOf(size);
   const w = c.measureText(text).width + 12;
   c.restore();
   return w;
 }
 
-function label(c: CanvasRenderingContext2D, text: string, x: number, y: number, color: string) {
+function label(
+  c: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  color: string,
+  size = LABEL_SIZE,
+) {
+  const h = size + 6;
   c.save();
   c.globalAlpha = 1;
-  c.font = LABEL_FONT;
+  c.font = fontOf(size);
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  const w = labelWidth(c, text);
+  const w = labelWidth(c, text, size);
   c.fillStyle = color;
   c.beginPath();
-  c.roundRect(x - w / 2, y - LABEL_HEIGHT / 2, w, LABEL_HEIGHT, LABEL_HEIGHT / 2);
+  c.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
   c.fill();
   c.fillStyle = 'white';
   c.fillText(text, x, y + 1);
@@ -192,6 +207,8 @@ export function paintParts(c: CanvasRenderingContext2D, p: Parts, size: StageSiz
     shapes.forEach((e, i) => {
       if (i >= p.from && outlinePath(c, e)) stroke(c, '#ffd23f', [14, 8]);
     });
+    const marked = shapes.slice(p.from).find((e) => e.t === p.mark);
+    if (marked !== undefined) markValues(c, marked);
     return;
   }
   const colorOf = (e: DrawEvent) => KIND_COLOR[shapeLabel(e) ?? ''] ?? '#1b2233';
@@ -210,5 +227,99 @@ export function paintParts(c: CanvasRenderingContext2D, p: Parts, size: StageSiz
     if (hits) continue;
     placed.push({ ...at, w });
     label(c, text, at.x, at.y, colorOf(e));
+  }
+}
+
+const MARK = '#d6246e';
+
+function dot(c: CanvasRenderingContext2D, x: number, y: number) {
+  c.save();
+  c.globalAlpha = 1;
+  c.beginPath();
+  c.arc(x, y, 8, 0, Math.PI * 2);
+  c.fillStyle = MARK;
+  c.fill();
+  c.lineWidth = 3;
+  c.strokeStyle = 'white';
+  c.stroke();
+  c.restore();
+}
+
+function arrow(c: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number) {
+  c.save();
+  c.globalAlpha = 1;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.lineTo(x2, y2);
+  c.lineWidth = 8;
+  c.strokeStyle = 'white';
+  c.stroke();
+  c.lineWidth = 4;
+  c.strokeStyle = MARK;
+  c.stroke();
+  c.restore();
+}
+
+/**
+ * 🧰 Cách dùng: where the values of one shape lie on the stage. The words are the ones in its 📘 signature:
+ * (x, y), rộng, cao, bán kính, góc đầu / góc cuối, corners 1 2 3, ends 1 2.
+ */
+export function markValues(c: CanvasRenderingContext2D, e: DrawEvent): void {
+  const tag = (text: string, x: number, y: number) => {
+    label(c, text, x, y, MARK, 28);
+  };
+  switch (e.t) {
+    case 'rect':
+      arrow(c, e.x, e.y - 14, e.x + e.w, e.y - 14);
+      arrow(c, e.x - 14, e.y, e.x - 14, e.y + e.h);
+      dot(c, e.x, e.y);
+      tag('(x, y)', e.x, e.y - 40);
+      tag('rộng', e.x + e.w / 2, e.y - 40);
+      tag('cao', e.x - 40, e.y + e.h / 2);
+      return;
+    case 'circle':
+      arrow(c, e.x, e.y, e.x + e.r, e.y);
+      dot(c, e.x, e.y);
+      tag('(x, y)', e.x, e.y - 26);
+      tag('bán kính', e.x + e.r / 2, e.y + 24);
+      return;
+    case 'ellipse':
+      arrow(c, e.x - e.w / 2, e.y, e.x + e.w / 2, e.y);
+      arrow(c, e.x, e.y - e.h / 2, e.x, e.y + e.h / 2);
+      dot(c, e.x, e.y);
+      tag('(x, y)', e.x + 40, e.y - 22);
+      tag('rộng', e.x + e.w / 4, e.y + 24);
+      tag('cao', e.x + 34, e.y - e.h / 4);
+      return;
+    case 'arc': {
+      const at = (deg: number) => ({
+        x: e.x + Math.cos((deg * Math.PI) / 180) * e.r,
+        y: e.y + Math.sin((deg * Math.PI) / 180) * e.r,
+      });
+      const a = at(e.start);
+      const b = at(e.end);
+      dot(c, e.x, e.y);
+      dot(c, a.x, a.y);
+      dot(c, b.x, b.y);
+      tag('(x, y)', e.x, e.y - 26);
+      tag('góc đầu', a.x + 40, a.y - 22);
+      tag('góc cuối', b.x - 40, b.y - 22);
+      return;
+    }
+    case 'line':
+      dot(c, e.x1, e.y1);
+      dot(c, e.x2, e.y2);
+      tag('1', e.x1, e.y1 - 26);
+      tag('2', e.x2, e.y2 - 26);
+      return;
+    case 'polygon':
+      e.points.forEach(([x, y], i) => {
+        dot(c, x, y);
+        tag(String(i + 1), x, y - 26);
+      });
+      return;
+    default:
+      return;
   }
 }
