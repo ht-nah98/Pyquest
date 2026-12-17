@@ -2,6 +2,7 @@ import type { StageSize } from '@pyquest/runtime';
 import { useEffect, useRef } from 'react';
 import { python } from '../../runtime/client';
 import { drawEvent, preloadSprites, resetStage } from '../../stage/render';
+import { DraftTag } from '../../ui/DraftTag';
 import { MAIN } from './drawings';
 
 const THUMB = 160;
@@ -37,7 +38,14 @@ function Thumb({ code, stage }: { code: string; stage: StageSize }) {
 }
 
 /** A card to pick: 📐 a template, 🗺️ a starter or 🪜 a guide (its whole picture, and the way of thinking it teaches). */
-export type PickCard = { id: string; title: string; level: 1 | 2 | 3; code: string; idea?: string };
+export type PickCard = {
+  id: string;
+  title: string;
+  level: 1 | 2 | 3;
+  code: string;
+  idea?: string;
+  draft?: boolean;
+};
 
 /** The picture cards (picture, name, ⭐ how hard). Picking one starts a new drawing. */
 export function TemplatePicker<T extends PickCard>({
@@ -78,6 +86,7 @@ export function TemplatePicker<T extends PickCard>({
               <Thumb code={thumb(t.code)} stage={stage} />
               <span className="font-display text-base leading-tight font-extrabold">{t.title}</span>
               <span aria-label={`Độ khó ${String(t.level)} trên 3`}>{'⭐'.repeat(t.level)}</span>
+              {t.draft === true && <DraftTag />}
               {t.idea !== undefined && (
                 <span className="text-sm leading-snug text-ink-soft">{t.idea}</span>
               )}

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoPageScroll, newStudent, pythonReady, typeCode } from './helpers';
+import { asCoach, expectNoPageScroll, newStudent, pythonReady, typeCode } from './helpers';
 
 const SHOTS = process.env['PQ_SHOTS'] ?? 'test-results/shots';
 
@@ -21,10 +21,18 @@ async function runAndWait(page: Page) {
 test('🪜 Vẽ từng bước: look, draw a step, see it match, keep the step after a reload, end free', async ({
   page,
 }) => {
+  // Draft guides are the coach's: a child does not see them yet.
   await newStudent(page);
   await page.getByTestId('to-studio').click();
   await page.waitForURL('**/studio');
+  await expect(page.getByTestId('new-drawing')).toBeVisible();
+  await expect(page.getByTestId('guide-mode')).toHaveCount(0);
+
+  await asCoach(page);
+  await page.getByTestId('to-studio').click();
+  await page.waitForURL('**/studio');
   await page.getByTestId('guide-mode').click();
+  await expect(page.getByTestId('guide-con-meo')).toContainText('Bản nháp');
   await expect(page.getByTestId('guide-con-meo')).toContainText('Vẽ sau thì nằm trên');
   await expect(page.locator('[data-testid="template-thumb"][data-drawn="true"]')).toHaveCount(
     GUIDES.length,
@@ -98,7 +106,7 @@ test('🪜 Vẽ từng bước: look, draw a step, see it match, keep the step a
 });
 
 test('🪜 a sky of stars: outlines without a pile of names', async ({ page }) => {
-  await newStudent(page);
+  await asCoach(page);
   await page.getByTestId('to-studio').click();
   await page.getByTestId('guide-mode').click();
   await page.getByTestId('guide-troi-sao').click();

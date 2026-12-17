@@ -158,7 +158,8 @@
           "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 500, 600, 100, \"yellowgreen\")\ndraw_rect(150, 300, 300, 220, \"wheat\")\ndraw_triangle(120, 300, 300, 160, 480, 300, \"firebrick\")\ndraw_rect(270, 420, 60, 100, \"saddlebrown\")\ndraw_rect(180, 340, 60, 60, \"lightblue\")\ndraw_rect(360, 340, 60, 60, \"lightblue\")\ndraw_circle(500, 90, 50, \"gold\")\n"
         }
       ],
-      "finale": "Xong rồi! Giờ em đổi màu mái, thêm ống khói (một chữ nhật nhỏ trên mái) hay vẽ thêm cái cây nhé."
+      "finale": "Xong rồi! Giờ em đổi màu mái, thêm ống khói (một chữ nhật nhỏ trên mái) hay vẽ thêm cái cây nhé.",
+      "draft": true
     },
     {
       "id": "may-troi",
@@ -194,7 +195,8 @@
           "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_circle(120, 120, 60, \"gold\")\ndraw_line(120, 20, 120, 45, \"orange\")\ndraw_line(120, 195, 120, 220, \"orange\")\ndraw_line(20, 120, 45, 120, \"orange\")\ndraw_line(195, 120, 220, 120, \"orange\")\ndraw_circle(330, 150, 40, \"white\")\ndraw_circle(380, 125, 55, \"white\")\ndraw_circle(430, 150, 40, \"white\")\ndraw_ellipse(380, 165, 180, 50, \"white\")\ndraw_circle(200, 300, 30, \"white\")\ndraw_circle(235, 285, 40, \"white\")\ndraw_circle(270, 300, 30, \"white\")\ndraw_ellipse(235, 312, 130, 36, \"white\")\ndraw_ellipse(300, 600, 800, 300, \"yellowgreen\")\n"
         }
       ],
-      "finale": "Đẹp quá! Thêm đám mây thứ 3, hay đổi trời xanh thành trời hoàng hôn màu cam xem sao."
+      "finale": "Đẹp quá! Thêm đám mây thứ 3, hay đổi trời xanh thành trời hoàng hôn màu cam xem sao.",
+      "draft": true
     },
     {
       "id": "con-meo",
@@ -225,7 +227,8 @@
           "code": "from pyquest import *\n\nclear(\"lavender\")\ndraw_ellipse(440, 430, 50, 180, \"darkorange\")\ndraw_ellipse(300, 450, 260, 200, \"orange\")\ndraw_triangle(215, 210, 240, 120, 290, 190, \"darkorange\")\ndraw_triangle(310, 190, 360, 120, 385, 210, \"darkorange\")\ndraw_circle(300, 260, 100, \"orange\")\ndraw_circle(260, 245, 18, \"white\")\ndraw_circle(340, 245, 18, \"white\")\ndraw_circle(260, 248, 9, \"black\")\ndraw_circle(340, 248, 9, \"black\")\ndraw_triangle(290, 280, 310, 280, 300, 295, \"pink\")\ndraw_line(240, 295, 180, 285, \"black\")\ndraw_line(240, 305, 180, 315, \"black\")\ndraw_line(360, 295, 420, 285, \"black\")\ndraw_line(360, 305, 420, 315, \"black\")\n"
         }
       ],
-      "finale": "Mèo xong rồi! Thêm cái miệng bằng draw_arc, thêm 4 cái chân, hay đổi thành mèo đen nhé."
+      "finale": "Mèo xong rồi! Thêm cái miệng bằng draw_arc, thêm 4 cái chân, hay đổi thành mèo đen nhé.",
+      "draft": true
     },
     {
       "id": "cai-cay",
@@ -256,7 +259,8 @@
           "code": "from pyquest import *\n\nclear(\"lightcyan\")\ndraw_rect(0, 520, 600, 80, \"olivedrab\")\ndraw_rect(270, 330, 60, 200, \"saddlebrown\")\ndraw_circle(300, 230, 110, \"forestgreen\")\ndraw_circle(200, 290, 75, \"forestgreen\")\ndraw_circle(400, 290, 75, \"forestgreen\")\ndraw_circle(240, 220, 14, \"red\")\ndraw_circle(360, 220, 14, \"red\")\ndraw_circle(180, 300, 14, \"red\")\ndraw_circle(420, 300, 14, \"red\")\n"
         }
       ],
-      "finale": "Thêm quả nữa, nhớ đặt từng cặp đối xứng. Hay vẽ 2 cây nhỏ ở hai bên, cách giữa bằng nhau."
+      "finale": "Thêm quả nữa, nhớ đặt từng cặp đối xứng. Hay vẽ 2 cây nhỏ ở hai bên, cách giữa bằng nhau.",
+      "draft": true
     },
     {
       "id": "con-ca",
@@ -287,7 +291,8 @@
           "code": "from pyquest import *\n\nclear(\"deepskyblue\")\ndraw_rect(0, 530, 600, 70, \"khaki\")\ndraw_ellipse(80, 480, 30, 120, \"seagreen\")\ndraw_ellipse(520, 470, 30, 140, \"seagreen\")\ndraw_triangle(140, 200, 100, 160, 100, 240, \"orange\")\ndraw_ellipse(200, 200, 140, 80, \"orange\")\ndraw_circle(240, 190, 8, \"black\")\ndraw_triangle(340, 350, 300, 310, 300, 390, \"orange\")\ndraw_ellipse(400, 350, 140, 80, \"orange\")\ndraw_circle(440, 340, 8, \"black\")\ndraw_circle(270, 160, 10, \"white\")\ndraw_circle(285, 130, 7, \"white\")\ndraw_circle(470, 310, 10, \"white\")\ndraw_circle(485, 280, 7, \"white\")\n"
         }
       ],
-      "finale": "Thêm cá thứ 3 ở chỗ khác, đổi màu cho nó. Chép nhiều thấy mỏi? Bài đèn lồng sẽ chỉ cách vẽ bằng một lệnh!"
+      "finale": "Thêm cá thứ 3 ở chỗ khác, đổi màu cho nó. Chép nhiều thấy mỏi? Bài đèn lồng sẽ chỉ cách vẽ bằng một lệnh!",
+      "draft": true
     },
     {
       "id": "hang-rao-go",
@@ -323,7 +328,8 @@
           "code": "from pyquest import *\n\nclear(\"skyblue\")\ndraw_rect(0, 450, 600, 150, \"limegreen\")\ndraw_rect(0, 340, 600, 20, \"peru\")\ndraw_rect(0, 400, 600, 20, \"peru\")\nfor i in range(8):\n    draw_rect(20 + i * 75, 300, 40, 180, \"burlywood\")\nfor i in range(8):\n    draw_triangle(20 + i * 75, 300, 40 + i * 75, 270, 60 + i * 75, 300, \"burlywood\")\nfor i in range(10):\n    draw_circle(30 + i * 60, 540, 10, \"yellow\")\n"
         }
       ],
-      "finale": "Đổi 8 thành 12 xem hàng rào thế nào? Đổi 75 thành số khác cho rào thưa hay dày nhé."
+      "finale": "Đổi 8 thành 12 xem hàng rào thế nào? Đổi 75 thành số khác cho rào thưa hay dày nhé.",
+      "draft": true
     },
     {
       "id": "troi-sao",
@@ -354,7 +360,8 @@
           "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_circle(470, 110, 60, \"lightyellow\")\ndraw_circle(495, 95, 55, \"midnightblue\")\nfor i in range(60):\n    x = random_int(0, 600)\n    y = random_int(0, 400)\n    draw_circle(x, y, 2, \"white\")\ndraw_ellipse(150, 600, 500, 260, \"darkslateblue\")\ndraw_ellipse(480, 620, 500, 240, \"indigo\")\nfor i in range(5):\n    x = random_int(20, 580)\n    y = random_int(20, 300)\n    draw_circle(x, y, 5, \"gold\")\n"
         }
       ],
-      "finale": "Đổi 60 thành 200 xem trời dày sao cỡ nào. Thêm sao băng là một nét chéo màu trắng nhé."
+      "finale": "Đổi 60 thành 200 xem trời dày sao cỡ nào. Thêm sao băng là một nét chéo màu trắng nhé.",
+      "draft": true
     },
     {
       "id": "den-long-hoi-an",
@@ -385,7 +392,8 @@
           "code": "from pyquest import *\n\nclear(\"midnightblue\")\ndraw_line(0, 80, 600, 80, \"goldenrod\")\n\ndef den_long(x, mau):\n    draw_line(x, 80, x, 130, \"goldenrod\")\n    draw_ellipse(x, 190, 90, 110, mau)\n    draw_rect(x - 25, 130, 50, 12, \"gold\")\n    draw_rect(x - 25, 238, 50, 12, \"gold\")\n\nden_long(100, \"red\")\nden_long(250, \"orange\")\nden_long(400, \"crimson\")\nden_long(530, \"deeppink\")\ndraw_rect(0, 460, 600, 140, \"navy\")\nfor i in range(4):\n    draw_line(60 + i * 150, 510, 120 + i * 150, 510, \"lightblue\")\n"
         }
       ],
-      "finale": "Thêm tua cho đèn: viết thêm một dòng draw_line trong def. Một dòng thôi mà đèn nào cũng có tua!"
+      "finale": "Thêm tua cho đèn: viết thêm một dòng draw_line trong def. Một dòng thôi mà đèn nào cũng có tua!",
+      "draft": true
     }
   ],
   "pictureGroups": [
