@@ -83,6 +83,8 @@ function WorkList({ workshop }: { workshop: Workshop }) {
   const profileId = profile?.id;
   const { shelf, base } = workshop;
   const words = WORDS[workshop.kind];
+  /** 🪜 a draft guide is the coach's until they have tried it. */
+  const guides = workshop.guides.filter((g) => g.draft !== true || profile?.role === 'coach');
 
   const reload = async () => {
     if (profileId === undefined) return;
@@ -183,7 +185,7 @@ function WorkList({ workshop }: { workshop: Workshop }) {
                   ✏️ Vẽ sáng tạo
                 </Button>
               )}
-              {workshop.guides.length > 0 && (
+              {guides.length > 0 && (
                 <Button
                   tone="brand"
                   className="min-h-14 px-6 text-2xl"
@@ -216,18 +218,19 @@ function WorkList({ workshop }: { workshop: Workshop }) {
           {picking === 'guide' && (
             <Panel className="p-5">
               <TemplatePicker
-                templates={workshop.guides.map((g) => ({
+                templates={guides.map((g) => ({
                   id: g.id,
                   title: g.title,
                   level: g.level,
                   code: g.steps[g.steps.length - 1]?.code ?? g.start,
                   idea: g.idea,
+                  ...(g.draft === true ? { draft: true } : {}),
                 }))}
                 stage={workshop.stage}
                 intro={words.guide}
                 testPrefix="guide"
                 onPick={(t) => {
-                  const g = workshop.guides.find((x) => x.id === t.id);
+                  const g = guides.find((x) => x.id === t.id);
                   if (g !== undefined) void follow(g);
                 }}
                 disabled={drawings === null || full}

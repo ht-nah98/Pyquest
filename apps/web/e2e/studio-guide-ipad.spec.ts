@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { expectNoPageScroll, newStudent, pythonReady } from './helpers';
+import { asCoach, expectNoPageScroll, pythonReady } from './helpers';
 
 const SHOTS = process.env['PQ_SHOTS'] ?? 'test-results/shots';
 
 test('iPad: 🪜 pick a guide by finger; the step card and the stage fit the screen', async ({
   page,
 }) => {
-  await newStudent(page, 'Lan');
+  await asCoach(page);
   await page.getByTestId('to-studio').tap();
   await page.getByTestId('guide-mode').tap();
   await expect(page.locator('[data-testid="template-thumb"][data-drawn="true"]')).toHaveCount(8, {

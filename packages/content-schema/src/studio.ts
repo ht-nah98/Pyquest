@@ -41,6 +41,8 @@ export const StudioGuideSchema = z.object({
   steps: z.array(StudioGuideStepSchema).min(2).max(6),
   /** The last step: the guide fades away, the child changes the picture their own way. */
   finale: z.string().min(1).max(200),
+  /** Only the coach sees it until they have read and tried it (AGENTS.md §9.5). */
+  draft: z.boolean().optional(),
 });
 
 /** One shelf of the 🖼️ Kho hình: library picture ids under a Vietnamese title (spec 2026-11-26 §5.3). */
