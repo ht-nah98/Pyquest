@@ -14,6 +14,8 @@ export type Parts = {
   labels: boolean;
   /** 🧰 Cách dùng is open: mark where each value of this step's first shape of this kind lies (`DrawEvent['t']`). */
   mark?: string;
+  /** 🖼️ Ảnh gốc: the whole model as it is, sky included, without outlines or names. */
+  original?: boolean;
 };
 
 /** Labels only when they stay readable; a sky of stars gets outlines alone. */
@@ -192,6 +194,10 @@ function label(
 
 /** Paints the parts over what is already on the canvas (the child's picture). */
 export function paintParts(c: CanvasRenderingContext2D, p: Parts, size: StageSize): void {
+  if (p.original === true) {
+    for (const e of p.events) drawEvent(c, e, size);
+    return;
+  }
   const shapes = p.events.filter(isShape);
   if (p.labels) {
     // The look step shows the whole model, its sky too: the child looks before drawing.

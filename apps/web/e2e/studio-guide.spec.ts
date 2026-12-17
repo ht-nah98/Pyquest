@@ -40,11 +40,22 @@ test('🪜 Vẽ từng bước: look, draw a step, see it match, keep the step a
   await expect(page.getByTestId('drawing-title')).toHaveValue('🐱 Con mèo');
   // The look step: every shape outlined and named, no 💡 Thử thách.
   await expect(page.getByTestId('guide-step')).toHaveText('Bước 1/6');
+  // The look step opens on the picture itself; 🧩 shows it in named shapes.
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'original');
+  await expect(page.getByTestId('guide-view-original')).toHaveAttribute('aria-selected', 'true');
+  await page.getByTestId('guide-view-guide').click();
   await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'look');
   await expect(page.getByTestId('challenges')).toHaveCount(0);
   await expect(page.getByTestId('guide-prev')).toBeDisabled();
   await expectNoPageScroll(page);
   await page.screenshot({ path: `${SHOTS}/guide-look-1280.png` });
+  // A step opens on the guide; 🖼️ shows the whole picture any time.
+  await page.getByTestId('guide-next').click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'step:0');
+  await page.getByTestId('guide-view-original').click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'original');
+  await page.screenshot({ path: `${SHOTS}/guide-original-1280.png` });
+  await page.getByTestId('guide-prev').click();
 
   // Step 1: the tail and the body are this step's (none done yet).
   await page.getByTestId('guide-next').click();
@@ -117,6 +128,10 @@ test('🪜 a sky of stars: outlines without a pile of names', async ({ page }) =
   await page.getByTestId('guide-troi-sao').click();
   await page.waitForURL(/\/studio\/[a-z0-9]+$/);
   await pythonReady(page);
+  // The look step opens on the picture itself; 🧩 shows it in named shapes.
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'original');
+  await expect(page.getByTestId('guide-view-original')).toHaveAttribute('aria-selected', 'true');
+  await page.getByTestId('guide-view-guide').click();
   await expect(page.getByTestId('stage')).toHaveAttribute('data-parts', 'look');
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${SHOTS}/guide-stars-look.png` });

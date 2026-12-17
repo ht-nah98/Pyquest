@@ -5,6 +5,8 @@ import { Button } from '../../ui/Button';
 import { guideLength, passed, stageOf } from './guide';
 import { parseCall } from './tool';
 
+export type GuideView = 'original' | 'guide';
+
 /**
  * 🪜 Vẽ từng bước, in place of 💡 Thử thách (spec 2026-12-17 §5.2): where the child is, what to look at or draw,
  * a hint on demand, and ← → to move. Every step is open: the studio does not grade.
@@ -15,6 +17,8 @@ export function GuideCard({
   score,
   onGo,
   onTool,
+  view,
+  onView,
 }: {
   guide: StudioGuide;
   place: number;
@@ -23,6 +27,9 @@ export function GuideCard({
   onGo: (place: number) => void;
   /** 🧰 opened (with the command) or closed: the stage marks where each value lies. */
   onTool: (command: string | null) => void;
+  /** 🖼️ the picture itself or 🧩 the guide over it. */
+  view: GuideView;
+  onView: (view: GuideView) => void;
 }) {
   const p = stageOf(guide, place);
   const last = guideLength(guide) - 1;
@@ -41,6 +48,28 @@ export function GuideCard({
           Bước {place + 1}/{last + 1}
         </span>
       </h3>
+      <div className="flex gap-1" role="tablist" aria-label="Xem ảnh">
+        {(
+          [
+            ['original', '🖼️ Ảnh gốc'],
+            ['guide', '🧩 Hướng dẫn'],
+          ] as const
+        ).map(([v, text]) => (
+          <button
+            key={v}
+            type="button"
+            role="tab"
+            aria-selected={view === v}
+            className={`min-h-11 flex-1 rounded-[10px] border-2 border-ink px-2 text-[15px] font-bold ${view === v ? 'bg-brand text-white' : 'bg-white'}`}
+            onClick={() => {
+              onView(v);
+            }}
+            data-testid={`guide-view-${v}`}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
       {name !== null && <p className="font-display font-extrabold text-brand-deep">{name}</p>}
       <p className="text-[15px] leading-snug" data-testid="guide-text">
         {text}
