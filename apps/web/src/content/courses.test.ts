@@ -251,25 +251,14 @@ describe('the real courses', () => {
     );
   });
 
-  test('Vườn Code (lớp 4, a draft) comes first, then Bay Qua Khe, then Hầm Ngọc (a draft, 600 × 600) and Tư Duy Code (a draft), then the 🗺️ guide', () => {
-    expect(catalog.courses().map((c) => c.id)).toEqual([
-      'vuon-code',
-      'bay-qua-khe',
-      'ham-ngoc',
-      'tu-duy-code',
-      'ban-do',
-    ]);
+  test('Bay Qua Khe comes first, then Tư Duy Code (a draft)', () => {
+    expect(catalog.courses().map((c) => c.id)).toEqual(['bay-qua-khe', 'tu-duy-code']);
     expect(catalog.course('tu-duy-code')).toMatchObject({ draft: true, after: 'bay-qua-khe' });
-    expect(catalog.course('ban-do')).toMatchObject({ draft: true, after: 'ham-ngoc' });
-    expect(catalog.course('vuon-code')).toMatchObject({ draft: true });
-    expect(catalog.course('bay-qua-khe')).toMatchObject({ after: 'vuon-code' });
-    expect(catalog.course('ham-ngoc')).toMatchObject({ draft: true, after: 'bay-qua-khe' });
-    expect(catalog.lessonStage('h00')).toEqual({ width: 600, height: 600 });
+    expect(catalog.course('bay-qua-khe')?.after).toBeUndefined();
     expect(catalog.lessonStage('l00')).toEqual({ width: 400, height: 600 });
-    expect(catalog.sampleGame('ham-ngoc')).toContain('def update');
   });
 
-  test('Bay Qua Khe after Vườn Code (ADR 0016): lessons 1–7, 10, 12 are review; 0, 8, 9, 11, 13+ are not', () => {
+  test('Bay Qua Khe (ADR 0016): lessons 1–7, 10, 12 are review; 0, 8, 9, 11, 13+ are not', () => {
     const own = catalog.course('bay-qua-khe')?.lessons ?? [];
     expect(own.filter((l) => l.review === true).map((l) => l.id)).toEqual([
       'l01',
@@ -296,26 +285,19 @@ describe('the real courses', () => {
     }
   });
 
-  test('Bài 0 of Hầm Ngọc knows every command Bay Qua Khe taught', () => {
-    const names = catalog.library('h00').map((e) => e.name);
-    expect(names).toEqual(
-      expect.arrayContaining(['draw_image', 'key_pressed', 'random_int', 'play_music']),
-    );
-    expect(catalog.library('h00')).toEqual(catalog.library('l25'));
-    expect(names).not.toContain('draw_circle');
-  });
-
   test('a child never sees the draft course, nor opens a lesson of it; the coach does', () => {
-    const draft = catalog.course('ham-ngoc');
+    const draft = catalog.course('tu-duy-code');
     const open = catalog.course('bay-qua-khe');
     if (draft === undefined || open === undefined) throw new Error('courses');
     expect(seesCourse(draft, 'student')).toBe(false);
     expect(seesCourse(draft, 'coach')).toBe(true);
     expect(seesCourse(open, 'student')).toBe(true);
-    expect(opensLesson(draft, 'h00', 'student')).toBe(false);
-    expect(opensLesson(draft, 'h00', 'coach')).toBe(true);
+    expect(opensLesson(draft, 't01', 'student')).toBe(false);
+    expect(opensLesson(draft, 't01', 'coach')).toBe(true);
     expect(opensLesson(open, 'l00', 'student')).toBe(true);
     // The course approved, one lesson still a draft: that lesson stays closed.
-    expect(opensLesson({ ...draft, draft: false }, 'h00', 'student')).toBe(false);
+    const lessons = draft.lessons.map((l) => (l.id === 't01' ? { ...l, draft: true } : l));
+    expect(opensLesson({ ...draft, draft: false, lessons }, 't01', 'student')).toBe(false);
+    expect(opensLesson({ ...draft, draft: false, lessons }, 't02', 'student')).toBe(true);
   });
 });

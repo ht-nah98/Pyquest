@@ -8,7 +8,7 @@ test('a course is downloaded only when asked for, and once', async () => {
   expect(catalog.load('bay-qua-khe')).toBe(first);
   await first;
   expect(catalog.isLoaded('bay-qua-khe')).toBe(true);
-  expect(catalog.isLoaded('ham-ngoc')).toBe(false);
+  expect(catalog.isLoaded('tu-duy-code')).toBe(false);
   await expect(catalog.load('no-such-course')).resolves.toBeUndefined();
 });
 

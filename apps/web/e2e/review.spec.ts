@@ -10,29 +10,31 @@ test('🧪 Dạy thử: the coach marks a draft as approved, writes a note, relo
   await page.getByTestId('to-review').click();
   await page.waitForURL('**/coach/review');
   await expect(page.getByTestId('review-group').first()).toBeVisible();
-  // The draft courses, the closed 🗺️ card and the 🎨 templates are all there.
-  await expect(page.getByText('🗺️ Bản đồ phiêu lưu')).toBeVisible();
-  await expect(page.getByTestId('review-map:khu-vuon')).toBeVisible();
+  // The draft course and the 🎨 templates are there; the 🗺️ maps are gone.
+  await expect(page.getByText('Tư Duy Code')).toBeVisible();
+  await expect(page.getByText('🗺️ Bản đồ phiêu lưu')).toHaveCount(0);
   await expect(page.getByTestId('review-template:ngoi-nha')).toBeVisible();
 
-  const map = page.getByTestId('review-map:ao-ca');
-  await map.getByTestId('review-ok').check();
-  await map.getByTestId('review-note').fill('Cho thêm cá.');
+  const lesson = page.getByTestId('review-lesson:t01');
+  await lesson.getByTestId('review-ok').check();
+  await lesson.getByTestId('review-note').fill('Thêm một ví dụ.');
   await page.reload();
-  await expect(page.getByTestId('review-map:ao-ca').getByTestId('review-ok')).toBeChecked();
-  await expect(page.getByTestId('review-map:ao-ca').getByTestId('review-note')).toHaveValue(
-    'Cho thêm cá.',
+  await expect(page.getByTestId('review-lesson:t01').getByTestId('review-ok')).toBeChecked();
+  await expect(page.getByTestId('review-lesson:t01').getByTestId('review-note')).toHaveValue(
+    'Thêm một ví dụ.',
   );
   await expect(page.getByTestId('review-count')).toContainText('1/');
 
   await page.getByTestId('review-copy').click();
   const text = page.getByTestId('review-text');
-  await expect(text).toHaveValue(/✅ Đã duyệt:\n- 🗺️ Bản đồ phiêu lưu · 🏞️ Ao cá \(map:ao-ca\)/);
-  await expect(text).toHaveValue(/Ao cá \(map:ao-ca\): Cho thêm cá\./);
+  await expect(text).toHaveValue(
+    /✅ Đã duyệt:\n- Tư Duy Code · Bài 0 · Tính toán và biến \(lesson:t01\)/,
+  );
+  await expect(text).toHaveValue(/\(lesson:t01\): Thêm một ví dụ\./);
   await page.screenshot({ path: `${SHOTS}/review-1280.png` });
 
-  await page.getByTestId('review-map:khu-vuon').getByRole('link', { name: 'Mở' }).click();
-  await page.waitForURL('**/maps');
+  await page.getByTestId('review-template:ngoi-nha').getByRole('link', { name: 'Mở' }).click();
+  await page.waitForURL('**/studio');
 });
 
 test('🧪 Dạy thử is the coach’s: a child sees no card and is sent away', async ({ page }) => {
