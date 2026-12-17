@@ -22,12 +22,14 @@ function mergeStudio(
   const deleted = o.deleted === true || n.deleted === true;
   // A drawing never changes its template: keep it even when one copy was saved without it.
   const template = n.template ?? o.template;
+  const guide = n.guide ?? o.guide;
   return {
     studio: {
       ...((o.changedAt ?? 0) > (n.changedAt ?? 0) ? o : n),
       createdAt: Math.min(o.createdAt, n.createdAt),
       ...(deleted ? { deleted: true } : {}),
       ...(template === undefined ? {} : { template }),
+      ...(guide === undefined ? {} : { guide }),
     },
   };
 }

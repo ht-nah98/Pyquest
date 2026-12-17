@@ -25,6 +25,8 @@ export type Drawing = {
   changedAt: number;
   /** 📐 the template it traces (studio.json id); absent: a free drawing. */
   template?: string;
+  /** 🪜 the guide it follows (studio.json id); absent: not a guide drawing. */
+  guide?: string;
 };
 
 export const rowOf = (drawingId: string, shelf: Shelf = STUDIO_SHELF) =>
@@ -50,6 +52,7 @@ export function drawingsOf(
       createdAt: meta.createdAt,
       changedAt: meta.changedAt ?? meta.createdAt,
       ...(meta.template === undefined ? {} : { template: meta.template }),
+      ...(meta.guide === undefined ? {} : { guide: meta.guide }),
     });
   }
   return out.sort((a, b) => b.changedAt - a.changedAt);
@@ -85,14 +88,15 @@ function newDrawingId(now: number): string {
 
 /**
  * Makes a new drawing with the studio's starter code; null when the child already has MAX_DRAWINGS. With a
- * template (📐 Vẽ theo mẫu) the drawing remembers it and is named after it; the child still starts from the starter.
+ * template (📐 Vẽ theo mẫu) or a guide (🪜 Vẽ từng bước, `guide: true`) the drawing remembers it and is named after
+ * it; the child starts from `starter` (the caller passes the guide's start).
  */
 export async function createDrawing(
   store: ProgressStore,
   profileId: string,
   starter: string,
   now = Date.now(),
-  template?: { id: string; title: string },
+  template?: { id: string; title: string; guide?: boolean },
   shelf: Shelf = STUDIO_SHELF,
 ): Promise<string | null> {
   const drawings = drawingsOf(await store.allLessonStates(profileId), shelf);
@@ -109,7 +113,11 @@ export async function createDrawing(
       title,
       createdAt: now,
       changedAt: now,
-      ...(template === undefined ? {} : { template: template.id }),
+      ...(template === undefined
+        ? {}
+        : template.guide === true
+          ? { guide: template.id, step: 0 }
+          : { template: template.id }),
     },
   });
   return id;

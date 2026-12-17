@@ -27,6 +27,10 @@ export type StudioMeta = {
   deleted?: boolean;
   /** 📐 Vẽ theo mẫu: the id of the template in studio.json this drawing traces; absent: a free drawing. */
   template?: string;
+  /** 🪜 Vẽ từng bước: the id of the guide in studio.json this drawing follows; absent: not a guide drawing. */
+  guide?: string;
+  /** 🪜 where the child is in the guide: 0 the look step, 1…n the steps, n + 1 the free last step. */
+  step?: number;
 };
 
 /** Everything we keep about one child in one lesson. No personal data (AGENTS.md §3 rule 8). */
