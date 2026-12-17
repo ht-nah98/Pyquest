@@ -18,6 +18,31 @@ export const StudioTemplateSchema = z.object({
   hint: z.string().min(1).max(120),
 });
 
+/** One step of a 🪜 guide: what to look at, one line of code as a hint, and the whole picture up to this step. */
+export const StudioGuideStepSchema = z.object({
+  text: z.string().min(1).max(200),
+  hint: z.string().min(1).max(120),
+  code: z.string().min(1),
+});
+
+/**
+ * One "🪜 Vẽ từng bước" picture (spec 2026-12-17): a look step, 2–6 steps that each add shapes, then a free step.
+ * Teaches one way of thinking (`idea`).
+ */
+export const StudioGuideSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1).max(40),
+  level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  idea: z.string().min(1).max(60),
+  /** The code the child's drawing starts with. */
+  start: z.string().min(1),
+  /** The look step: the whole picture, each shape outlined and named. */
+  look: z.string().min(1).max(200),
+  steps: z.array(StudioGuideStepSchema).min(2).max(6),
+  /** The last step: the guide fades away, the child changes the picture their own way. */
+  finale: z.string().min(1).max(200),
+});
+
 /** One shelf of the 🖼️ Kho hình: library picture ids under a Vietnamese title (spec 2026-11-26 §5.3). */
 export const StudioPictureGroupSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -38,6 +63,7 @@ export const StudioSchema = z
     toolbox: z.array(z.string().min(1)).min(1),
     challenges: z.array(StudioChallengeSchema),
     templates: z.array(StudioTemplateSchema).default([]),
+    guides: z.array(StudioGuideSchema).default([]),
     pictureGroups: z.array(StudioPictureGroupSchema).default([]),
   })
   .superRefine((s, ctx) => {
@@ -57,6 +83,14 @@ export const StudioSchema = z
         message: `duplicate template id "${tdup}"`,
         path: ['templates'],
       });
+    const gids = s.guides.map((g) => g.id);
+    const gdup = gids.find((id, i) => gids.indexOf(id) !== i || tids.includes(id));
+    if (gdup !== undefined)
+      ctx.addIssue({
+        code: 'custom',
+        message: `duplicate guide id "${gdup}"`,
+        path: ['guides'],
+      });
     const pics = s.pictureGroups.flatMap((g) => g.pictures);
     const pdup = pics.find((id, i) => pics.indexOf(id) !== i);
     if (pdup !== undefined)
@@ -70,4 +104,6 @@ export const StudioSchema = z
 export type StudioChallenge = z.infer<typeof StudioChallengeSchema>;
 export type StudioPictureGroup = z.infer<typeof StudioPictureGroupSchema>;
 export type StudioTemplate = z.infer<typeof StudioTemplateSchema>;
+export type StudioGuide = z.infer<typeof StudioGuideSchema>;
+export type StudioGuideStep = z.infer<typeof StudioGuideStepSchema>;
 export type Studio = z.infer<typeof StudioSchema>;

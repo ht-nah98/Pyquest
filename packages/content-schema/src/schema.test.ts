@@ -307,6 +307,39 @@ test('studio templates: id, title, level 1–3, code and hint; level 4 and dupli
   expect(() => StudioSchema.parse({ ...studio, templates: [tpl, tpl] })).toThrow(/duplicate/);
 });
 
+test('studio guides: a look step, 2–6 steps, a finale; ids unique, also against templates', () => {
+  const step = { text: 'Vẽ thân nhà.', hint: 'draw_rect(200, 300, 200, 150, "tan")', code: 'x' };
+  const guide = {
+    id: 'nha',
+    title: '🏠 Ngôi nhà',
+    level: 1,
+    idea: 'Tách vật thành hình khối',
+    start: 'from pyquest import *\n',
+    look: 'Nhìn kỹ ngôi nhà.',
+    steps: [step, step],
+    finale: 'Đổi theo ý em.',
+  };
+  const studio = {
+    stage: { width: 600, height: 600 },
+    starter: 'from pyquest import *\n',
+    toolbox: ['pq_import'],
+    challenges: [],
+  };
+  expect(StudioSchema.parse(studio).guides).toEqual([]);
+  expect(StudioSchema.parse({ ...studio, guides: [guide] }).guides).toHaveLength(1);
+  expect(() => StudioSchema.parse({ ...studio, guides: [{ ...guide, steps: [step] }] })).toThrow();
+  const seven = Array.from({ length: 7 }, () => step);
+  expect(() => StudioSchema.parse({ ...studio, guides: [{ ...guide, steps: seven }] })).toThrow();
+  expect(() =>
+    StudioSchema.parse({ ...studio, guides: [{ ...guide, look: 'x'.repeat(201) }] }),
+  ).toThrow();
+  expect(() => StudioSchema.parse({ ...studio, guides: [guide, guide] })).toThrow(/duplicate/);
+  const tpl = { id: 'nha', title: 'Nhà', level: 1, code: 'x', hint: 'Mái.' };
+  expect(() => StudioSchema.parse({ ...studio, templates: [tpl], guides: [guide] })).toThrow(
+    /duplicate guide/,
+  );
+});
+
 test('AssetSchema: pixel art is marked with pixel: true, anything else is refused', () => {
   const asset = {
     id: 'ui',

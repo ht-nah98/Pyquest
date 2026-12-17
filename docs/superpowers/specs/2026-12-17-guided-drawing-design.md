@@ -1,0 +1,76 @@
+# 🪜 Vẽ từng bước trong Xưởng vẽ
+
+17/12/2026 · HLV duyệt hướng A và bản thiết kế ngắn trong chat.
+
+## 1. Vì sao
+
+Xưởng vẽ là phần các bé thích nhất. Bé đang có đề (💡 Thử thách, chỉ một câu) và tranh mẫu mờ (📐 Vẽ theo mẫu), nhưng
+chưa có chỗ nào **dạy cách nghĩ**: nhìn một vật, tách nó thành hình khối, chọn hình nào vẽ trước, đặt tọa độ, thấy chỗ
+lặp lại và đối xứng. HLV muốn bé học cách nghĩ đó ngay trong màn vẽ bé đang thích.
+
+## 2. Mục tiêu / không làm / thất bại nếu
+
+- Mục tiêu: mỗi tranh hướng dẫn là 4–8 bước ngắn. Bước đầu là "Nhìn và tách hình", bước cuối là "Đổi theo ý em". Mỗi
+  tranh dạy **một cách nghĩ**.
+- Không làm: chấm điểm, khóa bước, khóa học mới, lệnh vẽ mới, màn mới.
+- Thất bại nếu: bé phải cuộn trang mới thấy thẻ bước; bước nào cũng chỉ là "chép code"; HLV phải sửa React để thêm
+  tranh.
+
+## 3. Ràng buộc
+
+AGENTS.md: nội dung là JSON, kiểm bằng `content:check`; không cuộn trang ở 1280×720, 1866×966, iPad; chữ ≤ 280 ký tự,
+giọng lớp 4; không thêm dependency; §9.15: không thêm cơ chế mới khi màn sẵn có đủ dạy ý đó.
+
+## 4. Các cách đã cân nhắc (HLV chọn A, 17/12)
+
+- **A. Vẽ từng bước trong Xưởng vẽ** (chọn): dùng lại màn vẽ, tranh mẫu mờ và điểm "giống mẫu".
+- B. Khóa ngắn "Họa sĩ Code": bài bản nhưng nặng, giống các khóa vừa gỡ (AGENTS.md §9.16).
+- C. Chỉ thêm lệnh và đề: không dạy cách nghĩ.
+
+## 5. Thiết kế
+
+### 5.1. Nội dung (`content/studio/studio.json`, mảng `guides`)
+
+```
+{ id, title ≤40, level 1–3, idea ≤60 (cách nghĩ, hiện trên thẻ chọn),
+  start (code bé bắt đầu), look ≤200 (chữ của bước "Nhìn và tách hình"),
+  steps: [ { text ≤200, hint ≤120 (một dòng code mẫu), code (cả tranh tới hết bước này) } ] 2–6 bước,
+  finale ≤200 (chữ của bước "Đổi theo ý em") }
+```
+
+`content:check` (luật 16):
+- `start` và mọi `code` chạy được trên sân của Xưởng vẽ, qua được khối ⇄ code (như 📐).
+- Hình của `start` là phần đầu của bước 1, hình của bước k là phần đầu của bước k+1, và mỗi bước thêm ≥ 1 hình.
+- `start` của tranh nào cũng chưa giống bước 1 (bước 1 phải thêm hình).
+- Id không trùng nhau và không trùng id 📐.
+
+### 5.2. Bé thấy gì
+
+- Trang Xưởng vẽ: nút **🪜 Vẽ từng bước** cạnh 📐. Bấm thì hiện các thẻ tranh (hình nhỏ, tên, ⭐, cách nghĩ). Chọn một
+  thẻ thì tạo một tranh mới, đặt tên theo tranh hướng dẫn, code là `start`.
+- Màn vẽ: ô 💡 Thử thách đổi thành **thẻ bước** "🪜 Con mèo · Bước 2/5": chữ của bước, nút 💡 Gợi ý (hiện `hint`),
+  ← Bước trước, Bước sau →.
+  - **Bước Nhìn:** cả tranh hiện mờ trên sân, mỗi hình có viền màu và tên ("tròn", "tam giác"…). Quá 24 hình thì
+    chỉ có viền, không có tên.
+  - **Bước giữa:** hình của các bước trước hiện mờ; hình của bước này có viền vàng nét đứt. Bấm ▶: "Giống bước này
+    N%". Từ 70% hiện ✓. Bước sau luôn bấm được.
+  - **Bước cuối:** tắt mẫu mờ, chữ `finale`, không có %.
+- Bước đang làm được lưu theo tranh (`studio.guide`, `studio.step`), mở lại thì về đúng bước.
+- Trang 🧪 Dạy thử của HLV có nhóm "🪜 Vẽ từng bước", mỗi tranh một dòng.
+
+### 5.3. Tám tranh đầu
+
+| Tranh | Cách nghĩ |
+|---|---|
+| Ngôi nhà | tách vật thành hình khối |
+| Mặt trời và mây | ghép nhiều hình chồng lên nhau |
+| Con mèo | vẽ sau thì nằm trên |
+| Cái cây | đối xứng hai bên |
+| Con cá | phần giống nhau thì chép rồi đổi số |
+| Hàng rào | lặp bằng `for` |
+| Bầu trời sao | ngẫu nhiên |
+| Đèn lồng | tự đặt lệnh (`def`) cho vật vẽ nhiều lần |
+
+## 6. Để người làm tự quyết
+
+Màu viền và chữ trên sân, chữ từng bước (HLV đọc lại sau), cách lưu `step` khi gộp hai máy (lấy bản đổi sau).
