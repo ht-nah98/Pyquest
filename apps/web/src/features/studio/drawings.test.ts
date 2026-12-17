@@ -59,6 +59,26 @@ describe('drawings in the progress store', () => {
     expect(list.find((d) => d.id === b)?.template).toBe('ngoi-nha');
   });
 
+  test('a 🪜 drawing remembers its guide, starts at the look step, and begins with the guide start', async () => {
+    const store = fresh();
+    const p = await store.createProfile('Minh', '🦊', 'student');
+    const start = 'from pyquest import *\n\nclear("white")\n';
+    const g = { id: 'con-meo', title: '🐱 Con mèo', guide: true };
+    const id = (await createDrawing(store, p.id, start, 1000, g)) ?? '';
+    const state = await store.getLessonState(p.id, rowOf(id));
+    expect(state?.files['main.py']).toBe(start);
+    expect(state?.studio).toEqual({
+      title: '🐱 Con mèo',
+      createdAt: 1000,
+      changedAt: 1000,
+      guide: 'con-meo',
+      step: 0,
+    });
+    const list = drawingsOf(await store.allLessonStates(p.id));
+    expect(list[0]).toMatchObject({ guide: 'con-meo' });
+    expect(list[0]).not.toHaveProperty('template');
+  });
+
   test('rename and delete; a deleted drawing leaves a tombstone without code', async () => {
     const store = fresh();
     const p = await store.createProfile('Minh', '🦊', 'student');

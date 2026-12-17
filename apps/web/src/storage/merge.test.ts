@@ -90,6 +90,25 @@ describe('mergeLessonState: newer wins, achievements are never lost', () => {
     );
   });
 
+  test('a 🪜 drawing keeps its guide; the step follows the copy changed last', () => {
+    const at = (step: number, changedAt: number, guide?: string) =>
+      s({
+        studio: {
+          title: 'Mèo',
+          createdAt: 1,
+          changedAt,
+          step,
+          ...(guide === undefined ? {} : { guide }),
+        },
+      });
+    const older = { state: at(3, 10, 'con-meo'), at: 10 };
+    const newer = { state: at(1, 20), at: 20 };
+    const m = mergeLessonState(older, newer).state.studio;
+    expect(m?.guide).toBe('con-meo');
+    expect(m?.step).toBe(1);
+    expect(mergeLessonState(newer, older).state.studio?.step).toBe(1);
+  });
+
   test('a drawing deleted on one device stays deleted, even if the other edited it later', () => {
     const gone = {
       state: s({ studio: { title: 'Mây', createdAt: 1, deleted: true } }),
