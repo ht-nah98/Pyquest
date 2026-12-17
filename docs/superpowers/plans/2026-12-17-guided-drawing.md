@@ -16,7 +16,7 @@
 
 - No page scroll at 1280×720, 1866×966, iPad 1080×730.
 - Children's text ≤ 200 per step, Vietnamese, grade-4 voice; code identifiers English.
-- No new dependency. No new route. ✓ threshold 70%. Labels only when ≤ 24 shapes.
+- No new dependency. No new route. ✓ threshold 70%. Labels only when ≤ 32 shapes.
 
 ## Review Focus
 

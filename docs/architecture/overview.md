@@ -76,7 +76,7 @@ Bài của mỗi khóa là **một gói tải riêng** (ADR 0012): trong gói ch
   đầu tiên, khối đi theo như khi gõ.
 - **🪜 Vẽ từng bước (17/12, spec `2026-12-17-guided-drawing-design.md`, ADR 0020):** `guides` trong `studio.json`
   (`id`, `title`, `level`, `idea`, `start`, `look`, 2–6 `steps` {`text`, `hint`, `code`}, `finale`). Tranh nhớ `studio.guide`
-  và `studio.step`. Sân vẽ có lớp `parts` (`stage/parts.ts`): bước Nhìn hiện cả tranh mẫu, viền và tên từng hình (≤ 24
+  và `studio.step`. Sân vẽ có lớp `parts` (`stage/parts.ts`): bước Nhìn hiện cả tranh mẫu, viền và tên từng hình (≤ 32
   hình); bước giữa: hình đã xong mờ, hình của bước viền vàng nét đứt; bước cuối tắt mẫu. ▶ chấm "Giống bước này" với
   code của bước (✓ từ 70%), không khóa bước. `content:check` luật 16.
 - **Route:** `/studio` (danh sách tranh: ✏️ Vẽ sáng tạo, 🪜 Vẽ từng bước, 📐 Vẽ theo mẫu (lưới mẫu), mở, ✏️ đổi tên, 🗑️ xóa có hỏi lại), `/studio/:drawingId` (màn vẽ:
