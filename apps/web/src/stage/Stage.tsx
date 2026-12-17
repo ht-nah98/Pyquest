@@ -2,6 +2,7 @@ import type { DrawEvent, StageSize } from '@pyquest/runtime';
 import { DEFAULT_STAGE } from '@pyquest/runtime';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { backingSize, pictureRect, toStagePoint, type PictureRect } from './geometry';
+import { paintParts, type Parts } from './parts';
 import { drawEvent, preloadSprites, resetStage } from './render';
 import { replayDelay } from './replayDelay';
 import { currentMusic, hear, soundsPlayed, stopMusic } from './sound';
@@ -21,6 +22,8 @@ export type StageHandle = {
   highlight(ids: ReadonlySet<number> | null): void;
   /** 👀 The picture to draw, faded over the stage so the child can compare (null: hide it). */
   ghost(events: readonly DrawEvent[] | null): void;
+  /** 🪜 The model in parts: done shapes faint, this step's outlined, or every shape named (null: hide it). */
+  parts(p: Parts | null): void;
   /**
    * ⬇️ Tải tranh: what is drawn now, as a PNG data URL at the real stage size (one pixel per stage unit),
    * without the coordinates help, the 👀 picture or a 📞 fade. Null before anything was drawn.
@@ -57,9 +60,11 @@ function repaintAll(
   picked: ReadonlySet<number> | null,
   ghost: readonly DrawEvent[] | null,
   size: StageSize,
+  parts: Parts | null = null,
 ) {
   resetStage(c, size);
   for (const e of events) paintEvent(c, e, picked, size);
+  if (parts !== null) paintParts(c, parts, size);
   if (ghost === null) return;
   // On top, faded, without its background: the child sees both pictures at once.
   c.globalAlpha = GHOST;
@@ -108,9 +113,17 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const shown = useRef<DrawEvent[]>([]);
   const picked = useRef<ReadonlySet<number> | null>(null);
   const ghostRef = useRef<readonly DrawEvent[] | null>(null);
+  const partsRef = useRef<Parts | null>(null);
 
   const repaint = (c: CanvasRenderingContext2D) => {
-    repaintAll(c, shown.current, picked.current, ghostRef.current, sizeRef.current);
+    repaintAll(
+      c,
+      shown.current,
+      picked.current,
+      ghostRef.current,
+      sizeRef.current,
+      partsRef.current,
+    );
   };
 
   const ctx = () => canvas.current?.getContext('2d') ?? null;
@@ -132,7 +145,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       el.height = b.height;
       const c = el.getContext('2d');
       if (c === null) return;
-      repaintAll(c, shown.current, picked.current, ghostRef.current, s);
+      repaintAll(c, shown.current, picked.current, ghostRef.current, s, partsRef.current);
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -208,7 +221,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         if (msPerEvent > 0 && e.t !== 'frame') await new Promise((r) => setTimeout(r, msPerEvent));
       }
       // The 👀 picture stays on top once the child's picture is complete.
-      if (ghostRef.current !== null) repaint(c);
+      if (ghostRef.current !== null || partsRef.current !== null) repaint(c);
     },
     highlight(ids) {
       picked.current = ids;
@@ -222,6 +235,15 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     ghost(events) {
       ghostRef.current = events;
       canvas.current?.setAttribute('data-ghost', events === null ? 'off' : 'on');
+      const c = ctx();
+      if (c !== null) repaint(c);
+    },
+    parts(p) {
+      partsRef.current = p;
+      canvas.current?.setAttribute(
+        'data-parts',
+        p === null ? 'off' : p.labels ? 'look' : `step:${String(p.from)}`,
+      );
       const c = ctx();
       if (c !== null) repaint(c);
     },
