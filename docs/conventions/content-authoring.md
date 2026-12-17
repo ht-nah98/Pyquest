@@ -96,6 +96,8 @@ Hình trong `pictureGroups` có trong kho và có `label`. Bản đồ 3 dòng c
 15. Bài toán (`problems`, ADR 0019): lời giải qua mọi test và không dùng tên trong `forbid`; code khởi đầu trượt ít nhất
 một test; lần chạy `traceTest` ≤ 500 bước. Slide `traceQuiz` có `quiz`, bài toán của nó nằm trong bài, `steps` khớp lần
 chạy lại (`npm run content:traces` ghi lại), `stopAt` trước bước cuối. Slide `tryOwn` cần `playtestProblem`.
+16. 🪜 Vẽ từng bước (`guides` trong `studio.json`, spec 2026-12-17): `start` và `code` của mỗi bước đi qua khối ⇄ code
+như 📐, chạy được; mỗi bước vẽ lại đúng mọi hình của bước trước (cùng thứ tự) rồi thêm ít nhất một hình.
 Thêm tệp mới trong `content/` thì khởi động lại `npm run dev` (AGENTS.md §9.3).
 
 ## Bài tập (ADR 0005)

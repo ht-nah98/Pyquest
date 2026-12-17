@@ -563,6 +563,54 @@ def draw():
       });
     });
 
+    describe('guides (rule 16)', () => {
+      const START = 'from pyquest import *\n\nclear("white")\n';
+      const A = 'draw_circle(100, 100, 50, "red")\n';
+      const B = 'draw_circle(300, 100, 50, "red")\n';
+      const C = 'draw_circle(500, 100, 50, "red")\n';
+      const step = (code: string) => ({ text: 'Vẽ.', hint: 'draw_circle(…)', code });
+      const guide = (start: string, ...codes: string[]) => ({
+        guides: [
+          {
+            id: 'g',
+            title: 'G',
+            level: 1,
+            idea: 'Tách hình',
+            start,
+            look: 'Nhìn.',
+            steps: codes.map(step),
+            finale: 'Đổi.',
+          },
+        ],
+      });
+
+      test('a guide whose steps grow the picture has no errors', async () => {
+        expect(await check(studio(guide(START, START + A, START + A + B + C)))).toEqual([]);
+      });
+
+      test('a step that changes what the step before drew is reported', async () => {
+        const errors = await check(studio(guide(START, START + A, START + B + C)));
+        expect(errors.join('\n')).toContain('guide "g" step 2 does not continue step 1');
+      });
+
+      test('a step that adds no shape is reported', async () => {
+        const errors = await check(studio(guide(START, START + A, START + A)));
+        expect(errors.join('\n')).toContain('guide "g" step 2 adds no shape');
+      });
+
+      test('a first step that adds nothing to the start is reported', async () => {
+        const errors = await check(studio(guide(START + A, START + A, START + A + B)));
+        expect(errors.join('\n')).toContain('guide "g" step 1 adds no shape');
+      });
+
+      test('a step that fails to run is reported', async () => {
+        const errors = await check(
+          studio(guide(START, START + A, START + 'draw_circle(1, 1, -1, "red")\n')),
+        );
+        expect(errors.join('\n')).toContain('guide "g" step 2 fails');
+      });
+    });
+
     test('a starter that fails on the studio stage is reported', async () => {
       const errors = await check(
         studio({ starter: 'from pyquest import *\n\ndraw_circle(300, 300, -1, "orange")\n' }),

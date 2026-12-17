@@ -16,6 +16,7 @@ import {
   StudioSchema,
   type Asset,
   type Studio,
+  type StudioGuide,
   type StudioTemplate,
   isOpenLesson,
   parseLesson,
@@ -31,6 +32,7 @@ import {
   DEFAULT_STAGE,
   MAX_TRACE_STEPS,
   type BlockNode,
+  type DrawEvent,
   type PyRunner,
   type RunResult,
   type StageSize,
@@ -351,6 +353,10 @@ async function checkStudio(
     await checkTemplate(studio, t, py, (msg) => {
       err(where, msg);
     });
+  for (const g of studio.guides)
+    await checkGuide(studio, g, py, (msg) => {
+      err(where, msg);
+    });
 }
 
 /** 🖼️ Kho hình: every picture is in the library and has a Vietnamese name for the child. */
@@ -429,6 +435,39 @@ async function checkMaps(
 const NOT_A_SHAPE = new Set(['clear', 'frame', 'say', 'sound', 'music']);
 
 /**
+ * Studio picture code (📐 template, 🪜 guide step): rebuilt with the studio's own blocks, it keeps its exact text
+ * through the block editor and runs on the studio's stage. Returns the shapes it draws, or null when it fails.
+ */
+async function studioShapes(
+  studio: Studio,
+  name: string,
+  code: string,
+  py: PyRunner,
+  err: (msg: string) => void,
+): Promise<DrawEvent[] | null> {
+  const tree = py.parseBlocks(code);
+  const back = tree.ok ? toPython(treeToState(tree.statements)) : null;
+  if (back === null || back.trimEnd() !== code.trimEnd())
+    err(`${name} does not survive the blocks round trip`);
+  if (tree.ok) {
+    if (usesCodeText(tree.statements))
+      err(`${name} has code text blocks: every line must be a real block the child can drag`);
+    const missing = [...blockTypes(tree.statements)].filter((b) => !studio.toolbox.includes(b));
+    if (missing.length > 0) err(`${name} uses blocks not in the toolbox: ${missing.join(', ')}`);
+  }
+  const run = await py.runScript({ 'main.py': code }, 'main.py', {
+    seed: SEED,
+    maxEvents: 5000,
+    stage: studio.stage,
+  });
+  if (run.error !== undefined) {
+    err(`${name} fails: ${run.error.raw}`);
+    return null;
+  }
+  return run.events.filter((e) => !NOT_A_SHAPE.has(e.t));
+}
+
+/**
  * A 📐 template (spec 2026-11-26 §5.2) is a picture the child can rebuild with the studio's own blocks: it runs on
  * the studio's stage, keeps its exact text through the block editor, and draws at least 3 shapes.
  */
@@ -438,28 +477,40 @@ async function checkTemplate(
   py: PyRunner,
   err: (msg: string) => void,
 ): Promise<void> {
-  const name = `template "${t.id}"`;
-  const tree = py.parseBlocks(t.code);
-  const back = tree.ok ? toPython(treeToState(tree.statements)) : null;
-  if (back === null || back.trimEnd() !== t.code.trimEnd())
-    err(`${name} does not survive the blocks round trip`);
-  if (tree.ok) {
-    if (usesCodeText(tree.statements))
-      err(`${name} has code text blocks: every line must be a real block the child can drag`);
-    const missing = [...blockTypes(tree.statements)].filter((b) => !studio.toolbox.includes(b));
-    if (missing.length > 0) err(`${name} uses blocks not in the toolbox: ${missing.join(', ')}`);
+  const shapes = await studioShapes(studio, `template "${t.id}"`, t.code, py, err);
+  if (shapes !== null && shapes.length < 3) err(`template "${t.id}" draws fewer than 3 shapes`);
+}
+
+/** Shapes without the call ids (📞), so two runs of growing code compare shape by shape. */
+const plain = (e: DrawEvent): string => {
+  const { by: _by, ...rest } = e as DrawEvent & { by?: number };
+  return JSON.stringify(rest);
+};
+
+/**
+ * Rule 16: a 🪜 guide (spec 2026-12-17) grows one picture step by step. Its start and every step are studio
+ * picture code; each step draws everything the one before drew, in the same order, plus at least one shape.
+ */
+async function checkGuide(
+  studio: Studio,
+  g: StudioGuide,
+  py: PyRunner,
+  err: (msg: string) => void,
+): Promise<void> {
+  const name = `guide "${g.id}"`;
+  let before = await studioShapes(studio, `${name} start`, g.start, py, err);
+  for (const [i, step] of g.steps.entries()) {
+    const label = i === 0 ? 'start' : `step ${String(i)}`;
+    const shapes = await studioShapes(studio, `${name} step ${String(i + 1)}`, step.code, py, err);
+    if (shapes !== null && before !== null) {
+      const grows = before.every(
+        (e, k) => shapes[k] !== undefined && plain(shapes[k]) === plain(e),
+      );
+      if (!grows) err(`${name} step ${String(i + 1)} does not continue ${label}`);
+      else if (shapes.length <= before.length) err(`${name} step ${String(i + 1)} adds no shape`);
+    }
+    before = shapes;
   }
-  const run = await py.runScript({ 'main.py': t.code }, 'main.py', {
-    seed: SEED,
-    maxEvents: 5000,
-    stage: studio.stage,
-  });
-  if (run.error !== undefined) {
-    err(`${name} fails: ${run.error.raw}`);
-    return;
-  }
-  if (run.events.filter((e) => !NOT_A_SHAPE.has(e.t)).length < 3)
-    err(`${name} draws fewer than 3 shapes`);
 }
 
 /** Code text, blank lines and call blocks are never in a toolbox list: they come from the code itself. */
