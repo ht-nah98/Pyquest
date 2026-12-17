@@ -55,6 +55,13 @@ describe('🧪 Dạy thử: what is still a draft, in one list', () => {
     expect(reviewGroups([], { ...maps, open: true }, undefined)).toEqual([]);
   });
 
+  test('🪜 guides are a group of their own after the templates', () => {
+    const studio = { templates: [], guides: [{ id: 'con-meo', title: '🐱 Con mèo' }] };
+    expect(
+      reviewGroups([], undefined, studio).map((g) => [g.title, g.items.map((i) => i.id)]),
+    ).toEqual([['🪜 Vẽ từng bước', ['guide:con-meo']]]);
+  });
+
   test('the notes to send: what was approved, then each note under its group and title', () => {
     const groups = reviewGroups(
       [course('vuon', 'Vườn Code', [head('v00', 0), head('v01', 1), head('v03', 3)], true)],

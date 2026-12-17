@@ -1,4 +1,3 @@
-import type { StudioTemplate } from '@pyquest/content-schema';
 import type { StageSize } from '@pyquest/runtime';
 import { useEffect, useRef } from 'react';
 import { python } from '../../runtime/client';
@@ -37,23 +36,29 @@ function Thumb({ code, stage }: { code: string; stage: StageSize }) {
   );
 }
 
-/** 📐 Vẽ theo mẫu: the templates as cards (picture, name, ⭐ how hard). Picking one starts a new drawing. */
-export function TemplatePicker({
+/** A card to pick: 📐 a template, 🗺️ a starter or 🪜 a guide (its whole picture, and the way of thinking it teaches). */
+export type PickCard = { id: string; title: string; level: 1 | 2 | 3; code: string; idea?: string };
+
+/** The picture cards (picture, name, ⭐ how hard). Picking one starts a new drawing. */
+export function TemplatePicker<T extends PickCard>({
   templates,
   stage,
   intro,
   thumb = (code) => code,
   onPick,
   disabled,
+  testPrefix = 'template',
 }: {
-  templates: readonly StudioTemplate[];
+  templates: readonly T[];
   stage: StageSize;
   /** One line above the cards. */
   intro: string;
   /** The code the small picture runs (a game's first frame needs draw() called). */
   thumb?: (code: string) => string;
-  onPick: (t: StudioTemplate) => void;
+  onPick: (t: T) => void;
   disabled: boolean;
+  /** data-testid of a card: `<prefix>-<id>`. */
+  testPrefix?: string;
 }) {
   return (
     <section className="flex flex-col gap-3" data-testid="template-picker">
@@ -68,11 +73,14 @@ export function TemplatePicker({
                 onPick(t);
               }}
               disabled={disabled}
-              data-testid={`template-${t.id}`}
+              data-testid={`${testPrefix}-${t.id}`}
             >
               <Thumb code={thumb(t.code)} stage={stage} />
               <span className="font-display text-base leading-tight font-extrabold">{t.title}</span>
               <span aria-label={`Độ khó ${String(t.level)} trên 3`}>{'⭐'.repeat(t.level)}</span>
+              {t.idea !== undefined && (
+                <span className="text-sm leading-snug text-ink-soft">{t.idea}</span>
+              )}
             </button>
           </li>
         ))}

@@ -482,10 +482,8 @@ async function checkTemplate(
 }
 
 /** Shapes without the call ids (📞), so two runs of growing code compare shape by shape. */
-const plain = (e: DrawEvent): string => {
-  const { by: _by, ...rest } = e as DrawEvent & { by?: number };
-  return JSON.stringify(rest);
-};
+const plain = (e: DrawEvent): string =>
+  JSON.stringify(e, (key, value: unknown) => (key === 'by' ? undefined : value));
 
 /**
  * Rule 16: a 🪜 guide (spec 2026-12-17) grows one picture step by step. Its start and every step are studio

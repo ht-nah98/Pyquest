@@ -1,4 +1,4 @@
-import type { StudioTemplate } from '@pyquest/content-schema';
+import type { StudioGuide, StudioTemplate } from '@pyquest/content-schema';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useSession } from '../../app/session';
@@ -25,9 +25,11 @@ const WORDS = {
     noun: 'tranh',
     icon: '🖼️',
     open: 'Mở tranh',
-    empty: 'Chưa có tranh nào. Bấm ✏️ Vẽ sáng tạo hoặc 📐 Vẽ theo mẫu để bắt đầu nhé!',
+    empty:
+      'Chưa có tranh nào. Bấm ✏️ Vẽ sáng tạo, 🪜 Vẽ từng bước hoặc 📐 Vẽ theo mẫu để bắt đầu nhé!',
     full: (n: number) => `Em đã có ${String(n)} tranh rồi. Xóa bớt tranh cũ để vẽ tranh mới nhé.`,
     pick: 'Chọn một tranh mẫu. Tranh mẫu hiện mờ trên sân, em vẽ đè lên cho giống nhé!',
+    guide: 'Chọn một tranh. Em sẽ học cách nhìn tranh thành hình khối, rồi vẽ từng bước một.',
   },
   maps: {
     heading: 'Dựng bản đồ, cho nhân vật đi!',
@@ -39,6 +41,7 @@ const WORDS = {
     full: (n: number) =>
       `Em đã có ${String(n)} bản đồ rồi. Xóa bớt bản đồ cũ để làm bản đồ mới nhé.`,
     pick: 'Chọn một bản đồ mẫu. Bấm ▶ chơi thử trước, rồi sửa chữ để làm bản đồ của em!',
+    guide: '',
   },
 };
 
@@ -75,7 +78,8 @@ function WorkList({ workshop }: { workshop: Workshop }) {
   const [drawings, setDrawings] = useState<Drawing[] | null>(null);
   const [renaming, setRenaming] = useState<{ id: string; title: string } | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  const [picking, setPicking] = useState(false);
+  /** Which picker is open: 📐 templates (or 🗺️ starters) or 🪜 guides. */
+  const [picking, setPicking] = useState<'trace' | 'guide' | null>(null);
   const profileId = profile?.id;
   const { shelf, base } = workshop;
   const words = WORDS[workshop.kind];
@@ -110,6 +114,21 @@ function WorkList({ workshop }: { workshop: Workshop }) {
       template === undefined ? undefined : { id: template.id, title: template.title },
       shelf,
     );
+    if (id === null) {
+      setMsg(words.full(shelf.max));
+      return;
+    }
+    void navigate(`${base}/${id}`);
+  };
+
+  /** 🪜 a new drawing that follows a guide, starting from the guide's own start. */
+  const follow = async (g: StudioGuide) => {
+    if (profileId === undefined) return;
+    const id = await createDrawing(store, profileId, g.start, Date.now(), {
+      id: g.id,
+      title: g.title,
+      guide: true,
+    });
     if (id === null) {
       setMsg(words.full(shelf.max));
       return;
@@ -164,15 +183,29 @@ function WorkList({ workshop }: { workshop: Workshop }) {
                   ✏️ Vẽ sáng tạo
                 </Button>
               )}
+              {workshop.guides.length > 0 && (
+                <Button
+                  tone="brand"
+                  className="min-h-14 px-6 text-2xl"
+                  onClick={() => {
+                    setPicking((p) => (p === 'guide' ? null : 'guide'));
+                  }}
+                  disabled={drawings === null || full}
+                  aria-expanded={picking === 'guide'}
+                  data-testid="guide-mode"
+                >
+                  🪜 Vẽ từng bước
+                </Button>
+              )}
               {picks.length > 0 && (
                 <Button
                   tone={workshop.freeStarter === null ? 'go' : 'sun'}
                   className="min-h-14 px-6 text-2xl"
                   onClick={() => {
-                    setPicking((p) => !p);
+                    setPicking((p) => (p === 'trace' ? null : 'trace'));
                   }}
                   disabled={drawings === null || full}
-                  aria-expanded={picking}
+                  aria-expanded={picking === 'trace'}
                   data-testid={workshop.kind === 'maps' ? 'new-map' : 'trace-mode'}
                 >
                   {workshop.kind === 'maps' ? '➕ Bản đồ mới' : '📐 Vẽ theo mẫu'}
@@ -180,7 +213,28 @@ function WorkList({ workshop }: { workshop: Workshop }) {
               )}
             </div>
           </Panel>
-          {picking && (
+          {picking === 'guide' && (
+            <Panel className="p-5">
+              <TemplatePicker
+                templates={workshop.guides.map((g) => ({
+                  id: g.id,
+                  title: g.title,
+                  level: g.level,
+                  code: g.steps[g.steps.length - 1]?.code ?? g.start,
+                  idea: g.idea,
+                }))}
+                stage={workshop.stage}
+                intro={words.guide}
+                testPrefix="guide"
+                onPick={(t) => {
+                  const g = workshop.guides.find((x) => x.id === t.id);
+                  if (g !== undefined) void follow(g);
+                }}
+                disabled={drawings === null || full}
+              />
+            </Panel>
+          )}
+          {picking === 'trace' && (
             <Panel className="p-5">
               <TemplatePicker
                 templates={picks}
@@ -235,7 +289,7 @@ function WorkList({ workshop }: { workshop: Workshop }) {
                       className="font-display text-2xl font-extrabold text-brand-deep hover:underline"
                       data-testid="open-drawing"
                     >
-                      {words.icon} {d.title}
+                      {d.guide === undefined ? words.icon : '🪜'} {d.title}
                     </Link>
                   )}
                   <p className="text-sm text-ink-soft">Sửa lần cuối: {when(d.changedAt)}</p>
