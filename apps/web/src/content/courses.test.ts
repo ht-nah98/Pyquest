@@ -251,9 +251,10 @@ describe('the real courses', () => {
     );
   });
 
-  test('Bay Qua Khe comes first, then Tư Duy Code (a draft)', () => {
+  test('Bay Qua Khe comes first, then Tư Duy Code (open to the children)', () => {
     expect(catalog.courses().map((c) => c.id)).toEqual(['bay-qua-khe', 'tu-duy-code']);
-    expect(catalog.course('tu-duy-code')).toMatchObject({ draft: true, after: 'bay-qua-khe' });
+    expect(catalog.course('tu-duy-code')).toMatchObject({ after: 'bay-qua-khe' });
+    expect(catalog.course('tu-duy-code')?.draft).not.toBe(true);
     expect(catalog.course('bay-qua-khe')?.after).toBeUndefined();
     expect(catalog.lessonStage('l00')).toEqual({ width: 400, height: 600 });
   });
@@ -285,10 +286,12 @@ describe('the real courses', () => {
     }
   });
 
-  test('a child never sees the draft course, nor opens a lesson of it; the coach does', () => {
-    const draft = catalog.course('tu-duy-code');
+  test('a child never sees a draft course, nor opens a lesson of it; the coach does', () => {
+    const thinking = catalog.course('tu-duy-code');
     const open = catalog.course('bay-qua-khe');
-    if (draft === undefined || open === undefined) throw new Error('courses');
+    if (thinking === undefined || open === undefined) throw new Error('courses');
+    expect(seesCourse(thinking, 'student')).toBe(true);
+    const draft = { ...thinking, draft: true };
     expect(seesCourse(draft, 'student')).toBe(false);
     expect(seesCourse(draft, 'coach')).toBe(true);
     expect(seesCourse(open, 'student')).toBe(true);

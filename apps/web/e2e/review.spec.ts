@@ -10,27 +10,25 @@ test('🧪 Dạy thử: the coach marks a draft as approved, writes a note, relo
   await page.getByTestId('to-review').click();
   await page.waitForURL('**/coach/review');
   await expect(page.getByTestId('review-group').first()).toBeVisible();
-  // The draft course and the 🎨 templates are there; the 🗺️ maps are gone.
-  await expect(page.getByText('Tư Duy Code')).toBeVisible();
+  // Tư Duy Code is open to the children now, the 🗺️ maps are gone; 🎨 templates and 🪜 guides are there.
+  await expect(page.getByText('Tư Duy Code')).toHaveCount(0);
   await expect(page.getByText('🗺️ Bản đồ phiêu lưu')).toHaveCount(0);
   await expect(page.getByTestId('review-template:ngoi-nha')).toBeVisible();
 
-  const lesson = page.getByTestId('review-lesson:t01');
+  const lesson = page.getByTestId('review-guide:con-meo');
   await lesson.getByTestId('review-ok').check();
   await lesson.getByTestId('review-note').fill('Thêm một ví dụ.');
   await page.reload();
-  await expect(page.getByTestId('review-lesson:t01').getByTestId('review-ok')).toBeChecked();
-  await expect(page.getByTestId('review-lesson:t01').getByTestId('review-note')).toHaveValue(
+  await expect(page.getByTestId('review-guide:con-meo').getByTestId('review-ok')).toBeChecked();
+  await expect(page.getByTestId('review-guide:con-meo').getByTestId('review-note')).toHaveValue(
     'Thêm một ví dụ.',
   );
   await expect(page.getByTestId('review-count')).toContainText('1/');
 
   await page.getByTestId('review-copy').click();
   const text = page.getByTestId('review-text');
-  await expect(text).toHaveValue(
-    /✅ Đã duyệt:\n- Tư Duy Code · Bài 0 · Tính toán và biến \(lesson:t01\)/,
-  );
-  await expect(text).toHaveValue(/\(lesson:t01\): Thêm một ví dụ\./);
+  await expect(text).toHaveValue(/✅ Đã duyệt:\n- 🪜 Vẽ từng bước · 🐱 Con mèo \(guide:con-meo\)/);
+  await expect(text).toHaveValue(/\(guide:con-meo\): Thêm một ví dụ\./);
   await page.screenshot({ path: `${SHOTS}/review-1280.png` });
 
   await page.getByTestId('review-template:ngoi-nha').getByRole('link', { name: 'Mở' }).click();
