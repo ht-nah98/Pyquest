@@ -42,7 +42,7 @@ laptop, còn màn chiếu chỉ hiện slide).
   khác số này, vì ai cũng đọc được repo.
 - `.github/workflows/ci.yml` chạy lint, typecheck, unit, `content:check`, build và e2e mỗi lần đẩy `main` hay mở PR.
   Đẩy xong thì xem CI xanh thật (`gh run list`), đừng giả định. E2E đỏ thì tải artifact `playwright-report`.
-- Bước `deploy` có lúc lỗi phía GitHub: "Fetching artifact metadata failed" (17/12/2026, 3 lần liền). Chạy lại
+- Bước `deploy` có lúc lỗi phía GitHub: "Fetching artifact metadata failed" (17/12/2026 3 lần liền, 21/12/2026 lần nữa). Chạy lại
   **cùng lượt** thì lỗi tiếp "Multiple artifacts named github-pages". Cách gỡ: cần một lượt **mới**, tức là một lần đẩy
   `main` mới (ghép một PR). Muốn có nút chạy tay (`workflow_dispatch`) thì HLV tự sửa `ci.yml`: token `gh` trên máy
   không có quyền `workflow`. Sau khi deploy, mở trang kiểm tra bản mới đã lên, đừng chỉ nhìn CI.
