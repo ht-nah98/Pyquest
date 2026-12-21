@@ -2,7 +2,6 @@
   "id": "tu-duy-code",
   "title": "Tư Duy Code",
   "summary": "Giải bài bằng Python từ dễ tới khó: viết hàm, máy thử nhiều bộ số, em xem code của mình chạy từng bước.",
-  "draft": true,
   "after": "bay-qua-khe",
   "lessonIds": ["t01", "t02", "t03", "t04"],
   "roadmap": [

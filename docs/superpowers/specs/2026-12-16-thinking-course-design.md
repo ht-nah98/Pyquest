@@ -80,7 +80,7 @@ chạy và giá trị các biến, rồi web phát lại. Hai cách bị loại:
 ## 5. Thiết kế
 
 ### 5.1 Nội dung (JSON)
-- `content/courses/tu-duy-code/course.json`: `draft: true`, các bài `t01`…`t04`.
+- `content/courses/tu-duy-code/course.json`: các bài `t01`…`t04`. HLV mở Cấp 1 cho bé ngày 21/12/2026 (bỏ `draft`).
 - Mỗi bài có ba bước:
   - **Hiểu** (`understand`): slide, có một slide xem lời giải mẫu chạy thành hình và bé **đoán** giá trị ở bước tiếp
     theo.

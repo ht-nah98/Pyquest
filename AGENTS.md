@@ -13,7 +13,7 @@ code phần nào, bé phải hiểu phần đó hoạt động ra sao.
 - Người dùng: **3 học sinh lớp 4** (đã xong CodeQuest thế giới 1–6, chưa học biến, hàm, góc) và **1 huấn luyện viên (HLV)**, chủ repo. HLV đứng lớp, ngồi cạnh các bé.
 - **Nhiều khóa / nhiều game.** Khóa đầu: **"Bay Qua Khe"**, game luồn khe kiểu Flappy Bird (tên và nhân vật là của
   mình). Sau đó: các game Python khác, vẽ hình, phân tích dữ liệu.
-- **Khóa "Tư Duy Code"** (16/12/2026, bản nháp): giải bài bằng Python, chỉ gõ code, máy chấm nhiều bộ test, bé xem
+- **Khóa "Tư Duy Code"** (16/12/2026; Cấp 1 mở cho bé 21/12/2026, HLV quyết): giải bài bằng Python, chỉ gõ code, máy chấm nhiều bộ test, bé xem
   chính code của mình chạy từng bước (ADR 0019). Cấp 1 có 4 chủ đề, 40 bài.
 - **Một nội dung, hai chế độ:** **Trình chiếu** (HLV giảng trên lớp) và **Tự học** (bé tự học ở nhà).
 - **Khối ⇄ code song song**, đồng bộ hai chiều. Bấm Chạy thì kết quả **thành hình**, không có log.
