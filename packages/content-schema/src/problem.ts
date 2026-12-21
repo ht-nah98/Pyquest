@@ -35,7 +35,8 @@ export const ProblemSchema = z
     /** 1–2: needed to go on; 3: 🏆 a challenge that never blocks (HLV, 16/12/2026). */
     level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     /** How the replay draws the code running. Level 1 has only variable boxes. */
-    view: z.enum(['boxes']),
+    /** boxes: every variable a box (Cấp 1). cells: lists and words as a row of numbered cells (Cấp 2). */
+    view: z.enum(['boxes', 'cells']),
     /** The test replayed when the screen opens. */
     traceTest: z.int().nonnegative(),
     hints: z.array(z.string().min(1).max(160)).max(5).optional(),
@@ -97,6 +98,9 @@ export const TraceQuizPropsSchema = z.object({
       fn: z.string(),
       vars: z.record(z.string(), z.json()),
       ret: z.json().optional(),
+      at: z
+        .record(z.string(), z.array(z.object({ name: z.string(), index: z.int().nonnegative() })))
+        .optional(),
     }),
   ),
 });

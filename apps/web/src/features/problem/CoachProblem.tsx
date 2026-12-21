@@ -119,6 +119,7 @@ export function CoachProblem() {
           )}
           {run?.trace !== undefined && (
             <TraceView
+              cells={p.view === 'cells'}
               steps={run.trace.steps}
               truncated={run.trace.truncated}
               ret={run.trace.got}

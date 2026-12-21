@@ -1,6 +1,6 @@
-import type { TraceStep, Val } from '@pyquest/runtime';
+import type { CellPointer, TraceStep, Val } from '@pyquest/runtime';
 import { useEffect, useMemo, useState } from 'react';
-import { boxOrder, changedAt, formatVal, sameVal } from './values';
+import { asCells, boxOrder, changedAt, changedCells, formatVal, sameVal } from './values';
 
 /** ▶ Phát speeds: milliseconds per step. */
 const SPEEDS = [
@@ -22,6 +22,7 @@ export function TraceView({
   stopAt,
   onLine,
   big = false,
+  cells = false,
 }: {
   steps: readonly TraceStep[];
   truncated?: boolean;
@@ -34,6 +35,8 @@ export function TraceView({
   stopAt?: number;
   onLine?: (line: number | null) => void;
   big?: boolean;
+  /** Cấp 2 · dãy ô (view "cells"): lists and words are a row of numbered cells. */
+  cells?: boolean;
 }) {
   const last = Math.max(0, stopAt ?? steps.length - 1);
   const [at, setAt] = useState(0);
@@ -79,6 +82,20 @@ export function TraceView({
       <div className="flex min-h-0 flex-1 flex-wrap content-start gap-3 overflow-y-auto">
         {order.map((name) => {
           const has = name in step.vars;
+          const row = cells && has ? asCells(step.vars[name]) : null;
+          if (row !== null)
+            return (
+              <CellRow
+                key={name}
+                name={name}
+                items={row}
+                word={typeof step.vars[name] === 'string'}
+                pointers={step.at?.[name] ?? []}
+                changed={changedCells(steps, Math.min(at, last), name)}
+                at={at}
+                big={big}
+              />
+            );
           return (
             <div
               key={`${name}-${changed.has(name) ? String(at) : 'same'}`}
@@ -200,6 +217,68 @@ export function TraceView({
           ))}
         </span>
       </div>
+    </div>
+  );
+}
+
+/** One list or word as numbered cells; the cells a name points at are lit, with the name under them. */
+function CellRow({
+  name,
+  items,
+  word,
+  pointers,
+  changed,
+  at,
+  big,
+}: {
+  name: string;
+  items: readonly Val[];
+  word: boolean;
+  pointers: readonly CellPointer[];
+  changed: ReadonlySet<number>;
+  at: number;
+  big: boolean;
+}) {
+  const size = big ? 'min-w-14 h-14 text-3xl' : 'min-w-11 h-11 text-xl';
+  return (
+    <div className="flex w-full items-start gap-3" data-testid={`cells-${name}`}>
+      <span className="pt-2 font-code text-sm text-ink-soft">{name}</span>
+      {items.length === 0 ? (
+        <span
+          className={`flex ${size} items-center rounded-[10px] border-2 border-dashed border-ink/40 px-2 font-code text-ink-soft`}
+          data-testid={`cells-${name}-empty`}
+        >
+          {word ? '""' : '[]'}
+        </span>
+      ) : (
+        <ol className="flex flex-wrap gap-x-1 gap-y-2">
+          {items.map((v, i) => {
+            const names = pointers.filter((p) => p.index === i).map((p) => p.name);
+            const lit = names.length > 0;
+            return (
+              <li key={i} className="flex flex-col items-center">
+                <span
+                  key={changed.has(i) ? `c${String(at)}` : 'same'}
+                  className={`flex ${size} items-center justify-center rounded-[8px] border-2 border-ink px-1 font-code font-bold ${lit ? 'bg-sun' : 'bg-white'} ${changed.has(i) ? 'pq-flash' : ''}`}
+                  data-testid={`cell-${name}-${String(i)}`}
+                  data-lit={lit}
+                >
+                  {word && typeof v === 'string' ? v : formatVal(v)}
+                </span>
+                <span className="font-code text-xs text-ink-soft">{i}</span>
+                {lit && (
+                  <span
+                    className="font-code text-sm font-bold text-brand"
+                    data-testid={`cell-${name}-${String(i)}-names`}
+                  >
+                    ↑{names.join(',')}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </div>
   );
 }

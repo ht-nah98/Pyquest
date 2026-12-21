@@ -1,0 +1,610 @@
+{
+  "id": "t07",
+  "courseId": "tu-duy-code",
+  "order": 6,
+  "title": "Tạo danh sách mới",
+  "summary": "out = [] rồi append: nhân đôi, lọc, đảo ngược, ghép hai dãy.",
+  "draft": true,
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t07-idea",
+          "title": "Danh sách lớn dần",
+          "text": "out = [] là danh sách rỗng. out.append(5) thêm ô 5 vào cuối: [5]. append thêm lần nữa thì out dài thêm một ô."
+        },
+        {
+          "id": "t07-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm doubled([3, 1, 4]). Nhìn danh sách out lớn dần.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t07-p2",
+              "args": [[3, 1, 4]],
+              "stopAt": 4,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": []
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [],
+                    "x": 3
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6],
+                    "x": 3
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6],
+                    "x": 1
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6, 2],
+                    "x": 1
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6, 2],
+                    "x": 4
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6, 2, 8],
+                    "x": 4
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6, 2, 8],
+                    "x": 4
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "doubled",
+                  "vars": {
+                    "xs": [3, 1, 4],
+                    "out": [6, 2, 8],
+                    "x": 4
+                  },
+                  "ret": [6, 2, 8]
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 4 với x = 1. Chạy xong, out là gì?",
+            "choices": ["[6]", "[6, 2]", "[6, 1]"],
+            "answer": 1,
+            "explain": "out.append(1 * 2) thêm ô 2 vào cuối: [6, 2]. Bấm ▶| xem tiếp."
+          },
+          "coachNotes": "Hỏi lớp: danh sách xs có đổi không? Chỉ out lớn dần, xs giữ nguyên."
+        },
+        {
+          "id": "t07-filter",
+          "title": "Lọc",
+          "text": "Đặt append trong if thì chỉ thêm ô đạt điều kiện. Danh sách mới có thể ngắn hơn danh sách cũ.",
+          "quiz": {
+            "question": "Lọc số lớn hơn 5 của [8, 2, 9]: out là gì?",
+            "choices": ["[8, 9]", "[2]", "[8, 2, 9]"],
+            "answer": 0,
+            "explain": "8 và 9 lớn hơn 5 nên được thêm, 2 bị bỏ qua."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t07-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t07-try",
+          "title": "Tự đặt dữ liệu",
+          "text": "Gõ một danh sách, đoán danh sách nhân đôi, rồi chạy hàm doubled của em. Thử 3 danh sách.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Bé đoán cả danh sách kết quả. Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t07-p1",
+      "title": "Từ 1 tới n",
+      "statement": "Viết hàm one_to(n) trả về danh sách [1, 2, …, n]. Ví dụ one_to(4) = [1, 2, 3, 4]. Bắt đầu từ out = [] rồi append.",
+      "function": "one_to",
+      "starter": "def one_to(n):\n    return []\n",
+      "solution": "def one_to(n):\n    out = []\n    for i in range(1, n + 1):\n        out.append(i)\n    return out\n",
+      "tests": [
+        {
+          "args": [4],
+          "expect": [1, 2, 3, 4],
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": [1],
+          "shown": true
+        },
+        {
+          "args": [0],
+          "expect": []
+        },
+        {
+          "args": [7],
+          "expect": [1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "args": [10],
+          "expect": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["out = [] là danh sách rỗng.", "out.append(i) thêm i vào cuối."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p2",
+      "title": "Nhân đôi",
+      "statement": "Viết hàm doubled(xs) trả về danh sách mới, mỗi số của xs nhân 2. Ví dụ doubled([3, 1, 4]) = [6, 2, 8].",
+      "function": "doubled",
+      "starter": "def doubled(xs):\n    return []\n",
+      "solution": "def doubled(xs):\n    out = []\n    for x in xs:\n        out.append(x * 2)\n    return out\n",
+      "tests": [
+        {
+          "args": [[3, 1, 4]],
+          "expect": [6, 2, 8],
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": [],
+          "shown": true
+        },
+        {
+          "args": [[0]],
+          "expect": [0]
+        },
+        {
+          "args": [[-2, 5]],
+          "expect": [-4, 10]
+        },
+        {
+          "args": [[10, 20, 30, 40]],
+          "expect": [20, 40, 60, 80]
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Mỗi x thì out.append(x * 2)."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p3",
+      "title": "Lọc số chẵn",
+      "statement": "Viết hàm evens(xs) trả về danh sách các số chẵn của xs, giữ nguyên thứ tự. Ví dụ evens([1, 2, 3, 4]) = [2, 4].",
+      "function": "evens",
+      "starter": "def evens(xs):\n    return []\n",
+      "solution": "def evens(xs):\n    out = []\n    for x in xs:\n        if x % 2 == 0:\n            out.append(x)\n    return out\n",
+      "tests": [
+        {
+          "args": [[1, 2, 3, 4]],
+          "expect": [2, 4],
+          "shown": true
+        },
+        {
+          "args": [[1, 3]],
+          "expect": [],
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": []
+        },
+        {
+          "args": [[8, 6, 4]],
+          "expect": [8, 6, 4]
+        },
+        {
+          "args": [[5, 10, 15, 20, 25]],
+          "expect": [10, 20]
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Chỉ append khi x % 2 == 0."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p4",
+      "title": "Bình phương",
+      "statement": "Viết hàm squares(xs) trả về danh sách bình phương các số của xs. Ví dụ squares([2, 3]) = [4, 9].",
+      "function": "squares",
+      "starter": "def squares(xs):\n    return []\n",
+      "solution": "def squares(xs):\n    out = []\n    for x in xs:\n        out.append(x * x)\n    return out\n",
+      "tests": [
+        {
+          "args": [[2, 3]],
+          "expect": [4, 9],
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": [],
+          "shown": true
+        },
+        {
+          "args": [[1]],
+          "expect": [1]
+        },
+        {
+          "args": [[-4, 0, 4]],
+          "expect": [16, 0, 16]
+        },
+        {
+          "args": [[1, 2, 3, 4, 5]],
+          "expect": [1, 4, 9, 16, 25]
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Bình phương của x là x * x."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p5",
+      "title": "Số âm thành 0",
+      "statement": "Viết hàm no_negatives(xs) trả về danh sách mới: số âm đổi thành 0, số khác giữ nguyên. Ví dụ no_negatives([3, -1, 2]) = [3, 0, 2].",
+      "function": "no_negatives",
+      "starter": "def no_negatives(xs):\n    return []\n",
+      "solution": "def no_negatives(xs):\n    out = []\n    for x in xs:\n        if x < 0:\n            out.append(0)\n        else:\n            out.append(x)\n    return out\n",
+      "tests": [
+        {
+          "args": [[3, -1, 2]],
+          "expect": [3, 0, 2],
+          "shown": true
+        },
+        {
+          "args": [[-5, -6]],
+          "expect": [0, 0],
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": []
+        },
+        {
+          "args": [[0, 1]],
+          "expect": [0, 1]
+        },
+        {
+          "args": [[-1, 2, -3, 4, -5]],
+          "expect": [0, 2, 0, 4, 0]
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["if x < 0 thì append 0, else append x."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p6",
+      "title": "Đảo ngược",
+      "statement": "Viết hàm reverse(xs) trả về danh sách mới theo thứ tự ngược lại. Ví dụ reverse([1, 2, 3]) = [3, 2, 1]. Không dùng reversed nhé.",
+      "function": "reverse",
+      "starter": "def reverse(xs):\n    return []\n",
+      "solution": "def reverse(xs):\n    out = []\n    i = len(xs) - 1\n    while i >= 0:\n        out.append(xs[i])\n        i = i - 1\n    return out\n",
+      "tests": [
+        {
+          "args": [[1, 2, 3]],
+          "expect": [3, 2, 1],
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": [],
+          "shown": true
+        },
+        {
+          "args": [[9]],
+          "expect": [9]
+        },
+        {
+          "args": [[4, 8]],
+          "expect": [8, 4]
+        },
+        {
+          "args": [[5, 4, 6, 3, 7]],
+          "expect": [7, 3, 6, 4, 5]
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": [
+        "Bắt đầu từ ô cuối: i = len(xs) - 1.",
+        "Mỗi vòng: append xs[i], rồi i = i - 1, tới khi i < 0."
+      ],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p7",
+      "title": "Cộng từng cặp",
+      "statement": "a và b dài bằng nhau. Viết hàm pair_sums(a, b) trả về danh sách a[0] + b[0], a[1] + b[1], … Ví dụ pair_sums([1, 2], [10, 20]) = [11, 22].",
+      "function": "pair_sums",
+      "starter": "def pair_sums(a, b):\n    return []\n",
+      "solution": "def pair_sums(a, b):\n    out = []\n    for i in range(len(a)):\n        out.append(a[i] + b[i])\n    return out\n",
+      "tests": [
+        {
+          "args": [
+            [1, 2],
+            [10, 20]
+          ],
+          "expect": [11, 22],
+          "shown": true
+        },
+        {
+          "args": [[], []],
+          "expect": [],
+          "shown": true
+        },
+        {
+          "args": [[5], [5]],
+          "expect": [10]
+        },
+        {
+          "args": [
+            [1, 2, 3],
+            [3, 2, 1]
+          ],
+          "expect": [4, 4, 4]
+        },
+        {
+          "args": [
+            [0, -1, 7, 2],
+            [4, 1, 3, 8]
+          ],
+          "expect": [4, 0, 10, 10]
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Dùng chỉ số i cho cả hai danh sách.", "append(a[i] + b[i])."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p8",
+      "title": "Các ước",
+      "statement": "Viết hàm divisors(n) trả về danh sách các ước của n, từ nhỏ tới lớn. Ví dụ divisors(6) = [1, 2, 3, 6].",
+      "function": "divisors",
+      "starter": "def divisors(n):\n    return []\n",
+      "solution": "def divisors(n):\n    out = []\n    for d in range(1, n + 1):\n        if n % d == 0:\n            out.append(d)\n    return out\n",
+      "tests": [
+        {
+          "args": [6],
+          "expect": [1, 2, 3, 6],
+          "shown": true
+        },
+        {
+          "args": [7],
+          "expect": [1, 7],
+          "shown": true
+        },
+        {
+          "args": [1],
+          "expect": [1]
+        },
+        {
+          "args": [12],
+          "expect": [1, 2, 3, 4, 6, 12]
+        },
+        {
+          "args": [36],
+          "expect": [1, 2, 3, 4, 6, 9, 12, 18, 36]
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Thử từng d từ 1 tới n.", "n % d == 0 thì d là ước."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    },
+    {
+      "id": "t07-p9",
+      "title": "Bỏ số trùng",
+      "statement": "Viết hàm unique(xs) trả về danh sách các số của xs, mỗi số chỉ một lần, theo thứ tự gặp đầu tiên. Ví dụ unique([3, 1, 3, 2, 1]) = [3, 1, 2].",
+      "function": "unique",
+      "starter": "def unique(xs):\n    return []\n",
+      "solution": "def unique(xs):\n    out = []\n    for x in xs:\n        if x not in out:\n            out.append(x)\n    return out\n",
+      "tests": [
+        {
+          "args": [[3, 1, 3, 2, 1]],
+          "expect": [3, 1, 2],
+          "shown": true
+        },
+        {
+          "args": [[5, 5, 5]],
+          "expect": [5],
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": []
+        },
+        {
+          "args": [[1, 2, 3]],
+          "expect": [1, 2, 3]
+        },
+        {
+          "args": [[4, 2, 4, 2, 9, 4]],
+          "expect": [4, 2, 9]
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["x not in out là True khi out chưa có x.", "Chỉ append khi out chưa có x."],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list", "set"]
+    },
+    {
+      "id": "t07-p10",
+      "title": "Ghép hai dãy đã xếp",
+      "statement": "a và b đã xếp tăng dần. Viết hàm merge(a, b) trả về một danh sách xếp tăng dần có mọi số của cả a và b. Không dùng sorted nhé.",
+      "function": "merge",
+      "starter": "def merge(a, b):\n    return []\n",
+      "solution": "def merge(a, b):\n    out = []\n    i = 0\n    j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i])\n            i = i + 1\n        else:\n            out.append(b[j])\n            j = j + 1\n    while i < len(a):\n        out.append(a[i])\n        i = i + 1\n    while j < len(b):\n        out.append(b[j])\n        j = j + 1\n    return out\n",
+      "tests": [
+        {
+          "args": [
+            [1, 4, 6],
+            [2, 3, 7]
+          ],
+          "expect": [1, 2, 3, 4, 6, 7],
+          "shown": true
+        },
+        {
+          "args": [[], [5, 8]],
+          "expect": [5, 8],
+          "shown": true
+        },
+        {
+          "args": [[1], []],
+          "expect": [1]
+        },
+        {
+          "args": [[1, 1], [1]],
+          "expect": [1, 1, 1]
+        },
+        {
+          "args": [
+            [2, 5, 9, 12],
+            [1, 6, 10]
+          ],
+          "expect": [1, 2, 5, 6, 9, 10, 12]
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": [
+        "Hai mũi tên: i trong a, j trong b.",
+        "Lấy số nhỏ hơn trong a[i] và b[j], rồi dời mũi tên đó.",
+        "Một dãy hết rồi thì chép nốt dãy kia."
+      ],
+      "forbid": ["sum", "max", "min", "reversed", "sorted", "list"]
+    }
+  ],
+  "playtestProblem": "t07-p1",
+  "unlocksRoadmap": ["tao-list"],
+  "docsUnlocked": []
+}

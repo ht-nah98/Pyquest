@@ -27,6 +27,32 @@ export function changedAt(steps: readonly TraceStep[], i: number): Set<string> {
   );
 }
 
+/** Cấp 2 · dãy ô: longer lists and words stay as text in a box. */
+export const MAX_CELLS = 30;
+
+/** A list's items or a word's letters, one per cell; null when the value is not shown as cells. */
+export function asCells(v: Val | undefined): Val[] | null {
+  if (typeof v === 'string') {
+    const letters = Array.from(v);
+    return letters.length <= MAX_CELLS ? letters : null;
+  }
+  if (Array.isArray(v)) return v.length <= MAX_CELLS ? v : null;
+  return null;
+}
+
+/** The cells of name that are new or different at step i. The first step shows the list, it does not flash. */
+export function changedCells(steps: readonly TraceStep[], i: number, name: string): Set<number> {
+  if (i === 0) return new Set();
+  const now = asCells(steps[i]?.vars[name]);
+  const before = asCells(steps[i - 1]?.vars[name]);
+  if (now === null || before === null) return new Set();
+  const out = new Set<number>();
+  now.forEach((v, k) => {
+    if (k >= before.length || JSON.stringify(v) !== JSON.stringify(before[k])) out.add(k);
+  });
+  return out;
+}
+
 /** Every variable that appears in the replay, in the order it first appears: the boxes keep their places. */
 export function boxOrder(steps: readonly TraceStep[]): string[] {
   const seen: string[] = [];

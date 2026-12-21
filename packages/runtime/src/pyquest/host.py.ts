@@ -317,6 +317,69 @@ def _forbidden(files, names):
     return sorted(found)
 
 
+MAX_POINTERS = 2
+
+
+def _pointer_plan(path, first_line, cache):
+    """What in one function of the child points at a cell (Cấp 2 · dãy ô): xs[i] with a plain name i, and
+    for x in xs over a plain name. Read once per function from the file; nothing when it cannot be read."""
+    key = (path, first_line)
+    if key in cache:
+        return cache[key]
+    plan = {"subs": [], "loops": []}
+    try:
+        with open(path) as f:
+            tree = ast.parse(f.read())
+    except Exception:
+        tree = None
+    fn = None
+    if tree is not None:
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                start = min([node.lineno] + [d.lineno for d in node.decorator_list])
+                if start == first_line:
+                    fn = node
+                    break
+    if fn is not None:
+        for node in ast.walk(fn):
+            if (isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name)
+                    and isinstance(node.slice, ast.Name)):
+                pair = (node.value.id, node.slice.id)
+                if pair not in plan["subs"]:
+                    plan["subs"].append(pair)
+            elif (isinstance(node, ast.For) and isinstance(node.target, ast.Name)
+                    and isinstance(node.iter, ast.Name)):
+                plan["loops"].append((node.lineno, node.end_lineno, node.iter.id, node.target.id))
+    cache[key] = plan
+    return plan
+
+
+def _pointers(frame, plan, rounds):
+    """{list name: [{name, index}]} for this moment, or None. rounds: (loop line) -> the round the for is on."""
+    loc = frame.f_locals
+    line = frame.f_lineno
+    at = {}
+
+    def add(seq, name, index):
+        value = loc.get(seq)
+        if not isinstance(value, (list, tuple, str)) or isinstance(index, bool) or not isinstance(index, int):
+            return
+        if not 0 <= index < len(value):
+            return
+        marks = at.setdefault(seq, [])
+        if len(marks) < MAX_POINTERS and all(m["name"] != name for m in marks):
+            marks.append({"name": name, "index": index})
+
+    for seq, name in plan["subs"]:
+        if name in loc:
+            add(seq, name, loc[name])
+    for start, end, seq, name in plan["loops"]:
+        if start <= line <= end and start in rounds:
+            # On the for line itself the name still holds the round before: the mark stays under its value.
+            add(seq, name, rounds[start] - 1 if line == start else rounds[start])
+    return at or None
+
+
 def _recorder(user_files, max_lines, steps, max_steps, cut):
     """A tracer that keeps every line and return inside the child's functions, with their variables.
     Only the call the page asked about gives "ret": a helper's or a recursive call's return does not, and neither
@@ -325,6 +388,9 @@ def _recorder(user_files, max_lines, steps, max_steps, cut):
     outer = [None]
     raising = set()
     dead = [False]  # the line limit stopped the call: nothing after that is the child's code running
+    plans = {}
+    rounds = {}  # id(frame) -> {loop line: round}
+    last = {}  # id(frame) -> the line before this one
 
     def rec(frame, ret=None, returned=False):
         if len(steps) >= max_steps:
@@ -334,7 +400,25 @@ def _recorder(user_files, max_lines, steps, max_steps, cut):
         step = {"line": frame.f_lineno, "fn": frame.f_code.co_name, "vars": names}
         if returned:
             step["ret"] = _val(ret)
+        else:
+            code = frame.f_code
+            at = _pointers(frame, _pointer_plan(code.co_filename, code.co_firstlineno, plans),
+                           rounds.get(id(frame), {}))
+            if at is not None:
+                step["at"] = at
         steps.append(step)
+
+    def count_round(frame):
+        """A for line again straight from its own body is the next round; from anywhere else, round 0."""
+        code = frame.f_code
+        plan = _pointer_plan(code.co_filename, code.co_firstlineno, plans)
+        line = frame.f_lineno
+        before = last.get(id(frame))
+        mine = rounds.setdefault(id(frame), {})
+        for start, end, _seq, _name in plan["loops"]:
+            if line == start:
+                mine[start] = mine.get(start, -1) + 1 if before is not None and start < before <= end else 0
+        last[id(frame)] = line
 
     def local(frame, event, arg):
         if event == "line":
@@ -343,6 +427,7 @@ def _recorder(user_files, max_lines, steps, max_steps, cut):
             if count[0] > max_lines:
                 dead[0] = True
                 raise _LineLimit()
+            count_round(frame)
             rec(frame)
         elif event == "exception":
             raising.add(id(frame))

@@ -3,7 +3,7 @@
   "title": "Tư Duy Code",
   "summary": "Giải bài bằng Python từ dễ tới khó: viết hàm, máy thử nhiều bộ số, em xem code của mình chạy từng bước.",
   "after": "bay-qua-khe",
-  "lessonIds": ["t01", "t02", "t03", "t04"],
+  "lessonIds": ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08"],
   "roadmap": [
     {
       "id": "tinh-toan",
@@ -24,12 +24,36 @@
       "id": "chu-so",
       "label": "Chữ số",
       "icon": "🔢"
+    },
+    {
+      "id": "duyet-list",
+      "label": "Duyệt danh sách",
+      "icon": "📋"
+    },
+    {
+      "id": "chi-so",
+      "label": "Chỉ số",
+      "icon": "🔎"
+    },
+    {
+      "id": "tao-list",
+      "label": "Tạo danh sách",
+      "icon": "🧱"
+    },
+    {
+      "id": "chuoi",
+      "label": "Chuỗi",
+      "icon": "🔤"
     }
   ],
   "parts": [
     {
       "title": "Cấp 1 · Khởi động",
       "lessonIds": ["t01", "t02", "t03", "t04"]
+    },
+    {
+      "title": "Cấp 2 · Danh sách",
+      "lessonIds": ["t05", "t06", "t07", "t08"]
     }
   ]
 }

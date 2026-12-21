@@ -31,3 +31,12 @@ hình (ví dụ sắp xếp: thấy lời giải của em đổi chỗ thế nà
 - Kiểu hình mới (dãy ô, cột, lưới cho sắp xếp, tìm kiếm…) chỉ cần thêm giá trị `view` và một component vẽ; dữ liệu
   từng bước đã có đủ (giá trị list giữ nguyên dạng list, tối đa 50 phần tử).
 - Kiểu bài "nhập vào, in ra" (cấp 3) sẽ cần thêm vào `runProblem` (stdin, so chữ in ra).
+
+## Bổ sung 21/12/2026: kiểu hình dãy ô (Cấp 2 · Danh sách)
+- `view: "cells"`: biến là list hoặc chuỗi (≤ 30 phần tử) hiện thành dãy ô có chỉ số; biến khác vẫn là hộp. Cấp 1
+  giữ `view: "boxes"`. Thiết kế: `docs/superpowers/specs/2026-12-21-thinking-level2-design.md`.
+- Máy ghi mũi tên ngay lúc chạy, trong mỗi bước: `at: { xs: [{ name, index }] }` (tối đa 2 mũi tên một list).
+  - `xs[i]` với `i` là một tên: mũi tên `i`, khi `i` nằm trong list.
+  - `for x in xs`: mũi tên `x` luôn nằm dưới ô mà `x` đang giữ. Máy đếm số lần dòng `for` chạy lại từ thân vòng lặp.
+- Bước có `return` không có mũi tên. Các bước ghi sẵn của slide 🎞️ lưu luôn `at`; bài Cấp 1 không có `at` nên không
+  đổi.

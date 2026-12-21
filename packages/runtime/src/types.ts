@@ -143,7 +143,12 @@ export type TraceStep = {
   vars: Record<string, Val>;
   /** Present on the step where the function returns. */
   ret?: Val;
+  /** Cấp 2 · dãy ô: the cells pointed at now, by list name (xs[i], for x in xs). At most two per list. */
+  at?: Record<string, CellPointer[]>;
 };
+
+/** A cell of a list or word that a name points at: i in xs[i], or x in for x in xs. */
+export type CellPointer = { name: string; index: number };
 
 /** How one call of the child's function went. */
 export type CaseOutcome = {

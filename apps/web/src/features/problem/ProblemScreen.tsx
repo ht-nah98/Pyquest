@@ -385,6 +385,7 @@ function ProblemEditor({
                 </p>
               )}
               <TraceView
+                cells={p.view === 'cells'}
                 key={runs}
                 steps={shown.trace.steps}
                 truncated={shown.trace.truncated}
