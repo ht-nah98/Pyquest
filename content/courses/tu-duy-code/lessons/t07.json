@@ -4,7 +4,6 @@
   "order": 6,
   "title": "Tạo danh sách mới",
   "summary": "out = [] rồi append: nhân đôi, lọc, đảo ngược, ghép hai dãy.",
-  "draft": true,
   "steps": [
     {
       "kind": "understand",

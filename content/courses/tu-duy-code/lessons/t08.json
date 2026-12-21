@@ -4,7 +4,6 @@
   "order": 7,
   "title": "Chuỗi",
   "summary": "Chuỗi cũng là dãy ô: đếm chữ, đảo chuỗi, kiểm đối xứng.",
-  "draft": true,
   "steps": [
     {
       "kind": "understand",

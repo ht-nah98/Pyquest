@@ -42,11 +42,11 @@ test('sound: the child’s play_music / play_sound are heard, ■ Dừng ends th
   await expect(page.getByTestId('mute')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('a draft exercise is only for the coach: a child does not see "Thêm tiếng cho game" yet', async ({
+test('"Thêm tiếng cho game" is open to the children now (the coach opened it on 21/12/2026)', async ({
   page,
 }) => {
   await newStudent(page);
   await page.goto('/l/l22/code');
   await pythonReady(page);
-  await expect(page.getByTestId('exercise-l22-e2')).toHaveCount(0);
+  await expect(page.getByTestId('exercise-l22-e2')).toHaveCount(1);
 });

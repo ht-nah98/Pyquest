@@ -4,7 +4,6 @@
   "order": 4,
   "title": "Duyệt danh sách",
   "summary": "for x in xs đi qua từng ô của danh sách: cộng, đếm, tìm số lớn nhất.",
-  "draft": true,
   "steps": [
     {
       "kind": "understand",
