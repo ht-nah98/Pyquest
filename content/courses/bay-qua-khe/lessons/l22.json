@@ -27,11 +27,7 @@
           "id": "l22-quiz",
           "quiz": {
             "question": "score = 7. str(score) là gì?",
-            "choices": [
-              "Số 7",
-              "Chữ \"7\"",
-              "Lỗi"
-            ],
+            "choices": ["Số 7", "Chữ \"7\"", "Lỗi"],
             "answer": 1,
             "explain": "str() đổi số thành chữ để vẽ hoặc ghép chữ."
           }
@@ -167,21 +163,12 @@
       ],
       "test": {
         "frames": 200,
-        "taps": [
-          0,
-          31,
-          62,
-          93,
-          124,
-          155,
-          186
-        ]
+        "taps": [0, 31, 62, 93, 124, 155, 186]
       }
     },
     {
       "id": "l22-e2",
       "title": "Thêm tiếng cho game",
-      "draft": true,
       "task": "Game im lặng quá! Thêm play_music(\"happy\") ngay dưới dòng import. Khi bấm bay: play_sound(\"flap\"). Khi được điểm: play_sound(\"point\"). Khi đụng cột: play_sound(\"hit\") và stop_music().",
       "input": "typing",
       "starter": {
@@ -248,15 +235,7 @@
       },
       "test": {
         "frames": 200,
-        "taps": [
-          0,
-          31,
-          62,
-          93,
-          124,
-          155,
-          186
-        ]
+        "taps": [0, 31, 62, 93, 124, 155, 186]
       },
       "walkthrough": [
         "Dòng 2 (ngay dưới import): play_music(\"happy\"). Thử cả \"adventure\" hay \"calm\" xem bản nào hợp.",
@@ -272,8 +251,6 @@
       ]
     }
   ],
-  "unlocksRoadmap": [
-    "score"
-  ],
+  "unlocksRoadmap": ["score"],
   "docsUnlocked": []
 }

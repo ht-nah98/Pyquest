@@ -1,10 +1,10 @@
 # Tư Duy Code · Cấp 2 · Danh sách
 
-21/12/2026 · Bản thiết kế ngắn, chờ HLV duyệt. Tiếp nối `2026-12-16-thinking-course-design.md`.
+21/12/2026 · Bản thiết kế ngắn, HLV đã duyệt. Tiếp nối `2026-12-16-thinking-course-design.md`.
 
 ## 1. Vì sao, và việc cần làm
 
-Cấp 1 đã mở cho bé (21/12/2026). HLV muốn soạn tiếp Cấp 2 · Danh sách, để ẩn cho tới khi HLV đọc lại và dạy thử.
+Cấp 1 đã mở cho bé (21/12/2026). HLV muốn soạn tiếp Cấp 2 · Danh sách. Cùng ngày HLV quyết mở luôn cho bé, không chờ dạy thử.
 
 Bé đã gặp list ở Bay Qua Khe: bài l11 và l19 có `for x in xs`, `len`, `xs[i]`, `append`. Bé chưa học chuỗi theo
 từng chữ.

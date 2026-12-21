@@ -56,9 +56,9 @@ test('Cấp 2 · dãy ô: lists are numbered cells, the cell i points at is lit,
   await page.screenshot({ path: `${SHOTS}/tdc-cells-slide.png` });
 });
 
-test('Cấp 2 waits for the coach: a child cannot open its lessons yet', async ({ page }) => {
+test('Cấp 2 is open: a child opens a list problem and sees the cells', async ({ page }) => {
   await newStudent(page);
   await page.goto('/l/t05/code?ex=t05-p1');
-  await expect(page).not.toHaveURL(/\/l\/t05/);
-  await expect(page.getByTestId('problem-screen')).toHaveCount(0);
+  await expect(page.getByTestId('problem-screen')).toBeVisible();
+  await expect(page.getByTestId('statement')).toContainText('total([3, 1, 4])');
 });

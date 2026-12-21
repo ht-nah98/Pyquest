@@ -12,7 +12,6 @@ test('a child gets both open courses: Bay Qua Khe and Tư Duy Code', async ({ pa
   await newStudent(page);
   await page.getByTestId('course-bay-qua-khe').click();
   await expect(page.getByTestId('lesson-l25')).toBeVisible();
-  // A course comes whole (ADR 0012): its draft lessons too (Cấp 2), which still do not open for a child.
   await expect.poll(() => new Set(bodies).size).toBe(34);
   await page.goto('/courses');
   await expect(page.getByTestId('course-tu-duy-code')).toBeVisible();

@@ -10,9 +10,8 @@ test('🧪 Dạy thử: the coach marks a draft as approved, writes a note, relo
   await page.getByTestId('to-review').click();
   await page.waitForURL('**/coach/review');
   await expect(page.getByTestId('review-group').first()).toBeVisible();
-  // Tư Duy Code is open; only its Cấp 2 drafts wait here. The 🗺️ maps are gone; 🎨 templates and 🪜 guides are there.
-  await expect(page.getByTestId('review-lesson:t05')).toBeVisible();
-  await expect(page.getByTestId('review-lesson:t01')).toHaveCount(0);
+  // Every lesson is open to the children now (21/12/2026); the 🗺️ maps are gone; 🎨 templates and 🪜 guides are there.
+  await expect(page.getByText('Tư Duy Code')).toHaveCount(0);
   await expect(page.getByText('🗺️ Bản đồ phiêu lưu')).toHaveCount(0);
   await expect(page.getByTestId('review-template:ngoi-nha')).toBeVisible();
 

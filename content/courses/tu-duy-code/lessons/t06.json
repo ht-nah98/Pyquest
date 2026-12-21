@@ -4,7 +4,6 @@
   "order": 5,
   "title": "Chỉ số và tìm kiếm",
   "summary": "Mỗi ô có số thứ tự từ 0: xs[i]. Tìm vị trí, đếm, so hai ô kề nhau.",
-  "draft": true,
   "steps": [
     {
       "kind": "understand",
