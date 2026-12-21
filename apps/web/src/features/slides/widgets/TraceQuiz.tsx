@@ -33,6 +33,7 @@ export function TraceQuiz({
       <p className="font-code text-lg">{callText(problem.function, parsed.data.args)}</p>
       <CodeLines code={problem.solution} line={line} />
       <TraceView
+        cells={problem.view === 'cells'}
         steps={parsed.data.steps as TraceStep[]}
         {...(solved ? {} : { stopAt: parsed.data.stopAt })}
         onLine={setLine}

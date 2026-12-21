@@ -165,6 +165,7 @@ export function TryOwn({
           </p>
           <CodeLines code={code} line={line} />
           <TraceView
+            cells={problem.view === 'cells'}
             key={runs}
             steps={out.mine.steps}
             truncated={out.mine.truncated}

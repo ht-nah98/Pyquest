@@ -497,6 +497,11 @@ describe('Tư Duy Code problems (ADR 0019)', () => {
     expect(ok(lesson())).toBe(true);
   });
 
+  test('view is boxes or cells (Cấp 2 · dãy ô), nothing else', () => {
+    expect(ok(lesson({ ...problem(), view: 'cells' }))).toBe(true);
+    expect(ok(lesson({ ...problem(), view: 'grid' }))).toBe(false);
+  });
+
   test('exactly two shown tests, at least five tests', () => {
     const p = problem();
     (p['tests'] as { shown?: boolean }[])[2] = { ...(p['tests'] as object[])[2], shown: true };

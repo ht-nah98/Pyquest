@@ -1,0 +1,600 @@
+{
+  "id": "t05",
+  "courseId": "tu-duy-code",
+  "order": 4,
+  "title": "Duyệt danh sách",
+  "summary": "for x in xs đi qua từng ô của danh sách: cộng, đếm, tìm số lớn nhất.",
+  "draft": true,
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t05-idea",
+          "title": "Đi qua từng ô",
+          "text": "Danh sách xs = [3, 1, 4] là một dãy ô. for x in xs cho x lần lượt bằng từng ô: 3, rồi 1, rồi 4. Ô đang xét được tô vàng."
+        },
+        {
+          "id": "t05-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm total([5, 2, 6]). Nhìn ô vàng và hộp s.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t05-p1",
+              "args": [[5, 2, 6]],
+              "stopAt": 4,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 0
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 0,
+                    "x": 5
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 5,
+                    "x": 5
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 5,
+                    "x": 2
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 7,
+                    "x": 2
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 7,
+                    "x": 6
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 13,
+                    "x": 6
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "x",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 13,
+                    "x": 6
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "total",
+                  "vars": {
+                    "xs": [5, 2, 6],
+                    "s": 13,
+                    "x": 6
+                  },
+                  "ret": 13
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 4 với x = 2. Chạy xong, hộp s bằng mấy?",
+            "choices": ["2", "7", "13"],
+            "answer": 1,
+            "explain": "s đang là 5, cộng thêm x = 2 thành 7. Giờ em bấm ▶| xem tiếp tới hết."
+          },
+          "coachNotes": "s: 0 → 5 → 7 → 13. Hỏi lớp: ô vàng đi theo thứ tự nào?"
+        },
+        {
+          "id": "t05-best",
+          "title": "Hộp nhớ số tốt nhất",
+          "text": "Tìm số lớn nhất: hộp m bắt đầu bằng ô đầu xs[0]. Đi qua từng x, gặp số lớn hơn m thì m = x.",
+          "quiz": {
+            "question": "xs = [4, 9, 2]. Đi hết danh sách, m bằng mấy?",
+            "choices": ["4", "9", "2"],
+            "answer": 1,
+            "explain": "m: 4, gặp 9 lớn hơn nên m = 9, gặp 2 nhỏ hơn nên giữ 9."
+          }
+        },
+        {
+          "id": "t05-rule",
+          "title": "Tự viết vòng lặp",
+          "text": "Python có sẵn sum, max, min. Ở bài này em không dùng chúng: tự viết vòng lặp để hiểu máy làm gì bên trong."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t05-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t05-try",
+          "title": "Tự đặt dữ liệu",
+          "text": "Gõ một danh sách như [4, 1, 7], đoán tổng, rồi chạy hàm total của em. Thử 3 danh sách khác nhau.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Bé gõ danh sách của mình, đoán trước rồi mới chạy. Thử cả danh sách rỗng []. Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t05-p1",
+      "title": "Tổng danh sách",
+      "statement": "Viết hàm total(xs) trả về tổng các số trong danh sách xs. Ví dụ total([3, 1, 4]) = 8.",
+      "function": "total",
+      "starter": "def total(xs):\n    return 0\n",
+      "solution": "def total(xs):\n    s = 0\n    for x in xs:\n        s = s + x\n    return s\n",
+      "tests": [
+        {
+          "args": [[3, 1, 4]],
+          "expect": 8,
+          "shown": true
+        },
+        {
+          "args": [[10]],
+          "expect": 10,
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": 0
+        },
+        {
+          "args": [[5, 5, 5, 5]],
+          "expect": 20
+        },
+        {
+          "args": [[2, 7, 1, 8, 2, 8]],
+          "expect": 28
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hộp s bắt đầu từ 0.", "for x in xs: s = s + x"],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p2",
+      "title": "Đếm phần tử",
+      "statement": "Viết hàm count_items(xs) trả về danh sách xs có bao nhiêu phần tử. Không dùng len nhé: tự đếm bằng vòng lặp.",
+      "function": "count_items",
+      "starter": "def count_items(xs):\n    return 0\n",
+      "solution": "def count_items(xs):\n    n = 0\n    for x in xs:\n        n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": [[3, 1, 4]],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[7]],
+          "expect": 1
+        },
+        {
+          "args": [[0, 0, 0, 0, 0]],
+          "expect": 5
+        },
+        {
+          "args": [[9, 8, 7, 6, 5, 4, 3, 2, 1]],
+          "expect": 9
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hộp n bắt đầu từ 0.", "Gặp mỗi phần tử thì n = n + 1."],
+      "forbid": ["sum", "max", "min", "len"]
+    },
+    {
+      "id": "t05-p3",
+      "title": "Đếm số chẵn",
+      "statement": "Viết hàm count_even(xs) trả về trong xs có bao nhiêu số chẵn. Ví dụ count_even([1, 2, 4, 7]) = 2.",
+      "function": "count_even",
+      "starter": "def count_even(xs):\n    return 0\n",
+      "solution": "def count_even(xs):\n    n = 0\n    for x in xs:\n        if x % 2 == 0:\n            n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": [[1, 2, 4, 7]],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [[1, 3, 5]],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": 0
+        },
+        {
+          "args": [[0, 10, 20]],
+          "expect": 3
+        },
+        {
+          "args": [[2, 3, 4, 5, 6, 7, 8]],
+          "expect": 4
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Số chẵn: x % 2 == 0.", "Chỉ cộng 1 vào n khi x chẵn."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p4",
+      "title": "Tổng số dương",
+      "statement": "Viết hàm sum_positive(xs) trả về tổng các số lớn hơn 0 trong xs. Ví dụ sum_positive([3, -2, 5]) = 8.",
+      "function": "sum_positive",
+      "starter": "def sum_positive(xs):\n    return 0\n",
+      "solution": "def sum_positive(xs):\n    s = 0\n    for x in xs:\n        if x > 0:\n            s = s + x\n    return s\n",
+      "tests": [
+        {
+          "args": [[3, -2, 5]],
+          "expect": 8,
+          "shown": true
+        },
+        {
+          "args": [[-1, -7]],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": 0
+        },
+        {
+          "args": [[0, 4, -4, 6]],
+          "expect": 10
+        },
+        {
+          "args": [[10, 20, -30, 40]],
+          "expect": 70
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Như tổng danh sách, nhưng chỉ cộng khi x > 0."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p5",
+      "title": "Đếm số lớn hơn k",
+      "statement": "Viết hàm count_above(xs, k) trả về trong xs có bao nhiêu số lớn hơn k. Ví dụ count_above([5, 9, 2, 7], 6) = 2.",
+      "function": "count_above",
+      "starter": "def count_above(xs, k):\n    return 0\n",
+      "solution": "def count_above(xs, k):\n    n = 0\n    for x in xs:\n        if x > k:\n            n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": [[5, 9, 2, 7], 6],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [[1, 2, 3], 3],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[], 0],
+          "expect": 0
+        },
+        {
+          "args": [[8, 8, 8], 7],
+          "expect": 3
+        },
+        {
+          "args": [[4, 10, 6, 12, 1], 5],
+          "expect": 3
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Giống đếm số chẵn, đổi điều kiện thành x > k."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p6",
+      "title": "Số lớn nhất",
+      "statement": "Viết hàm biggest(xs) trả về số lớn nhất trong xs (xs có ít nhất một số). Không dùng max nhé.",
+      "function": "biggest",
+      "starter": "def biggest(xs):\n    return 0\n",
+      "solution": "def biggest(xs):\n    m = xs[0]\n    for x in xs:\n        if x > m:\n            m = x\n    return m\n",
+      "tests": [
+        {
+          "args": [[3, 9, 4]],
+          "expect": 9,
+          "shown": true
+        },
+        {
+          "args": [[-5, -2, -8]],
+          "expect": -2,
+          "shown": true
+        },
+        {
+          "args": [[7]],
+          "expect": 7
+        },
+        {
+          "args": [[1, 2, 3, 4]],
+          "expect": 4
+        },
+        {
+          "args": [[6, 6, 1, 6]],
+          "expect": 6
+        },
+        {
+          "args": [[10, 3, 99, 2, 50]],
+          "expect": 99
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hộp m bắt đầu bằng phần tử đầu: m = xs[0].", "Gặp x lớn hơn m thì m = x."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p7",
+      "title": "Số nhỏ nhất",
+      "statement": "Viết hàm smallest(xs) trả về số nhỏ nhất trong xs (xs có ít nhất một số). Không dùng min nhé.",
+      "function": "smallest",
+      "starter": "def smallest(xs):\n    return 0\n",
+      "solution": "def smallest(xs):\n    m = xs[0]\n    for x in xs:\n        if x < m:\n            m = x\n    return m\n",
+      "tests": [
+        {
+          "args": [[3, 9, 4]],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [[-5, -2, -8]],
+          "expect": -8,
+          "shown": true
+        },
+        {
+          "args": [[7]],
+          "expect": 7
+        },
+        {
+          "args": [[4, 3, 2, 1]],
+          "expect": 1
+        },
+        {
+          "args": [[50, 3, 99, 2, 10]],
+          "expect": 2
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Giống số lớn nhất, đổi dấu so sánh."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p8",
+      "title": "Trung bình",
+      "statement": "Viết hàm average(xs) trả về trung bình cộng các số trong xs (có ít nhất một số): tổng chia cho số phần tử.",
+      "function": "average",
+      "starter": "def average(xs):\n    return 0\n",
+      "solution": "def average(xs):\n    s = 0\n    for x in xs:\n        s = s + x\n    return s / len(xs)\n",
+      "tests": [
+        {
+          "args": [[2, 4, 9]],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [[5]],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [[1, 2]],
+          "expect": 1.5
+        },
+        {
+          "args": [[10, 20, 30, 40]],
+          "expect": 25
+        },
+        {
+          "args": [[7, 7, 7]],
+          "expect": 7
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Tính tổng s trước.", "len(xs) là số phần tử. Trả về s / len(xs)."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p9",
+      "title": "Chênh lệch",
+      "statement": "Viết hàm spread(xs) trả về số lớn nhất trừ số nhỏ nhất trong xs, chỉ dùng một vòng lặp. Ví dụ spread([4, 9, 1]) = 8.",
+      "function": "spread",
+      "starter": "def spread(xs):\n    return 0\n",
+      "solution": "def spread(xs):\n    big = xs[0]\n    small = xs[0]\n    for x in xs:\n        if x > big:\n            big = x\n        if x < small:\n            small = x\n    return big - small\n",
+      "tests": [
+        {
+          "args": [[4, 9, 1]],
+          "expect": 8,
+          "shown": true
+        },
+        {
+          "args": [[5]],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[3, 3, 3]],
+          "expect": 0
+        },
+        {
+          "args": [[-2, 8, 0]],
+          "expect": 10
+        },
+        {
+          "args": [[10, 1, 7, 15, 4]],
+          "expect": 14
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": [
+        "Hai hộp: big và small, cùng bắt đầu bằng xs[0].",
+        "Mỗi x: lớn hơn big thì đổi big, nhỏ hơn small thì đổi small."
+      ],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t05-p10",
+      "title": "Ngày ấm lên",
+      "statement": "xs là nhiệt độ các ngày. Viết hàm warmer_days(xs) đếm số ngày ấm hơn ngày ngay trước nó. Ví dụ warmer_days([20, 22, 21, 25]) = 2.",
+      "function": "warmer_days",
+      "starter": "def warmer_days(xs):\n    return 0\n",
+      "solution": "def warmer_days(xs):\n    n = 0\n    before = xs[0]\n    for x in xs:\n        if x > before:\n            n = n + 1\n        before = x\n    return n\n",
+      "tests": [
+        {
+          "args": [[20, 22, 21, 25]],
+          "expect": 2,
+          "shown": true
+        },
+        {
+          "args": [[30, 29, 28]],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[18]],
+          "expect": 0
+        },
+        {
+          "args": [[1, 2, 3, 4, 5]],
+          "expect": 4
+        },
+        {
+          "args": [[25, 25, 26, 24, 27]],
+          "expect": 2
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hộp before nhớ nhiệt độ ngày trước.", "So x với before, rồi mới đổi before = x."],
+      "forbid": ["sum", "max", "min"]
+    }
+  ],
+  "playtestProblem": "t05-p1",
+  "unlocksRoadmap": ["duyet-list"],
+  "docsUnlocked": []
+}

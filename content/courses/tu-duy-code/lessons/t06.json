@@ -1,0 +1,576 @@
+{
+  "id": "t06",
+  "courseId": "tu-duy-code",
+  "order": 5,
+  "title": "Chỉ số và tìm kiếm",
+  "summary": "Mỗi ô có số thứ tự từ 0: xs[i]. Tìm vị trí, đếm, so hai ô kề nhau.",
+  "draft": true,
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t06-idea",
+          "title": "Số thứ tự của ô",
+          "text": "Mỗi ô có số thứ tự, gọi là chỉ số, bắt đầu từ 0. xs = [7, 3, 9]: xs[0] là 7, xs[2] là 9. Ô cuối là xs[len(xs) - 1]."
+        },
+        {
+          "id": "t06-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm find([4, 6, 9], 9) tìm số 9. Nhìn mũi tên i dưới các ô.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t06-p4",
+              "args": [[4, 6, 9], 9],
+              "stopAt": 5,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 0
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "i",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 2,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 0
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "i",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 1
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "i",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 2,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 1
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "i",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 2
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "i",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 2
+                  },
+                  "at": {
+                    "xs": [
+                      {
+                        "name": "i",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "find",
+                  "vars": {
+                    "xs": [4, 6, 9],
+                    "v": 9,
+                    "i": 2
+                  },
+                  "ret": 2
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Mũi tên i đang ở ô số 2. Hàm sẽ trả về mấy?",
+            "choices": ["2", "9", "-1"],
+            "answer": 0,
+            "explain": "xs[2] bằng 9, đúng số cần tìm, nên trả về chỉ số 2. Bấm ▶| xem tiếp."
+          },
+          "coachNotes": "Hỏi lớp: chỉ số và giá trị khác nhau ra sao? i = 2 nhưng xs[i] = 9."
+        },
+        {
+          "id": "t06-range",
+          "title": "Đi bằng chỉ số",
+          "text": "for i in range(len(xs)) cho i = 0, 1, 2… tới ô cuối. Cách này biết cả vị trí i lẫn giá trị xs[i].",
+          "quiz": {
+            "question": "xs = [5, 8]. range(len(xs)) cho i bằng những số nào?",
+            "choices": ["1, 2", "0, 1", "5, 8"],
+            "answer": 1,
+            "explain": "len(xs) = 2, range(2) cho 0 và 1: đúng hai chỉ số của hai ô."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t06-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t06-try",
+          "title": "Tự đặt dữ liệu",
+          "text": "Gõ một danh sách và số cần tìm, đoán find trả về mấy, rồi chạy hàm của em. Thử cả số không có.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Hỏi bé: nếu không có thì sao? (-1). Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t06-p1",
+      "title": "Phần tử cuối",
+      "statement": "Viết hàm last_item(xs) trả về phần tử cuối của xs (xs có ít nhất một phần tử). Ô cuối có chỉ số len(xs) - 1.",
+      "function": "last_item",
+      "starter": "def last_item(xs):\n    return 0\n",
+      "solution": "def last_item(xs):\n    i = len(xs) - 1\n    return xs[i]\n",
+      "tests": [
+        {
+          "args": [[3, 1, 4]],
+          "expect": 4,
+          "shown": true
+        },
+        {
+          "args": [[8]],
+          "expect": 8,
+          "shown": true
+        },
+        {
+          "args": [[5, 6]],
+          "expect": 6
+        },
+        {
+          "args": [[0, 0, 9]],
+          "expect": 9
+        },
+        {
+          "args": [[1, 2, 3, 4, 5, 6, 7]],
+          "expect": 7
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Danh sách 3 phần tử có chỉ số 0, 1, 2.", "Ô cuối: xs[len(xs) - 1]."]
+    },
+    {
+      "id": "t06-p2",
+      "title": "Có trong danh sách",
+      "statement": "Viết hàm contains(xs, v) trả về True nếu số v có trong xs, ngược lại trả về False.",
+      "function": "contains",
+      "starter": "def contains(xs, v):\n    return False\n",
+      "solution": "def contains(xs, v):\n    for x in xs:\n        if x == v:\n            return True\n    return False\n",
+      "tests": [
+        {
+          "args": [[3, 1, 4], 1],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [[3, 1, 4], 7],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [[], 5],
+          "expect": false
+        },
+        {
+          "args": [[2, 2, 2], 2],
+          "expect": true
+        },
+        {
+          "args": [[9, 8, 7, 6], 6],
+          "expect": true
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Gặp x == v là trả về True ngay.", "Đi hết mà chưa gặp thì trả về False."]
+    },
+    {
+      "id": "t06-p3",
+      "title": "Đếm số lần",
+      "statement": "Viết hàm count_of(xs, v) trả về số v xuất hiện bao nhiêu lần trong xs. Ví dụ count_of([1, 3, 1, 1], 1) = 3.",
+      "function": "count_of",
+      "starter": "def count_of(xs, v):\n    return 0\n",
+      "solution": "def count_of(xs, v):\n    n = 0\n    for x in xs:\n        if x == v:\n            n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": [[1, 3, 1, 1], 1],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [[1, 3, 1, 1], 5],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[], 0],
+          "expect": 0
+        },
+        {
+          "args": [[7, 7], 7],
+          "expect": 2
+        },
+        {
+          "args": [[2, 4, 2, 4, 2], 4],
+          "expect": 2
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hộp đếm n, cộng 1 khi x == v."]
+    },
+    {
+      "id": "t06-p4",
+      "title": "Vị trí đầu tiên",
+      "statement": "Viết hàm find(xs, v) trả về chỉ số của ô đầu tiên bằng v. Không có thì trả về -1. Ví dụ find([5, 8, 8], 8) = 1.",
+      "function": "find",
+      "starter": "def find(xs, v):\n    return 0\n",
+      "solution": "def find(xs, v):\n    for i in range(len(xs)):\n        if xs[i] == v:\n            return i\n    return -1\n",
+      "tests": [
+        {
+          "args": [[5, 8, 8], 8],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": [[5, 8, 8], 3],
+          "expect": -1,
+          "shown": true
+        },
+        {
+          "args": [[4], 4],
+          "expect": 0
+        },
+        {
+          "args": [[], 1],
+          "expect": -1
+        },
+        {
+          "args": [[1, 2, 3, 4, 5], 5],
+          "expect": 4
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["for i in range(len(xs)) cho i = 0, 1, 2…", "Gặp xs[i] == v thì trả về i."]
+    },
+    {
+      "id": "t06-p5",
+      "title": "Vị trí số lớn nhất",
+      "statement": "Viết hàm index_of_max(xs) trả về chỉ số của số lớn nhất trong xs. Có nhiều số bằng nhau thì lấy ô đầu tiên.",
+      "function": "index_of_max",
+      "starter": "def index_of_max(xs):\n    return 0\n",
+      "solution": "def index_of_max(xs):\n    best = 0\n    for i in range(len(xs)):\n        if xs[i] > xs[best]:\n            best = i\n    return best\n",
+      "tests": [
+        {
+          "args": [[3, 9, 4]],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": [[7, 2]],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": [[5, 5, 5]],
+          "expect": 0
+        },
+        {
+          "args": [[1, 2, 3, 4]],
+          "expect": 3
+        },
+        {
+          "args": [[8, 3, 8, 9, 9]],
+          "expect": 3
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hộp best nhớ chỉ số, không nhớ giá trị.", "So xs[i] với xs[best]."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t06-p6",
+      "title": "Các ô chỉ số chẵn",
+      "statement": "Viết hàm sum_even_places(xs) trả về tổng các ô có chỉ số chẵn: xs[0] + xs[2] + xs[4] + …",
+      "function": "sum_even_places",
+      "starter": "def sum_even_places(xs):\n    return 0\n",
+      "solution": "def sum_even_places(xs):\n    s = 0\n    for i in range(0, len(xs), 2):\n        s = s + xs[i]\n    return s\n",
+      "tests": [
+        {
+          "args": [[1, 5, 2, 5, 3]],
+          "expect": 6,
+          "shown": true
+        },
+        {
+          "args": [[10, 20]],
+          "expect": 10,
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": 0
+        },
+        {
+          "args": [[7]],
+          "expect": 7
+        },
+        {
+          "args": [[1, 1, 1, 1, 1, 1, 1]],
+          "expect": 4
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["range(0, len(xs), 2) cho i = 0, 2, 4…", "Cộng xs[i] vào s."],
+      "forbid": ["sum", "max", "min"]
+    },
+    {
+      "id": "t06-p7",
+      "title": "Tăng dần",
+      "statement": "Viết hàm is_increasing(xs) trả về True nếu mỗi số đều lớn hơn số đứng ngay trước nó. Ví dụ [1, 4, 6] là tăng dần.",
+      "function": "is_increasing",
+      "starter": "def is_increasing(xs):\n    return False\n",
+      "solution": "def is_increasing(xs):\n    for i in range(1, len(xs)):\n        if xs[i] <= xs[i - 1]:\n            return False\n    return True\n",
+      "tests": [
+        {
+          "args": [[1, 4, 6]],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [[1, 4, 4]],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [[5]],
+          "expect": true
+        },
+        {
+          "args": [[]],
+          "expect": true
+        },
+        {
+          "args": [[2, 3, 1, 5]],
+          "expect": false
+        },
+        {
+          "args": [[0, 10, 20, 30]],
+          "expect": true
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["So ô i với ô i - 1, i đi từ 1.", "Gặp một chỗ không tăng là trả về False ngay."]
+    },
+    {
+      "id": "t06-p8",
+      "title": "Hai ô kề bằng nhau",
+      "statement": "Viết hàm has_twin(xs) trả về True nếu có hai ô đứng cạnh nhau bằng nhau. Ví dụ [3, 5, 5, 1] có.",
+      "function": "has_twin",
+      "starter": "def has_twin(xs):\n    return False\n",
+      "solution": "def has_twin(xs):\n    for i in range(len(xs) - 1):\n        if xs[i] == xs[i + 1]:\n            return True\n    return False\n",
+      "tests": [
+        {
+          "args": [[3, 5, 5, 1]],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [[3, 5, 3, 5]],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [[]],
+          "expect": false
+        },
+        {
+          "args": [[7, 7]],
+          "expect": true
+        },
+        {
+          "args": [[1, 2, 3, 4, 4]],
+          "expect": true
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["So ô i với ô i + 1.", "i chỉ đi tới len(xs) - 2, kẻo ô i + 1 ra ngoài danh sách."]
+    },
+    {
+      "id": "t06-p9",
+      "title": "Cặp có tổng k",
+      "statement": "Viết hàm pair_sum(xs, k) trả về True nếu có hai ô khác nhau cộng lại bằng k. Ví dụ pair_sum([3, 8, 5], 13) là True vì 8 + 5 = 13.",
+      "function": "pair_sum",
+      "starter": "def pair_sum(xs, k):\n    return False\n",
+      "solution": "def pair_sum(xs, k):\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] + xs[j] == k:\n                return True\n    return False\n",
+      "tests": [
+        {
+          "args": [[3, 8, 5], 13],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": [[3, 8, 5], 6],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [[], 0],
+          "expect": false
+        },
+        {
+          "args": [[4, 4], 8],
+          "expect": true
+        },
+        {
+          "args": [[1, 2, 3, 9], 12],
+          "expect": true
+        },
+        {
+          "args": [[1, 2, 3, 9], 18],
+          "expect": false
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Hai vòng lặp lồng nhau: i, rồi j đi từ i + 1.", "Kiểm xs[i] + xs[j] == k."]
+    },
+    {
+      "id": "t06-p10",
+      "title": "Số gặp nhiều nhất",
+      "statement": "Viết hàm most_common(xs) trả về số xuất hiện nhiều lần nhất trong xs. Hòa thì lấy số đứng trước. Ví dụ most_common([2, 7, 7, 2, 7]) = 7.",
+      "function": "most_common",
+      "starter": "def most_common(xs):\n    return 0\n",
+      "solution": "def most_common(xs):\n    best = xs[0]\n    best_n = 0\n    for x in xs:\n        n = 0\n        for y in xs:\n            if y == x:\n                n = n + 1\n        if n > best_n:\n            best = x\n            best_n = n\n    return best\n",
+      "tests": [
+        {
+          "args": [[2, 7, 7, 2, 7]],
+          "expect": 7,
+          "shown": true
+        },
+        {
+          "args": [[4]],
+          "expect": 4,
+          "shown": true
+        },
+        {
+          "args": [[1, 2, 3]],
+          "expect": 1
+        },
+        {
+          "args": [[5, 6, 6, 5]],
+          "expect": 5
+        },
+        {
+          "args": [[9, 1, 1, 9, 9, 1, 1]],
+          "expect": 1
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": [
+        "Với mỗi x, đếm xem x có mấy lần (vòng lặp thứ hai).",
+        "Đếm được nhiều hơn kỷ lục thì nhớ x."
+      ],
+      "forbid": ["sum", "max", "min"]
+    }
+  ],
+  "playtestProblem": "t06-p1",
+  "unlocksRoadmap": ["chi-so"],
+  "docsUnlocked": []
+}

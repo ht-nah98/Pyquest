@@ -210,3 +210,55 @@ describe('runProblem: review fixes', () => {
     expect(r.cases[0]?.ok).toBe(false);
   });
 });
+
+describe('runProblem: which cell each step points at (Cấp 2 · dãy ô)', () => {
+  const trace = (code: string, fn: string, args: unknown[]) =>
+    py
+      .runProblem({ 'main.py': code }, 'main.py', { fn, cases: [], trace: args })
+      .then((r) => r.trace?.steps ?? []);
+
+  test('for x in xs: the mark named x is always under the cell x holds, the for line included', async () => {
+    const code = 'def total(xs):\n    s = 0\n    for x in xs:\n        s = s + x\n    return s\n';
+    const steps = await trace(code, 'total', [[5, 7]]);
+    expect(steps.map((s) => [s.line, s.at])).toEqual([
+      [2, undefined],
+      [3, undefined],
+      [4, { xs: [{ name: 'x', index: 0 }] }],
+      [3, { xs: [{ name: 'x', index: 0 }] }],
+      [4, { xs: [{ name: 'x', index: 1 }] }],
+      [3, { xs: [{ name: 'x', index: 1 }] }],
+      [5, undefined],
+      [5, undefined],
+    ]);
+  });
+
+  test('xs[i]: the cell i, while i is inside the list; two names on one list', async () => {
+    const code = 'def ends(xs):\n    i = 0\n    j = len(xs) - 1\n    return xs[i] + xs[j]\n';
+    const steps = await trace(code, 'ends', [[1, 2, 3]]);
+    expect(steps.find((s) => s.line === 4 && !('ret' in s))?.at).toEqual({
+      xs: [
+        { name: 'i', index: 0 },
+        { name: 'j', index: 2 },
+      ],
+    });
+    const out = await trace('def f(xs):\n    i = 9\n    return xs[i - 9]\n', 'f', [[4]]);
+    expect(out.every((s) => s.at === undefined)).toBe(true);
+  });
+
+  test('a word counts too: for ch in s; a nested loop starts again at 0', async () => {
+    const steps = await trace(
+      'def f(a, s):\n    n = 0\n    for x in a:\n        for ch in s:\n            n = n + 1\n    return n\n',
+      'f',
+      [[1, 2], 'ab'],
+    );
+    const inner = steps
+      .filter((s) => s.line === 5)
+      .map((s) => [s.at?.['a']?.[0]?.index, s.at?.['s']?.[0]?.index]);
+    expect(inner).toEqual([
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+    ]);
+  });
+});

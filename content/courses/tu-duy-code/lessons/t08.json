@@ -1,0 +1,592 @@
+{
+  "id": "t08",
+  "courseId": "tu-duy-code",
+  "order": 7,
+  "title": "Chuỗi",
+  "summary": "Chuỗi cũng là dãy ô: đếm chữ, đảo chuỗi, kiểm đối xứng.",
+  "draft": true,
+  "steps": [
+    {
+      "kind": "understand",
+      "slides": [
+        {
+          "id": "t08-idea",
+          "title": "Chuỗi là dãy ô",
+          "text": "\"meo\" là ba ô: s[0] = \"m\", s[1] = \"e\", s[2] = \"o\". for ch in s cho ch lần lượt bằng từng chữ, như với danh sách."
+        },
+        {
+          "id": "t08-guess",
+          "title": "Đoán bước tiếp theo",
+          "text": "Hàm reverse_word(\"mua\"). Nhìn chuỗi r lớn dần.",
+          "widget": {
+            "kind": "traceQuiz",
+            "props": {
+              "problem": "t08-p5",
+              "args": ["mua"],
+              "stopAt": 4,
+              "steps": [
+                {
+                  "line": 2,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua"
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": ""
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "",
+                    "ch": "m"
+                  },
+                  "at": {
+                    "s": [
+                      {
+                        "name": "ch",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "m",
+                    "ch": "m"
+                  },
+                  "at": {
+                    "s": [
+                      {
+                        "name": "ch",
+                        "index": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "m",
+                    "ch": "u"
+                  },
+                  "at": {
+                    "s": [
+                      {
+                        "name": "ch",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "um",
+                    "ch": "u"
+                  },
+                  "at": {
+                    "s": [
+                      {
+                        "name": "ch",
+                        "index": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 4,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "um",
+                    "ch": "a"
+                  },
+                  "at": {
+                    "s": [
+                      {
+                        "name": "ch",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 3,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "aum",
+                    "ch": "a"
+                  },
+                  "at": {
+                    "s": [
+                      {
+                        "name": "ch",
+                        "index": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "aum",
+                    "ch": "a"
+                  }
+                },
+                {
+                  "line": 5,
+                  "fn": "reverse_word",
+                  "vars": {
+                    "s": "mua",
+                    "r": "aum",
+                    "ch": "a"
+                  },
+                  "ret": "aum"
+                }
+              ]
+            }
+          },
+          "quiz": {
+            "question": "Máy sắp chạy dòng 4 với ch = \"u\". Chạy xong, r là gì?",
+            "choices": ["\"mu\"", "\"um\"", "\"u\""],
+            "answer": 1,
+            "explain": "r = ch + r = \"u\" + \"m\" = \"um\". Chữ mới đứng trước, nên chuỗi bị đảo. Bấm ▶| xem tiếp."
+          },
+          "coachNotes": "Hỏi lớp: nếu viết r = r + ch thì ra gì? (Ra đúng chuỗi cũ.)"
+        },
+        {
+          "id": "t08-join",
+          "title": "Ghép chuỗi",
+          "text": "Dấu + ghép hai chuỗi: \"con\" + \" meo\" = \"con meo\". Chuỗi rỗng \"\" giống hộp s = 0 khi cộng dồn.",
+          "quiz": {
+            "question": "r = \"ab\". Sau r = r + \"c\", r là gì?",
+            "choices": ["\"abc\"", "\"cab\"", "\"ab c\""],
+            "answer": 0,
+            "explain": "r + \"c\" ghép c vào cuối: \"abc\"."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "slides": [
+        {
+          "id": "t08-code",
+          "title": "Giải bài",
+          "text": "Mỗi bài có 2 ví dụ em thấy và vài bộ ẩn. ▶ Chạy thử chạy các ví dụ, ✓ Nộp chạy tất cả. Bài 🏆 là thử thách thêm: làm sau cũng được, không chặn em đi tiếp."
+        }
+      ]
+    },
+    {
+      "kind": "playtest",
+      "slides": [
+        {
+          "id": "t08-try",
+          "title": "Tự đặt dữ liệu",
+          "text": "Gõ một chữ trong ngoặc kép như \"meo\", đoán số chữ, rồi chạy hàm length của em. Thử 3 chữ.",
+          "widget": {
+            "kind": "tryOwn"
+          },
+          "coachNotes": "Nhắc bé gõ ngoặc kép. Thử cả chuỗi có dấu cách. Cần 3 lần thử."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "t08-p1",
+      "title": "Đếm chữ",
+      "statement": "Một chuỗi như \"meo\" cũng là một dãy ô, mỗi ô một chữ. Viết hàm length(s) trả về số chữ của s. Không dùng len nhé.",
+      "function": "length",
+      "starter": "def length(s):\n    return 0\n",
+      "solution": "def length(s):\n    n = 0\n    for ch in s:\n        n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": ["meo"],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": [""],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": ["a"],
+          "expect": 1
+        },
+        {
+          "args": ["xin chao"],
+          "expect": 8
+        },
+        {
+          "args": ["python"],
+          "expect": 6
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["for ch in s cho ch lần lượt bằng từng chữ.", "Đếm như đếm phần tử danh sách."],
+      "forbid": ["len"]
+    },
+    {
+      "id": "t08-p2",
+      "title": "Đếm một chữ cái",
+      "statement": "Viết hàm count_letter(s, c) trả về chữ c xuất hiện bao nhiêu lần trong s. Ví dụ count_letter(\"banana\", \"a\") = 3.",
+      "function": "count_letter",
+      "starter": "def count_letter(s, c):\n    return 0\n",
+      "solution": "def count_letter(s, c):\n    n = 0\n    for ch in s:\n        if ch == c:\n            n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": ["banana", "a"],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": ["banana", "z"],
+          "expect": 0,
+          "shown": true
+        },
+        {
+          "args": ["", "a"],
+          "expect": 0
+        },
+        {
+          "args": ["ooo", "o"],
+          "expect": 3
+        },
+        {
+          "args": ["con meo con", "n"],
+          "expect": 2
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["So từng ch với c."]
+    },
+    {
+      "id": "t08-p3",
+      "title": "Chữ đầu và chữ cuối",
+      "statement": "Viết hàm ends(s) trả về chữ đầu ghép với chữ cuối của s (s có ít nhất một chữ). Ví dụ ends(\"meo\") = \"mo\".",
+      "function": "ends",
+      "starter": "def ends(s):\n    return \"\"\n",
+      "solution": "def ends(s):\n    i = len(s) - 1\n    return s[0] + s[i]\n",
+      "tests": [
+        {
+          "args": ["meo"],
+          "expect": "mo",
+          "shown": true
+        },
+        {
+          "args": ["a"],
+          "expect": "aa",
+          "shown": true
+        },
+        {
+          "args": ["ab"],
+          "expect": "ab"
+        },
+        {
+          "args": ["python"],
+          "expect": "pn"
+        },
+        {
+          "args": ["xin chao"],
+          "expect": "xo"
+        }
+      ],
+      "level": 1,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["s[0] là chữ đầu, s[len(s) - 1] là chữ cuối.", "Dấu + ghép hai chuỗi."]
+    },
+    {
+      "id": "t08-p4",
+      "title": "Đếm nguyên âm",
+      "statement": "Viết hàm count_vowels(s) đếm các chữ a, e, i, o, u trong s (chữ thường, không dấu). Ví dụ count_vowels(\"python\") = 1.",
+      "function": "count_vowels",
+      "starter": "def count_vowels(s):\n    return 0\n",
+      "solution": "def count_vowels(s):\n    n = 0\n    for ch in s:\n        if ch in \"aeiou\":\n            n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": ["python"],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": ["aeiou"],
+          "expect": 5,
+          "shown": true
+        },
+        {
+          "args": [""],
+          "expect": 0
+        },
+        {
+          "args": ["xyz"],
+          "expect": 0
+        },
+        {
+          "args": ["con meo an ca"],
+          "expect": 5
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["ch in \"aeiou\" là True khi ch là một nguyên âm."]
+    },
+    {
+      "id": "t08-p5",
+      "title": "Đảo chuỗi",
+      "statement": "Viết hàm reverse_word(s) trả về s viết ngược. Ví dụ reverse_word(\"meo\") = \"oem\".",
+      "function": "reverse_word",
+      "starter": "def reverse_word(s):\n    return \"\"\n",
+      "solution": "def reverse_word(s):\n    r = \"\"\n    for ch in s:\n        r = ch + r\n    return r\n",
+      "tests": [
+        {
+          "args": ["meo"],
+          "expect": "oem",
+          "shown": true
+        },
+        {
+          "args": [""],
+          "expect": "",
+          "shown": true
+        },
+        {
+          "args": ["a"],
+          "expect": "a"
+        },
+        {
+          "args": ["abc"],
+          "expect": "cba"
+        },
+        {
+          "args": ["python"],
+          "expect": "nohtyp"
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["r bắt đầu là chuỗi rỗng \"\".", "Ghép ch vào trước r: r = ch + r."],
+      "forbid": ["reversed"]
+    },
+    {
+      "id": "t08-p6",
+      "title": "Đối xứng",
+      "statement": "Chuỗi đối xứng đọc xuôi hay ngược đều giống nhau, như \"anna\". Viết hàm is_palindrome(s) trả về True nếu s đối xứng.",
+      "function": "is_palindrome",
+      "starter": "def is_palindrome(s):\n    return False\n",
+      "solution": "def is_palindrome(s):\n    i = 0\n    j = len(s) - 1\n    while i < j:\n        if s[i] != s[j]:\n            return False\n        i = i + 1\n        j = j - 1\n    return True\n",
+      "tests": [
+        {
+          "args": ["anna"],
+          "expect": true,
+          "shown": true
+        },
+        {
+          "args": ["meo"],
+          "expect": false,
+          "shown": true
+        },
+        {
+          "args": [""],
+          "expect": true
+        },
+        {
+          "args": ["a"],
+          "expect": true
+        },
+        {
+          "args": ["racecar"],
+          "expect": true
+        },
+        {
+          "args": ["abca"],
+          "expect": false
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": [
+        "Hai mũi tên: i từ đầu, j từ cuối.",
+        "s[i] khác s[j] là không đối xứng. Giống thì i tiến, j lùi."
+      ],
+      "forbid": ["reversed"]
+    },
+    {
+      "id": "t08-p7",
+      "title": "Đếm từ",
+      "statement": "Các từ trong s cách nhau đúng một dấu cách, s có ít nhất một từ. Viết hàm count_words(s) trả về số từ. Ví dụ count_words(\"con meo den\") = 3.",
+      "function": "count_words",
+      "starter": "def count_words(s):\n    return 0\n",
+      "solution": "def count_words(s):\n    n = 1\n    for ch in s:\n        if ch == \" \":\n            n = n + 1\n    return n\n",
+      "tests": [
+        {
+          "args": ["con meo den"],
+          "expect": 3,
+          "shown": true
+        },
+        {
+          "args": ["xin"],
+          "expect": 1,
+          "shown": true
+        },
+        {
+          "args": ["a b"],
+          "expect": 2
+        },
+        {
+          "args": ["mot hai ba bon nam"],
+          "expect": 5
+        },
+        {
+          "args": ["hoc python vui"],
+          "expect": 3
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["Số từ = số dấu cách + 1."]
+    },
+    {
+      "id": "t08-p8",
+      "title": "Thay chữ",
+      "statement": "Viết hàm replace_letter(s, a, b) trả về chuỗi mới: mọi chữ a trong s đổi thành chữ b. Ví dụ replace_letter(\"meo\", \"e\", \"a\") = \"mao\".",
+      "function": "replace_letter",
+      "starter": "def replace_letter(s, a, b):\n    return \"\"\n",
+      "solution": "def replace_letter(s, a, b):\n    r = \"\"\n    for ch in s:\n        if ch == a:\n            r = r + b\n        else:\n            r = r + ch\n    return r\n",
+      "tests": [
+        {
+          "args": ["meo", "e", "a"],
+          "expect": "mao",
+          "shown": true
+        },
+        {
+          "args": ["banana", "a", "o"],
+          "expect": "bonono",
+          "shown": true
+        },
+        {
+          "args": ["", "a", "b"],
+          "expect": ""
+        },
+        {
+          "args": ["xyz", "a", "b"],
+          "expect": "xyz"
+        },
+        {
+          "args": ["con co", "o", "u"],
+          "expect": "cun cu"
+        }
+      ],
+      "level": 2,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["r = \"\" rồi ghép từng chữ vào cuối.", "ch == a thì ghép b, không thì ghép ch."]
+    },
+    {
+      "id": "t08-p9",
+      "title": "Nén chuỗi",
+      "statement": "Viết hàm squeeze(s) gộp các chữ giống nhau đứng liền thành một. Ví dụ squeeze(\"aaabcc\") = \"abc\", squeeze(\"abab\") = \"abab\".",
+      "function": "squeeze",
+      "starter": "def squeeze(s):\n    return \"\"\n",
+      "solution": "def squeeze(s):\n    r = \"\"\n    for i in range(len(s)):\n        if i == 0 or s[i] != s[i - 1]:\n            r = r + s[i]\n    return r\n",
+      "tests": [
+        {
+          "args": ["aaabcc"],
+          "expect": "abc",
+          "shown": true
+        },
+        {
+          "args": ["abab"],
+          "expect": "abab",
+          "shown": true
+        },
+        {
+          "args": [""],
+          "expect": ""
+        },
+        {
+          "args": ["zzzz"],
+          "expect": "z"
+        },
+        {
+          "args": ["mmeeoo  oo"],
+          "expect": "meo o"
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": ["So chữ s[i] với chữ đứng trước s[i - 1].", "Chữ đầu tiên (i == 0) luôn được giữ."]
+    },
+    {
+      "id": "t08-p10",
+      "title": "Chữ lặp đầu tiên",
+      "statement": "Viết hàm first_repeat(s) trả về chữ đầu tiên đã gặp trước đó trong s. Không có thì trả về \"\". Ví dụ first_repeat(\"python cool\") = \"o\".",
+      "function": "first_repeat",
+      "starter": "def first_repeat(s):\n    return \"\"\n",
+      "solution": "def first_repeat(s):\n    seen = \"\"\n    for ch in s:\n        if ch in seen:\n            return ch\n        seen = seen + ch\n    return \"\"\n",
+      "tests": [
+        {
+          "args": ["python cool"],
+          "expect": "o",
+          "shown": true
+        },
+        {
+          "args": ["abc"],
+          "expect": "",
+          "shown": true
+        },
+        {
+          "args": [""],
+          "expect": ""
+        },
+        {
+          "args": ["abba"],
+          "expect": "b"
+        },
+        {
+          "args": ["xin chao"],
+          "expect": ""
+        }
+      ],
+      "level": 3,
+      "view": "cells",
+      "traceTest": 0,
+      "hints": [
+        "Chuỗi seen nhớ các chữ đã gặp.",
+        "ch in seen thì trả về ch, không thì ghép ch vào seen."
+      ],
+      "forbid": ["set"]
+    }
+  ],
+  "playtestProblem": "t08-p1",
+  "unlocksRoadmap": ["chuoi"],
+  "docsUnlocked": []
+}

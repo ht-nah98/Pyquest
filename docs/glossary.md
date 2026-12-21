@@ -45,6 +45,7 @@
 | Vẽ từng bước | `studio.guides`, `state.studio.guide` / `step`, `GuideCard`, `Stage.parts` | 🪜 tranh dạy cách nghĩ: bước Nhìn (tách hình), các bước thêm hình, bước Đổi theo ý em; không khóa bước |
 | Cách dùng | `LibraryEntry.params`, `ToolHelp` trong `GuideCard`, `Parts.mark` | 🧰 mỗi số trong lệnh vẽ là gì, đánh dấu chỗ của nó trên hình |
 | Bài toán (Tư Duy Code) | `Problem` / `lesson.problems` | bài "viết hàm": đề, ví dụ, test ẩn; không có khối (ADR 0019) |
+| Dãy ô (Tư Duy Code Cấp 2) | `view: "cells"`, `TraceStep.at` | list / chuỗi hiện thành ô có chỉ số; ô có mũi tên (`i`, `x`) tô vàng (ADR 0019) |
 | Bộ dữ liệu / test | `Problem.tests[]` (`args`, `expect`, `shown`) | một lần máy gọi hàm của bé và chờ một kết quả; `shown` = ví dụ bé thấy |
 | Chạy thử / Nộp | `ProblemScreen` | ▶ Chạy thử chỉ chạy ví dụ; ✓ Nộp chạy mọi bộ, qua hết là xong bài |
 | Xem code chạy | `TraceView`, `runProblem({ trace })` | phát lại từng bước hàm của bé: hộp biến, dòng sắp chạy, giá trị trả về |

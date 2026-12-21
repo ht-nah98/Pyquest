@@ -1,6 +1,16 @@
 import type { TraceStep } from '@pyquest/runtime';
 import { describe, expect, test } from 'vitest';
-import { boxOrder, callText, changedAt, formatVal, paramsOf, parseArg, sameVal } from './values';
+import {
+  asCells,
+  boxOrder,
+  callText,
+  changedAt,
+  changedCells,
+  formatVal,
+  paramsOf,
+  parseArg,
+  sameVal,
+} from './values';
 
 describe('values in the replay', () => {
   test('as Python prints them', () => {
@@ -59,5 +69,25 @@ describe('the replay compares like the grading', () => {
     expect(sameVal('Giỏi', 'Giỏi')).toBe(true);
     expect(sameVal(undefined, undefined)).toBe(false);
     expect(sameVal(null, null)).toBe(true);
+  });
+});
+
+describe('Cấp 2 · dãy ô', () => {
+  test('a list or a word is a row of cells; a long one or anything else is not', () => {
+    expect(asCells([3, 1, 4])).toEqual([3, 1, 4]);
+    expect(asCells('mèo')).toEqual(['m', 'è', 'o']);
+    expect(asCells([])).toEqual([]);
+    expect(asCells(7)).toBeNull();
+    expect(asCells(undefined)).toBeNull();
+    expect(asCells(Array.from({ length: 31 }, (_, i) => i))).toBeNull();
+  });
+
+  test('the cells that changed since the step before: a new cell counts, a whole new list does not flash', () => {
+    const at = (xs: unknown): TraceStep => ({ line: 1, fn: 'f', vars: { xs: xs as number[] } });
+    const steps = [at([1, 2]), at([1, 5]), at([1, 5, 7]), at([1, 5, 7])];
+    expect([...changedCells(steps, 1, 'xs')]).toEqual([1]);
+    expect([...changedCells(steps, 2, 'xs')]).toEqual([2]);
+    expect([...changedCells(steps, 3, 'xs')]).toEqual([]);
+    expect([...changedCells(steps, 0, 'xs')]).toEqual([]);
   });
 });
